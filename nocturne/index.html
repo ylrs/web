@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#05070b">
 <title>长夜防线 · NOCTURNE — 守住最后一束光</title>
-<meta name="description" content="长夜防线 NOCTURNE：一款关于守候与火力的网页版射击塔防游戏。部署哨塔、校准准星、释放星爆，守住最后一束光。">
+<meta name="description" content="长夜防线 NOCTURNE：一款关于守候与火力的网页版射击塔防游戏。部署哨塔、全自动主炮、释放星爆，守住最后一束光。">
 <link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <style>
@@ -37,7 +37,7 @@ kbd{font-family:var(--mono);font-weight:500}
 
 /* ---------- 02 base / canvas ---------- */
 #game{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;touch-action:none;outline:none}
-body.playing #game{cursor:none}
+body.playing #game{cursor:crosshair}
 .fx-vignette{position:fixed;inset:0;z-index:4;pointer-events:none;background:
   radial-gradient(ellipse 120% 95% at 50% 48%,transparent 52%,rgba(0,0,0,.42) 88%,rgba(0,0,0,.72) 100%)}
 .fx-grain{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:.05;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
@@ -670,7 +670,7 @@ body.touch .pause-keys{display:none}
       <span class="cn">一款关于守候与火力的射击塔防</span>
     </div>
     <p class="hero-lead reveal" style="--d:.58s">
-      <strong>在永夜吞没世界之前，守住最后一束光。</strong>五处战场自余烬边陲延伸至永夜核心——部署哨塔，亲自校准准星，让每一次扣动扳机都落在最该落下的地方。
+      <strong>在永夜吞没世界之前，守住最后一束光。</strong>五处战场自余烬边陲延伸至永夜核心——部署哨塔，调遣守望者自动开火，让每一发炮弹都落在最该落下的地方。
     </p>
     <div id="stageRail" class="stage-rail reveal" style="--d:.66s" role="tablist" aria-label="选择战场"></div>
     <div class="stage-brief reveal" style="--d:.72s" aria-live="polite">
@@ -697,10 +697,10 @@ body.touch .pause-keys{display:none}
 
   <footer class="menufoot reveal" style="--d:.9s">
     <div class="keys">
-      <span><kbd>移动鼠标</kbd>瞄准</span>
-      <span><kbd>按住左键</kbd>射击</span>
+      <span><kbd>主炮</kbd>全自动索敌开火</span>
+      <span><kbd>点击哨位</kbd>部署 / 强化哨塔</span>
+      <span><kbd>1–4</kbd>选择哨塔</span>
       <span><kbd>空格</kbd>星爆</span>
-      <span><kbd>点击哨位</kbd>部署哨塔</span>
     </div>
     <div class="credit">BUILT FOR THE LONGEST NIGHT · 2026</div>
   </footer>
@@ -727,8 +727,8 @@ body.touch .pause-keys{display:none}
       <article class="step" style="--sc:#f4e4ad">
         <span class="sn">STEP 02</span>
         <svg class="glyph" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="12"/><circle cx="24" cy="24" r="2.4" fill="currentColor" stroke="none"/><path d="M24 4v8M24 36v8M4 24h8M36 24h8"/></svg>
-        <h3>校准准星</h3>
-        <p>移动鼠标瞄准，按住左键让核心主炮持续开火，松开即停。准星贴近敌人时会自动锁定并追踪，别让它们溜走。</p>
+        <h3>守望者 · 自动主炮</h3>
+        <p>核心主炮「守望者」全自动索敌开火：优先锁定最接近核心的敌人，首领还会被提前盯防。无需手动瞄准，你的精力只需留给布防、升级与星爆时机。</p>
       </article>
       <article class="step" style="--sc:#e8c485">
         <span class="sn">STEP 03</span>
@@ -754,7 +754,7 @@ body.touch .pause-keys{display:none}
       </ul>
     </div>
     <div class="sheet-controls" aria-label="操作键位">
-      <span><kbd>鼠标</kbd>瞄准</span><span><kbd>左键</kbd>主炮射击</span><span><kbd>点击哨位</kbd>建造 / 强化 / 回收</span><span><kbd>1–4</kbd>选择哨塔</span><span><kbd>空格</kbd>星爆</span><span><kbd>F</kbd>加速</span><span><kbd>P / Esc</kbd>暂停</span><span><kbd>M</kbd>静音</span>
+      <span><kbd>主炮</kbd>全自动索敌开火</span><span><kbd>点击哨位</kbd>建造 / 强化 / 回收</span><span><kbd>1–4</kbd>选择哨塔</span><span><kbd>空格</kbd>星爆</span><span><kbd>F</kbd>加速</span><span><kbd>P / Esc</kbd>暂停</span><span><kbd>M</kbd>静音</span>
     </div>
     <div class="howto-extra"><b>NIGHTFALL 2.0 · 变数 / 星核 / 无尽</b><span>五处战场加长到 14 / 16 / 18 / 18 / 20 波，每波敌潮 ×1.4，中段还会插入「先影 / 再临」首领波；每一次出征随机降临 2 条「变数词缀」（狂潮、疾行、铁壁、兽潮…）；波次越高敌人越强，通关与高评级产出「星核」，可在军械库兑换永久强化；通关后开启「无尽试炼」，看你能守到第几重回响；全程零渗漏且足够快，可拿到最高的 S 评级。</span></div>
     <div class="sheet-foot"><button id="howtoBack" class="btn-ghost" type="button">返回大厅</button></div>
@@ -815,8 +815,8 @@ body.touch .pause-keys{display:none}
   <div class="hud-bl">
     <div class="weapon-card">
       <div class="kicker">SENTINEL · 核心主炮</div>
-      <div class="wname"><span>守望者</span><span class="state">在线</span></div>
-      <div class="weapon-tip">按住 <kbd>左键</kbd> 向准星持续射击 · 靠近敌人自动锁定</div>
+      <div class="wname"><span>守望者</span><span class="state">自动开火</span></div>
+      <div class="weapon-tip">全自动索敌 · 优先锁定最接近核心的敌人，首领提前盯防</div>
     </div>
     <button id="overdriveBtn" class="overdrive ready" type="button" title="星爆 (空格)">
       <span class="od-ring">
@@ -861,7 +861,7 @@ body.touch .pause-keys{display:none}
       <button id="pauseMenuBtn" class="btn-ghost" type="button">返回大厅</button>
     </div>
     <div class="pause-keys">
-      <span><kbd>左键</kbd>射击</span><span><kbd>空格</kbd>星爆</span><span><kbd>F</kbd>加速</span><span><kbd>M</kbd>静音</span><span><kbd>P</kbd>继续</span>
+      <span><kbd>主炮</kbd>自动开火</span><span><kbd>空格</kbd>星爆</span><span><kbd>F</kbd>加速</span><span><kbd>M</kbd>静音</span><span><kbd>P</kbd>继续</span>
     </div>
   </div>
 </div>
@@ -1451,7 +1451,7 @@ const AFFIXES = [
   { id: 'haste',   name: '疾行', latin: 'SWIFT',    desc: '所有敌人移速 +12%', color: '#ffcf8f' },
   { id: 'tough',   name: '铁壁', latin: 'CARAPACE', desc: '所有敌人生命 +20%', color: '#e8c485' },
   { id: 'lean',    name: '拮据', latin: 'LEAN',     desc: '击破奖励晶尘 −20%', color: '#a9d8ff' },
-  { id: 'fog',     name: '迷雾', latin: 'MIST',     desc: '主炮自动锁定距离 −40%', color: '#8fc4ff' },
+  { id: 'fog',     name: '迷雾', latin: 'MIST',     desc: '主炮自动开火频率 −25%', color: '#8fc4ff' },
   { id: 'coldod',  name: '迟滞', latin: 'LAG',      desc: '星爆冷却时间 +35%', color: '#f4e4ad' },
   { id: 'armored', name: '玄甲', latin: 'AEGIS',    desc: '首领生命 +35%', color: '#ff558d' },
   { id: 'swarm',   name: '兽潮', latin: 'SWARM',    desc: '每波额外混入一批蚀影（随波次增长）', color: '#ff9a66' },
@@ -2009,13 +2009,20 @@ function updateGame(dt) {
   if (g.muzzle > 0) g.muzzle = Math.max(0, g.muzzle - dt * 10);
 
   g.hoverPad = (g.selectedPad < 0) ? padAt(mouse.wx, mouse.wy) : -1;
-  let dx = mouse.wx - CORE.x, dy = mouse.wy - CORE.y; g.aimAngle = Math.atan2(dy, dx);
-  g.lock = nearestEnemyTo(mouse.wx, mouse.wy, hasAffix('fog') ? 23 : 38);
-  if (g.lock) g.aimAngle = Math.atan2(g.lock.y - CORE.y, g.lock.x - CORE.x);
-
-  if (g.firing && g.selectedPad < 0) {
+  // 守望者 · 核心主炮：全自动索敌与开火 —— 优先锁定最接近核心的敌人，首领略微提前
+  let tgt = null, tscore = -1e9;
+  for (const e of g.enemies) {
+    if (e.dead || e.dist < 12) continue;
+    const sc = e.dist + (e.isBoss ? 30 : 0);
+    if (sc > tscore) { tscore = sc; tgt = e; }
+  }
+  g.lock = tgt;
+  const wantAim = tgt ? Math.atan2(tgt.y - CORE.y, tgt.x - CORE.x) : Math.PI;
+  g.aimAngle += clamp(normAngle(wantAim - g.aimAngle), -10 * dt, 10 * dt);
+  const fireGap = hasAffix('fog') ? 0.2 : 0.15;
+  if (tgt) {
     g.fireCd -= dt; let guard = 0;
-    while (g.fireCd <= 0 && guard++ < 3) { fireManual(); g.fireCd += 0.15; }
+    while (g.fireCd <= 0 && guard++ < 3) { fireManual(); g.fireCd += fireGap; }
   } else if (g.fireCd < 0) g.fireCd = 0;
 
   updateTowers(dt);
@@ -2883,26 +2890,13 @@ function drawFX(c) {
 }
 
 function drawReticle(c) {
+  // 主炮已全自动索敌，这里只负责哨位悬停时的菱形提示
   const mx = mouse.cx, my = mouse.cy; if (!mouse.inside) return;
-  const lock = g.lock && !g.lock.dead, hoverPad = g.hoverPad >= 0 && g.selectedPad < 0;
-  const col = lock ? '#ff9a7a' : hoverPad ? STAGE.theme.accent : '#f2eee3';
-  const sp = 15 + g.recoil * 8 + (lock ? -2 : 0);
+  const hoverPad = g.hoverPad >= 0 && g.selectedPad < 0; if (!hoverPad) return;
+  const col = STAGE.theme.accent;
   c.save(); c.translate(mx, my); c.lineCap = 'round';
-  if (hoverPad) {
-    c.rotate(Math.PI / 4); c.strokeStyle = col; c.lineWidth = 1.8; c.strokeRect(-8, -8, 16, 16); c.rotate(-Math.PI / 4);
-    c.fillStyle = col; c.beginPath(); c.arc(0, 0, 2.2, 0, TAU); c.fill();
-  } else {
-    const dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
-    c.strokeStyle = 'rgba(5,7,11,.5)'; c.lineWidth = 4.6;
-    for (const d of dirs) { c.beginPath(); c.moveTo(d[0] * sp, d[1] * sp); c.lineTo(d[0] * (sp + 9), d[1] * (sp + 9)); c.stroke(); }
-    c.strokeStyle = col; c.lineWidth = 1.8;
-    for (const d of dirs) { c.beginPath(); c.moveTo(d[0] * sp, d[1] * sp); c.lineTo(d[0] * (sp + 9), d[1] * (sp + 9)); c.stroke(); }
-    c.save(); c.rotate(ambientT * (lock ? 1.5 : 0.5)); c.strokeStyle = rgba(col, 0.75); c.lineWidth = 1.5;
-    for (let k = 0; k < 4; k++) { c.beginPath(); c.arc(0, 0, sp + 15, k * Math.PI / 2 + 0.22, k * Math.PI / 2 + 0.78); c.stroke(); }
-    c.restore();
-    c.fillStyle = col; c.beginPath(); c.arc(0, 0, lock ? 2.7 : 1.9, 0, TAU); c.fill();
-    if (lock) { c.font = '500 9px "JetBrains Mono",monospace'; c.textAlign = 'left'; c.fillStyle = col; c.fillText('LOCK', sp + 24, 3); }
-  }
+  c.rotate(Math.PI / 4); c.strokeStyle = col; c.lineWidth = 1.8; c.strokeRect(-8, -8, 16, 16); c.rotate(-Math.PI / 4);
+  c.fillStyle = col; c.beginPath(); c.arc(0, 0, 2.2, 0, TAU); c.fill();
   c.restore();
 }
 
@@ -3204,9 +3198,9 @@ function applyTouchCopy() {
   if (!isTouchDevice()) return;
   document.body.classList.add('touch');
   const keys = document.querySelector('.menufoot .keys');
-  if (keys) keys.innerHTML = '<span><kbd>拖动屏幕</kbd>瞄准</span><span><kbd>按住屏幕</kbd>射击</span><span><kbd>点星爆</kbd>范围清场</span><span><kbd>点击哨位</kbd>部署哨塔</span>';
+  if (keys) keys.innerHTML = '<span><kbd>主炮</kbd>全自动索敌开火</span><span><kbd>点击哨位</kbd>部署哨塔</span><span><kbd>点星爆</kbd>范围清场</span>';
   const tip = document.querySelector('.weapon-tip');
-  if (tip) tip.textContent = '按住屏幕向准星持续射击 · 靠近敌人自动锁定';
+  if (tip) tip.textContent = '全自动索敌 · 优先锁定最接近核心的敌人，首领提前盯防';
 }
 function syncRotateGate() {
   const portrait = window.innerHeight > window.innerWidth;
