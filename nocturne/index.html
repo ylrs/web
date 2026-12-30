@@ -232,6 +232,13 @@ body.cheat-money .credits b,body.cheat-money .credits .gem{color:var(--gold,#e8c
 /* ---------- 06 pad panel ---------- */
 .pad-panel{position:fixed;z-index:32;width:392px;padding:18px 18px 18px;border-radius:22px;border:1px solid rgba(242,238,227,.16);background:linear-gradient(160deg,rgba(15,20,33,.94),rgba(7,10,17,.96));backdrop-filter:blur(26px) saturate(140%);-webkit-backdrop-filter:blur(26px) saturate(140%);box-shadow:0 30px 90px rgba(0,0,0,.66),inset 0 1px 0 rgba(255,255,255,.07);animation:panelIn .3s var(--ease) both}
 .pad-panel.built{width:326px}
+.pad-panel.build-mode{width:min(820px,calc(100vw - 24px))}
+.pad-panel.build-mode .pp-grid{grid-template-columns:repeat(5,1fr);gap:8px}
+.pad-panel.build-mode .tcard{padding:10px 10px 9px}
+.pad-panel.build-mode .tcard .td{display:none}
+.pad-panel.build-mode .tcard .ti{width:30px;height:30px;margin-bottom:6px}
+.pad-panel.build-mode .tcard .tn{font-size:12.5px;flex-wrap:wrap;gap:2px 5px}
+.pad-panel.build-mode .tcard .tc{margin-top:8px}
 .pp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
 .pp-kicker{font:500 9.5px/1 var(--mono);letter-spacing:.22em;color:var(--cyan)}
 .pp-title{margin-top:8px;font:600 19px/1.2 var(--serif);letter-spacing:.06em;color:var(--ivory)}
@@ -559,6 +566,9 @@ body.touch .pause-keys{display:none}
   .pad-panel .pp-title{font-size:16px;margin-top:4px}
   .pad-panel .pp-kicker{font-size:8px}
   .pp-grid{grid-template-columns:repeat(4,1fr);gap:7px}
+  .pad-panel.build-mode .pp-grid{grid-template-columns:repeat(5,1fr);gap:6px}
+  .pad-panel.build-mode .tcard{padding:7px 7px 7px}
+  .pad-panel.build-mode .tcard .tn{font-size:11px}
   .tcard{padding:8px 9px 8px}
   .tcard .ti{width:28px;height:28px;margin-bottom:5px;border-radius:8px}
   .tcard .ti svg{width:16px;height:16px}
@@ -717,8 +727,8 @@ body.touch .pause-keys{display:none}
   <footer class="menufoot reveal" style="--d:.9s">
     <div class="keys">
       <span><kbd>主炮</kbd>全自动索敌开火</span>
-      <span><kbd>点击哨位</kbd>部署 / 强化哨塔</span>
-      <span><kbd>1–4</kbd>选择哨塔</span>
+      <span><kbd>点击战场</kbd>任意点位部署 / 强化哨塔</span>
+      <span><kbd>1–9 / 0</kbd>选择哨塔</span>
       <span><kbd>空格</kbd>星爆</span>
       <span><kbd>F</kbd>加速</span>
       <span><kbd>G</kbd>全屏</span>
@@ -743,7 +753,7 @@ body.touch .pause-keys{display:none}
         <span class="sn">STEP 01</span>
         <svg class="glyph" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 5l16.5 9.5v19L24 43 7.5 33.5v-19L24 5z"/><path d="M24 17v14M17 24h14"/></svg>
         <h3>部署哨塔</h3>
-        <p>点击战场上的发光哨位，在四类哨塔中选择其一。位置决定火力覆盖范围，优先卡住长弯道与核心门前。</p>
+        <p>战场上<strong>任意位置</strong>都能落塔——点击空地即出现幽灵基座，再挑一类哨塔部署（发光哨位只是推荐点位，不是限制）。十类哨塔各有伤害类型与克制对象，位置决定火力覆盖范围，优先卡住长弯道与核心门前。</p>
       </article>
       <article class="step" style="--sc:#f4e4ad">
         <span class="sn">STEP 02</span>
@@ -775,8 +785,10 @@ body.touch .pause-keys{display:none}
       </ul>
     </div>
     <div class="sheet-controls" aria-label="操作键位">
-      <span><kbd>主炮</kbd>全自动索敌开火</span><span><kbd>点击哨位</kbd>建造 / 强化 / 回收</span><span><kbd>1–4</kbd>选择哨塔</span><span><kbd>空格</kbd>星爆</span><span><kbd>F</kbd>加速</span><span><kbd>G</kbd>全屏</span><span><kbd>P / Esc</kbd>暂停</span><span><kbd>M</kbd>静音</span>
+      <span><kbd>主炮</kbd>全自动索敌开火</span><span><kbd>点击空地</kbd>建造 / 强化 / 回收</span><span><kbd>1–9 / 0</kbd>选择哨塔</span><span><kbd>空格</kbd>星爆</span><span><kbd>F</kbd>加速</span><span><kbd>G</kbd>全屏</span><span><kbd>P / Esc</kbd>暂停</span><span><kbd>M</kbd>静音</span>
     </div>
+    <div class="howto-extra"><b>NIGHTFALL 2.3 · 克制关系（伤害类型 × 敌人抗性）</b><span><i>十塔</i> 流光炮＝实弹·通用溅射 ｜ 棱镜链＝能量·链电 ｜ 霜环＝低温·范围减速 ｜ 磁轨炮＝穿甲·直线穿透 ｜ 炽焰喷流＝灼烧·近距扇形 ｜ 蚀液迫击＝腐蚀·酸池破甲 ｜ 破片迫击＝爆裂·范围轰炸 ｜ 裁决狙击＝裁决·超远单体爆发 ｜ 震荡脉冲＝震荡·范围击退眩晕 ｜ 棱光射线＝棱光·持续激光蓄热</span>
+<span><i>十五敌</i> 蚀影·无抗 ｜ 游隼·高速，怕低温/灼烧/震荡 ｜ 铁壁·重甲，抗实弹/穿甲，怕腐蚀/能量 ｜ 织网者·死亡分裂，怕灼烧/爆裂 ｜ 裂片·虫群，怕灼烧/爆裂 ｜ 棱镜盾卫·脱战回盾，怕腐蚀，抗能量/实弹/棱光 ｜ 熔骸·免疫灼烧，血少暴走 +50% 移速，极怕低温 ｜ 蚀医·群体治疗，怕灼烧/穿甲，抗腐蚀 ｜ 幽影·相位闪现，抗实弹/爆裂/震荡，怕能量/棱光/低温 ｜ 磐甲兽·单发伤害上限 14%，怕腐蚀/灼烧 ｜ 飞萤·极速 30% 闪避，怕灼烧/爆裂 ｜ 攻城巨像·免疫击退眩晕、减速减半，穿甲/腐蚀/棱光最有效 ｜ 蓄电体·免疫能量，挨电后超频，怕爆裂/腐蚀 ｜ 霜晶·免疫低温、周期冰甲，极怕灼烧 ｜ 深渊使徒·首领，穿甲与腐蚀最有效</span></div>
     <div class="howto-extra"><b>NIGHTFALL 2.2 · 百波 / 变数 / 星核 / 无尽</b><span>五处战场各 100 波，每波敌潮 ×1.4，整十波为主帅「再临」首领波、第 100 波为终局首领；每一次出征随机降临 2 条「变数词缀」（狂潮、疾行、铁壁、兽潮…）；波次越高敌人越强，通关与高评级产出「星核」，可在军械库兑换永久强化；通关后开启「无尽试炼」，看你能守到第几重回响；全程零渗漏且足够快，可拿到最高的 S 评级。</span></div>
     <div class="sheet-foot"><button id="howtoBack" class="btn-ghost" type="button">返回大厅</button></div>
   </div>
@@ -1121,13 +1133,23 @@ function nearestPathAngle(x, y) {
   const p = PATH_PTS[best]; return Math.atan2(p.y - y, p.x - x);
 }
 
+const DMG_TYPES = { pulse: '实弹', arc: '能量', cryo: '低温', rail: '穿甲', flame: '灼烧', acid: '腐蚀', blast: '爆裂', judge: '裁决', sonic: '震荡', beam: '棱光' };
 const ENEMIES = {
-  shade:   { name: '蚀影',   hp: 52,   speed: 92,  reward: 7,  dmg: 1, r: 14, color: '#ff6242' },
-  swift:   { name: '游隼',   hp: 36,   speed: 148, reward: 6,  dmg: 1, r: 12, color: '#ffa45e' },
-  bulwark: { name: '铁壁',   hp: 190,  speed: 66,  reward: 16, dmg: 3, r: 21, color: '#ffd27a' },
-  weaver:  { name: '织网者', hp: 112,  speed: 82,  reward: 12, dmg: 3, r: 18, color: '#ff558d' },
-  shard:   { name: '裂片',   hp: 24,   speed: 128, reward: 3,  dmg: 1, r: 9,  color: '#ff8fb4' },
-  boss:    { name: '深渊使徒', hp: 1600, speed: 58, reward: 120, dmg: 10, r: 42, color: '#ff4a35' }
+  shade:   { name: '蚀影',   hp: 52,   speed: 92,  reward: 7,  dmg: 1, r: 14, color: '#ff6242', res: {}, ab: '无抗性 · 均衡' },
+  swift:   { name: '游隼',   hp: 36,   speed: 148, reward: 6,  dmg: 1, r: 12, color: '#ffa45e', res: { cryo: 1.25, flame: 1.25, sonic: 1.25, arc: 0.7 }, ab: '高速 · 怕霜环/灼烧/震荡，绝缘抗电' },
+  bulwark: { name: '铁壁',   hp: 190,  speed: 66,  reward: 16, dmg: 3, r: 21, color: '#ffd27a', res: { pulse: 0.5, rail: 0.55, blast: 0.75, sonic: 0.9, arc: 1.3, acid: 1.6, beam: 1.15, cryo: 0.85 }, ab: '重甲 · 耐实弹/穿甲/爆裂，怕腐蚀与能量' },
+  weaver:  { name: '织网者', hp: 112,  speed: 82,  reward: 12, dmg: 3, r: 18, color: '#ff558d', res: { flame: 1.6, blast: 1.25, acid: 0.8, rail: 0.85 }, ab: '死亡分裂 2 只裂片 · 怕灼烧与爆裂' },
+  shard:   { name: '裂片',   hp: 24,   speed: 128, reward: 3,  dmg: 1, r: 9,  color: '#ff8fb4', res: { flame: 1.3, blast: 1.2 }, ab: '虫群 · 怕范围灼烧/爆裂' },
+  aegis:   { name: '棱镜盾卫', hp: 168, speed: 74, reward: 18, dmg: 3, r: 20, color: '#7fe6ee', res: { arc: 0.4, beam: 0.6, cryo: 0.8, pulse: 0.8, blast: 0.9, rail: 1.05, acid: 1.6, flame: 1.0 }, ab: '能量护盾 · 脱战 1.5 秒后每秒再生 4% 生命；腐蚀可压下护盾，实弹/能量/棱光乏力' },
+  magma:   { name: '熔骸',   hp: 150,  speed: 70, reward: 16, dmg: 3, r: 19, color: '#ff7a3c', res: { flame: 0.15, cryo: 1.7, blast: 1.15, beam: 1.1, sonic: 0.9, pulse: 0.8, acid: 0.75, arc: 0.9 }, ab: '熔核之躯 · 免疫灼烧；生命低于 40% 暴走，移速 +50%；极怕低温' },
+  mender:  { name: '蚀医',   hp: 128,  speed: 78,  reward: 15, dmg: 2, r: 17, color: '#b7f26b', res: { flame: 1.6, rail: 1.35, acid: 0.5, cryo: 0.9, pulse: 1.0, arc: 1.0 }, ab: '每 2.8 秒治疗 170 范围内友军 7% 最大生命；怕灼烧与磁轨点杀' },
+  phantom: { name: '幽影',   hp: 110,  speed: 104, reward: 14, dmg: 2, r: 16, color: '#b79bff', res: { pulse: 0.35, blast: 0.5, sonic: 0.45, rail: 0.8, flame: 0.9, cryo: 1.15, arc: 1.35, beam: 1.3, acid: 1.1, judge: 1.0 }, ab: '相位体 · 实弹/爆裂/震荡大幅减伤，怕能量、棱光与低温；每 3.6 秒向前闪现 46 距离' },
+  carapace:{ name: '磐甲兽', hp: 320,  speed: 55,  reward: 24, dmg: 4, r: 24, color: '#c9a15a', res: { pulse: 0.4, rail: 0.35, blast: 0.6, sonic: 0.7, beam: 1.25, flame: 1.3, acid: 1.5, cryo: 1.05, arc: 1.0, judge: 1.0 }, ab: '硬化甲壳 · 单次受击最多损失 14% 最大生命（抗狙杀/穿透）；怕持续腐蚀与灼烧' },
+  wisp:    { name: '飞萤',   hp: 26,   speed: 185, reward: 8,  dmg: 1, r: 10, color: '#ffe66b', res: { cryo: 0.5, sonic: 0.6, flame: 1.5, blast: 1.35, beam: 1.2, pulse: 0.9 }, ab: '极速 · 30% 概率闪避单次非持续伤害（弹道/射线/爆炸），怕灼烧与爆裂' },
+  juggernaut:{ name: '攻城巨像', hp: 520, speed: 46, reward: 30, dmg: 6, r: 28, color: '#d98a3c', res: { sonic: 0.15, cryo: 0.55, pulse: 0.7, blast: 0.65, flame: 0.85, rail: 1.15, acid: 1.3, beam: 1.15, arc: 0.9, judge: 1.0 }, ab: '巨像 · 几乎免疫击退/眩晕（仅 15% 生效）且减速减半；抵达核心重创 6 点；穿甲/腐蚀/棱光最有效' },
+  volt:    { name: '蓄电体', hp: 120,  speed: 88,  reward: 15, dmg: 2, r: 17, color: '#4fd8ff', res: { arc: 0.1, beam: 0.6, pulse: 0.8, cryo: 0.9, rail: 1.1, flame: 1.1, acid: 1.25, blast: 1.3, judge: 1.0, sonic: 1.0 }, ab: '蓄电体 · 几乎免疫能量与棱光；挨到能量/棱光伤害后超频，移速 +35% 持续 2 秒；怕爆裂与腐蚀' },
+  rime:    { name: '霜晶',   hp: 180,  speed: 70,  reward: 20, dmg: 3, r: 21, color: '#bfe9ff', res: { cryo: 0.15, flame: 1.7, blast: 1.2, beam: 1.25, rail: 0.9, pulse: 0.85, acid: 1.15, arc: 1.0, judge: 1.0, sonic: 0.95 }, ab: '寒晶外壳 · 几乎免疫低温；每 3.5 秒凝出一层 25% 最大生命的冰甲吸收伤害；极怕灼烧' },
+  boss:    { name: '深渊使徒', hp: 1600, speed: 58, reward: 120, dmg: 10, r: 42, color: '#ff4a35', res: { pulse: 0.85, arc: 0.85, beam: 0.95, sonic: 0.8, cryo: 0.55, rail: 1.05, flame: 0.9, acid: 1.1, blast: 0.9 }, ab: '首领 · 穿甲与腐蚀最有效，减速/击退/眩晕效果大幅削弱' }
 };
 
 const TURRETS = {
@@ -1154,14 +1176,98 @@ const TURRETS = {
     trait: '蓄力射出贯穿弹道，可一次洞穿多个敌人；射速偏慢，适合放在长直道旁；Lv.5 / Lv.6 超频档穿透与伤害大幅提升。',
     levels: [{ dmg: 85, rate: 0.55, range: 280, pierce: 3 }, { dmg: 135, rate: 0.62, range: 305, pierce: 4 }, { dmg: 210, rate: 0.7, range: 330, pierce: 6 }, { dmg: 320, rate: 0.78, range: 352, pierce: 8 }, { dmg: 470, rate: 0.84, range: 374, pierce: 10 }, { dmg: 680, rate: 0.90, range: 396, pierce: 13 }],
     up: [120, 180, 340, 640, 1350]
+  },
+  flame: {
+    name: '炽焰喷流', latin: 'FLAME JET', color: '#ff9a4c', cost: 130, desc: '近距扇形 · 持续灼烧',
+    trait: '向目标喷出扇形烈焰，一次灼烧扇面内全部敌人并附加 2 秒燃烧（每秒追加 50% 伤害）；射程短、范围大——克制虫群、织网者与蚀医；对熔骸几乎无效。',
+    levels: [
+      { dmg: 7,  rate: 5.0, range: 112, cone: 0.40, burn: 0.5 },
+      { dmg: 11, rate: 5.5, range: 122, cone: 0.42, burn: 0.55 },
+      { dmg: 17, rate: 6.0, range: 132, cone: 0.44, burn: 0.6 },
+      { dmg: 26, rate: 6.5, range: 142, cone: 0.46, burn: 0.65 },
+      { dmg: 38, rate: 7.0, range: 152, cone: 0.48, burn: 0.7 },
+      { dmg: 54, rate: 7.5, range: 160, cone: 0.50, burn: 0.75 }
+    ],
+    up: [100, 170, 320, 600, 1250]
+  },
+  acid: {
+    name: '蚀液迫击', latin: 'ACID MORTAR', color: '#d98cff', cost: 150, desc: '抛射酸池 · 破甲腐蚀',
+    trait: '抛射蚀液弹，落点炸开酸池并持续腐蚀范围内敌人（受到伤害 +15%，且护盾无法再生）；克制成群重甲、棱镜盾卫与铁壁；对蚀医效果微弱。',
+    levels: [
+      { dmg: 26, rate: 0.70, range: 230, radius: 62, poolT: 2.2, dps: 10 },
+      { dmg: 40, rate: 0.78, range: 250, radius: 68, poolT: 2.4, dps: 16 },
+      { dmg: 60, rate: 0.86, range: 272, radius: 74, poolT: 2.6, dps: 24 },
+      { dmg: 88, rate: 0.94, range: 294, radius: 80, poolT: 2.8, dps: 34 },
+      { dmg: 124, rate: 1.00, range: 314, radius: 86, poolT: 3.0, dps: 46 },
+      { dmg: 172, rate: 1.06, range: 332, radius: 92, poolT: 3.2, dps: 60 }
+    ],
+    up: [110, 190, 360, 660, 1300]
+  },
+  mortar: {
+    name: '破片迫击', latin: 'SHARD MORTAR', color: '#ffc857', cost: 140, desc: '抛射爆裂弹 · 范围轰炸',
+    trait: '朝敌群抛射爆裂弹，落点半径内全部敌人一起承受伤害；射速慢但单发爆炸伤害高，是清理虫群与织网者的主力；对重甲效果打折。',
+    levels: [
+      { dmg: 60,  rate: 0.52, range: 235, radius: 78 },
+      { dmg: 92,  rate: 0.58, range: 255, radius: 84 },
+      { dmg: 138, rate: 0.64, range: 276, radius: 90 },
+      { dmg: 205, rate: 0.70, range: 298, radius: 96 },
+      { dmg: 300, rate: 0.76, range: 318, radius: 102 },
+      { dmg: 430, rate: 0.82, range: 336, radius: 108 }
+    ],
+    up: [110, 190, 360, 660, 1300]
+  },
+  sniper: {
+    name: '裁决狙击', latin: 'VERDICT LANCE', color: '#ff6b6b', cost: 170, desc: '超远射程 · 单体狙杀',
+    trait: '无需接近战场：超远射程锁定最接近核心的单个敌人打出一发裁决弹（无视抗性，全身为 1.0 倍）。射速很慢，专门点杀蚀医、盾卫与首领。',
+    levels: [
+      { dmg: 150,  rate: 0.42, range: 420 },
+      { dmg: 230,  rate: 0.46, range: 440 },
+      { dmg: 340,  rate: 0.50, range: 462 },
+      { dmg: 500,  rate: 0.54, range: 486 },
+      { dmg: 720,  rate: 0.58, range: 510 },
+      { dmg: 1040, rate: 0.62, range: 530 }
+    ],
+    up: [130, 220, 420, 760, 1450]
+  },
+  sonic: {
+    name: '震荡脉冲', latin: 'SONIC PULSE', color: '#9b8cff', cost: 135, desc: '范围击退 · 短暂眩晕',
+    trait: '周期性释放震荡波：范围内全部敌人受伤并被向后击退一段距离、短暂停步（首领效果大打折扣）。伤害偏低但能把敌人按回火力网里，克制成群快攻。',
+    levels: [
+      { dmg: 14,  rate: 0.90, range: 150, push: 26, stun: 0.45 },
+      { dmg: 22,  rate: 1.00, range: 164, push: 30, stun: 0.55 },
+      { dmg: 34,  rate: 1.10, range: 178, push: 34, stun: 0.65 },
+      { dmg: 52,  rate: 1.20, range: 192, push: 40, stun: 0.75 },
+      { dmg: 78,  rate: 1.30, range: 206, push: 46, stun: 0.85 },
+      { dmg: 112, rate: 1.40, range: 218, push: 52, stun: 0.95 }
+    ],
+    up: [100, 180, 340, 620, 1250]
+  },
+  beam: {
+    name: '棱光射线', latin: 'PRISM BEAM', color: '#ff5fa2', cost: 155, desc: '持续激光 · 越烧越强',
+    trait: '对单个敌人持续射出棱光射线，照射越久伤害越高（最高 2–2.4 倍），换目标后重新蓄热。适合放在长弯道尽头磨首领与厚血敌人。',
+    levels: [
+      { dmg: 34,  range: 210, ramp: 2.0, rate: 16 },
+      { dmg: 52,  range: 224, ramp: 2.0, rate: 16 },
+      { dmg: 78,  range: 240, ramp: 2.1, rate: 16 },
+      { dmg: 118, range: 258, ramp: 2.2, rate: 16 },
+      { dmg: 176, range: 274, ramp: 2.3, rate: 16 },
+      { dmg: 250, range: 288, ramp: 2.4, rate: 16 }
+    ],
+    up: [120, 200, 380, 700, 1350]
   }
 };
-const TURRET_KEYS = ['pulse', 'arc', 'cryo', 'rail'];
+const TURRET_KEYS = ['pulse', 'arc', 'cryo', 'rail', 'flame', 'acid', 'mortar', 'sniper', 'sonic', 'beam'];
 const ICONS = {
   pulse: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12h7"/><path d="M12.5 6.5l5.5 5.5-5.5 5.5"/><path d="M7 7.5l4 4.5-4 4.5" opacity=".5"/></svg>',
   arc: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l6 8.5-6 8.5L6 12z"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/><path d="M3 5l3.2 2.4M21 5l-3.2 2.4M3 19l3.2-2.4M21 19l-3.2-2.4" stroke-linecap="round"/></svg>',
   cryo: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M20.2 7.2L3.8 16.8"/><path d="M9.5 4.5L12 6.8l2.5-2.3M9.5 19.5L12 17.2l2.5 2.3"/></svg>',
-  rail: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.5h20M2 15.5h20"/><path d="M13.5 4l7 8-7 8"/><path d="M7.5 12h13"/></svg>'
+  rail: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.5h20M2 15.5h20"/><path d="M13.5 4l7 8-7 8"/><path d="M7.5 12h13"/></svg>',
+  flame: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.6c.6 3-1.9 4.4-2.8 6.2-1.9 3.7-.2 8.3 3.6 9.6 3.2 1.1 6.4-.8 7-4.1.4-2.3-.6-4.4-2-5.8.1 1.6-.7 2.9-1.7 3.3.5-2.6-.9-5.6-4.1-9.2z"/><path d="M12 15.5c1.4.2 2.4 1.4 2.2 2.7-.2 1.3-1.5 2.1-2.7 1.8-1.2-.3-1.9-1.5-1.6-2.7.2-.9 1-1.7 2.1-1.8z"/></svg>',
+  acid: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2c3.2 3.9 5.6 6.9 5.6 10.3A5.6 5.6 0 0 1 12 19.1a5.6 5.6 0 0 1-5.6-5.6c0-3.4 2.4-6.4 5.6-10.3z"/><circle cx="10.2" cy="13.2" r="1.1" fill="currentColor" stroke="none"/><circle cx="13.8" cy="11.4" r="0.8" fill="currentColor" stroke="none"/><circle cx="13.2" cy="14.6" r="0.6" fill="currentColor" stroke="none"/></svg>',
+  mortar: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18c1.5-7 6.5-11 12.5-12.5"/><path d="M13 4l7 1.5-1.5 7"/><circle cx="5.5" cy="19" r="2.6"/><path d="M9 14.5l3.5 3.5M13.5 10l3.5 3.5"/></svg>',
+  sniper: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 1.8v4M12 18.2v4M1.8 12h4M18.2 12h4"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/></svg>',
+  sonic: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/><path d="M7.4 7.4a6.5 6.5 0 0 0 0 9.2M16.6 7.4a6.5 6.5 0 0 1 0 9.2"/><path d="M4.2 4.2a11 11 0 0 0 0 15.6M19.8 4.2a11 11 0 0 1 0 15.6"/></svg>',
+  beam: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18"/><path d="M12 3l4 9-4 9-4-9z"/><path d="M6.5 7.5L9 12l-2.5 4.5M17.5 7.5L15 12l2.5 4.5"/></svg>'
 };
 
 /* ============================================================
@@ -1419,23 +1525,45 @@ function makeLateWave(si, w, fin) {
     const k = w / 10, rn = romanNum(k - 2);
     groups.push({ t: 'boss', n: 1, delay: 1.4, gap: 1, hpMul: bossHpMulFor(w, clamp(0.82 + (k - 3) * 0.02, 0.82, 0.94)) });
     const adds = [['shade', Math.round(16 + cur * 10)], ['swift', Math.round(12 + cur * 8)], ['bulwark', Math.round(4 + cur * 3)], ['weaver', Math.round(4 + cur * 2)]];
+    if (w >= 30) adds.push(['aegis', Math.round(3 + cur * 2.5)], ['magma', Math.round(3 + cur * 2)], ['mender', Math.round(2 + cur * 1.5)], ['phantom', Math.round(3 + cur * 2)]);
+    if (w >= 40) adds.push(['carapace', Math.round(2 + cur * 1.5)], ['volt', Math.round(3 + cur * 2)], ['rime', Math.round(2 + cur * 1.5)], ['wisp', Math.round(6 + cur * 5)], ['juggernaut', Math.round(1 + cur)]);
     let d = 3.2;
     adds.forEach(([t, n]) => {
-      groups.push({ t, n: Math.round(n / WAVE_DENSITY), delay: d, gap: t === 'bulwark' ? 1.5 : (t === 'weaver' ? 1.35 : 0.42), hpMul: 1 + cur * 0.35 });
+      groups.push({ t, n: Math.round(n / WAVE_DENSITY), delay: d, gap: t === 'bulwark' ? 1.5 : t === 'weaver' ? 1.35 : t === 'mender' ? 1.6 : (t === 'aegis' || t === 'magma' || t === 'phantom' || t === 'volt' || t === 'rime') ? 1.1 : t === 'carapace' ? 1.6 : t === 'juggernaut' ? 2.2 : t === 'wisp' ? 0.45 : 0.42, hpMul: 1 + cur * 0.35 });
       d += 2.2 + n * 0.16;
     });
     return { name: `${fin.bossName} · 再临 ${rn}`, boss: true, bossName: fin.bossName, bossLatin: `${fin.bossLatin} · RETURN ${rn}`, groups };
   }
   const total = Math.round((54 + cur * 24) / WAVE_DENSITY);
-  const nShade = Math.round(total * 0.36), nSwift = Math.round(total * 0.24), nWeaver = Math.round(total * 0.15);
-  const nBulwark = Math.max(2, total - nShade - nSwift - nWeaver);
+  const nAegis = w >= 10 ? Math.max(1, Math.round(total * 0.07)) : 0;
+  const nMagma = w >= 12 ? Math.max(1, Math.round(total * 0.06)) : 0;
+  const nMender = w >= 14 ? Math.max(1, Math.round(total * 0.045)) : 0;
+  const nPhantom = w >= 16 ? Math.max(1, Math.round(total * 0.055)) : 0;
+  const nCarapace = w >= 20 ? Math.max(1, Math.round(total * 0.04)) : 0;
+  const nWisp = w >= 22 ? Math.max(2, Math.round(total * 0.07)) : 0;
+  const nJug = w >= 26 ? Math.max(1, Math.round(total * 0.025)) : 0;
+  const nVolt = w >= 28 ? Math.max(1, Math.round(total * 0.05)) : 0;
+  const nRime = w >= 32 ? Math.max(1, Math.round(total * 0.045)) : 0;
+  const rest = Math.max(6, total - nAegis - nMagma - nMender - nPhantom - nCarapace - nWisp - nJug - nVolt - nRime);
+  const nShade = Math.round(rest * 0.40), nSwift = Math.round(rest * 0.26), nWeaver = Math.round(rest * 0.17);
+  const nBulwark = Math.max(2, rest - nShade - nSwift - nWeaver);
   const g1 = Math.round(nShade * 0.55), g2 = Math.max(1, nShade - g1);
   const gapS = 0.44 - cur * 0.12, gapF = 0.33 - cur * 0.07;
   groups.push({ t: 'shade', n: g1, delay: 0, gap: gapS });
   groups.push({ t: 'swift', n: nSwift, delay: 1.5 + rnd() * 0.8, gap: gapF });
   groups.push({ t: 'weaver', n: nWeaver, delay: 4.2 + rnd() * 1.4, gap: 1.3 });
   groups.push({ t: 'bulwark', n: nBulwark, delay: 6.2 + rnd() * 1.8, gap: 1.45 });
-  groups.push({ t: 'shade', n: g2, delay: 8.2 + rnd() * 1.6, gap: gapS });
+  let nd = 8.2 + rnd() * 1.2;
+  if (nAegis) { groups.push({ t: 'aegis', n: nAegis, delay: nd, gap: 1.25 }); nd += 1.4 + nAegis * 0.18; }
+  if (nMagma) { groups.push({ t: 'magma', n: nMagma, delay: nd, gap: 1.05 }); nd += 1.4 + nMagma * 0.18; }
+  if (nMender) { groups.push({ t: 'mender', n: nMender, delay: nd, gap: 1.6 }); nd += 1.4 + nMender * 0.2; }
+  if (nPhantom) { groups.push({ t: 'phantom', n: nPhantom, delay: nd, gap: 1.15 }); nd += 1.4 + nPhantom * 0.18; }
+  if (nCarapace) { groups.push({ t: 'carapace', n: nCarapace, delay: nd, gap: 1.7 }); nd += 1.4 + nCarapace * 0.22; }
+  if (nWisp) { groups.push({ t: 'wisp', n: nWisp, delay: nd, gap: 0.5 }); nd += 1.4 + nWisp * 0.12; }
+  if (nJug) { groups.push({ t: 'juggernaut', n: nJug, delay: nd, gap: 2.2 }); nd += 1.6 + nJug * 0.3; }
+  if (nVolt) { groups.push({ t: 'volt', n: nVolt, delay: nd, gap: 1.2 }); nd += 1.4 + nVolt * 0.18; }
+  if (nRime) { groups.push({ t: 'rime', n: nRime, delay: nd, gap: 1.35 }); nd += 1.4 + nRime * 0.2; }
+  groups.push({ t: 'shade', n: g2, delay: nd, gap: gapS });
   return { name: bank.pre[w % bank.pre.length] + bank.post[(w * 3 + si) % bank.post.length], groups };
 }
 function buildCampaignWaves(st, si) {
@@ -1515,9 +1643,9 @@ function makeRun(diff, opts) {
     endless, affixes, endlessWaves: null, earned: 0, rank: null,
     diff, credits, core, maxCore: core, won: false,
     wave: 1, waveActive: false, waveTimer: 5.5, waveClock: 0, spawnQueue: [], waveTotal: countWave(WAVES[0]), waveKilled: 0, waveTime: 0,
-    enemies: [], towers: [], projectiles: [], particles: [], beams: [], rings: [], floaters: [],
+    enemies: [], towers: [], projectiles: [], particles: [], beams: [], rings: [], floaters: [], pools: [],
     kills: 0, shots: 0, hits: 0, time: 0, towersPlaced: 0,
-    selectedPad: -1, panelMode: null, hoverPad: -1,
+    sel: null, panelMode: null, hoverPad: -1,
     firing: false, fireCd: 0, aimAngle: Math.PI, lock: null, recoil: 0, muzzle: 0,
     odCd: 0, odMax, speed: 1, shake: 0, flash: 0, damageFlash: 0, cheatMoney: false
   };
@@ -1720,7 +1848,7 @@ function syncHUD(force) {
     if (bossLatinEl) bossLatinEl.textContent = w.bossLatin || 'ABYSS HERALD';
   }
   else bossBarEl.classList.add('hidden');
-  const showBr = !g.waveActive && g.selectedPad < 0 && mode === 'playing';
+  const showBr = !g.waveActive && !g.sel && mode === 'playing';
   nextWaveBtn.classList.toggle('hidden', !showBr);
   if (showBr) {
     if (lastBr !== g.wave || force) {
@@ -1728,7 +1856,7 @@ function syncHUD(force) {
       nwTitleEl.textContent = `第 ${pad2(g.wave)} 波 · ${nw.name}`; nwPipsEl.innerHTML = buildPips(nw);
     }
   }
-  if (g.selectedPad >= 0) {
+  if (g.sel) {
     padPanel.querySelectorAll('.tcard').forEach(c => { const tp = c.dataset.type; if (TURRETS[tp]) c.classList.toggle('cant', !cheatAfford(turretBuildCost(tp))); });
     const ub = padPanel.querySelector('#upBtn');
     if (ub && !ub.disabled) ub.classList.toggle('cant', !cheatAfford(Number(ub.dataset.cost) || 0));
@@ -1767,7 +1895,7 @@ function saveRun() {
       v: 1, stage: stageChoice, diff: g.diff, endless: !!g.endless, affixes: g.affixes || [],
       wave: g.wave, credits: Math.round(g.credits), core: g.core, maxCore: g.maxCore,
       kills: g.kills, time: g.time, towersPlaced: g.towersPlaced, earned: g.earned || 0,
-      towers: g.towers.map(t => ({ pad: t.pad, type: t.type, level: t.level, invested: t.invested || 0 })),
+      towers: g.towers.map(t => ({ pad: t.pad, x: Math.round(t.x), y: Math.round(t.y), type: t.type, level: t.level, invested: t.invested || 0 })),
       at: Date.now()
     }));
   } catch (e) {}
@@ -1825,9 +1953,11 @@ function startRun(diff, stageIdx, opts) {
     g.waveActive = false; g.waveTimer = 6; g.spawnQueue = []; g.waveKilled = 0; g.waveClock = 0;
     g.waveTotal = countWave(waveAt(g.wave));
     (r.towers || []).forEach(t => {
-      const p = PADS[t.pad], d = TURRETS[t.type]; if (!p || !d) return;
+      const d = TURRETS[t.type]; if (!d) return;
+      let x = +t.x, y = +t.y;
+      if (!Number.isFinite(x) || !Number.isFinite(y)) { const p = PADS[t.pad]; if (!p) return; x = p.x; y = p.y; }
       const lv = Math.max(1, Math.min(d.levels.length, t.level | 0));
-      g.towers.push({ pad: t.pad, type: t.type, level: lv, x: p.x, y: p.y, angle: nearestPathAngle(p.x, p.y), cd: 0.15, flash: 0, kick: 0, barrel: 1, invested: +t.invested || 0 });
+      g.towers.push({ pad: padAt(x, y), type: t.type, level: lv, x, y, angle: nearestPathAngle(x, y), cd: 0.15, flash: 0, kick: 0, barrel: 1, invested: +t.invested || 0 });
     });
   } else clearRunSave();
   mode = 'playing'; document.body.classList.add('playing');
@@ -2022,9 +2152,9 @@ function padAt(wx, wy) {
   return best;
 }
 function positionPanel() {
-  if (g.selectedPad < 0 || padPanel.classList.contains('hidden')) return;
+  if (!g.sel || padPanel.classList.contains('hidden')) return;
   if (window.innerWidth <= 900) { padPanel.style.left = ''; padPanel.style.top = ''; return; }
-  const p = PADS[g.selectedPad];
+  const p = g.sel;
   const sx = view.ox + p.x * view.scale, sy = view.oy + p.y * view.scale;
   const w = padPanel.offsetWidth || 380, h = padPanel.offsetHeight || 300;
   let x = sx + 54; if (x + w > cssW - 14) x = sx - w - 54;
@@ -2033,29 +2163,37 @@ function positionPanel() {
   padPanel.style.left = Math.round(x) + 'px'; padPanel.style.top = Math.round(y) + 'px';
 }
 function towerAtPad(i) { return g.towers.find(t => t.pad === i); }
+function towerNear(wx, wy, rad) { let b = null, bd = (rad || 46) ** 2; for (const t of g.towers) { const d = (t.x - wx) ** 2 + (t.y - wy) ** 2; if (d < bd) { bd = d; b = t; } } return b; }
+const BUILD_MARGIN = 42, TOWER_GAP = 48, CORE_GAP = 86;
+function freeSpot(wx, wy) { return { x: clamp(wx, BUILD_MARGIN, W - BUILD_MARGIN), y: clamp(wy, BUILD_MARGIN, H - BUILD_MARGIN) }; }
+function spotBlock(x, y) {
+  if ((x - CORE.x) ** 2 + (y - CORE.y) ** 2 < CORE_GAP * CORE_GAP) return 'core';
+  for (const t of g.towers) if ((t.x - x) ** 2 + (t.y - y) ** 2 < TOWER_GAP * TOWER_GAP) return 'tower';
+  return null;
+}
 function renderPadPanel() {
-  if (g.selectedPad < 0) return;
-  const i = g.selectedPad, t = towerAtPad(i);
+  if (!g.sel) return;
+  const sel = g.sel, i = sel.pad, t = towerNear(sel.x, sel.y, 46);
   const closeBtn = '<button class="pp-close" id="ppClose" type="button" aria-label="关闭面板"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
   if (!t) {
     g.panelMode = 'build';
-    padPanel.classList.remove('built');
+    padPanel.classList.remove('built'); padPanel.classList.add('build-mode');
     padPanel.innerHTML = `
-      <div class="pp-head"><div><div class="pp-kicker">SLOT ${pad2(i + 1)} · EMPTY PAD</div><div class="pp-title">部署哨塔</div></div>${closeBtn}</div>
+      <div class="pp-head"><div><div class="pp-kicker">${i >= 0 ? 'SLOT ' + pad2(i + 1) + ' · EMPTY PAD' : 'FREE SITE · 任意点位'}</div><div class="pp-title">部署哨塔</div></div>${closeBtn}</div>
       <div class="pp-grid">${TURRET_KEYS.map((k, idx) => {
         const d = TURRETS[k], cost = turretBuildCost(k);
-        return `<button class="tcard${cheatAfford(cost) ? '' : ' cant'}" type="button" data-type="${k}" style="--tc:${d.color}">
+        return `<button class="tcard${cheatAfford(cost) ? '' : ' cant'}" type="button" data-type="${k}" title="${d.desc} · ${d.trait}" style="--tc:${d.color}">
           <span class="ti">${ICONS[k]}</span>
           <span class="tn">${d.name}<em>${d.latin.split(' ')[0]}</em></span>
           <span class="td">${d.desc}</span>
-          <span class="tc"><span>◈ ${cost}</span><kbd>${idx + 1}</kbd></span>
+          <span class="tc"><span>◈ ${cost}</span><kbd>${idx === 9 ? 0 : idx + 1}</kbd></span>
         </button>`; }).join('')}</div>
-      <div class="pp-hint">点击卡片即可部署 · 也可按 1 – 4 快速选择 · 按 Esc 关闭</div>`;
+      <div class="pp-hint">点击卡片即可部署 · 也可按 1 – 9 / 0 快速选择 · 按 Esc 关闭</div>`;
     padPanel.querySelector('#ppClose').addEventListener('click', e => { e.currentTarget.blur(); closePanel(); });
     padPanel.querySelectorAll('.tcard').forEach(c => c.addEventListener('click', e => { e.currentTarget.blur(); handleBuild(c.dataset.type); }));
   } else {
     g.panelMode = 'built';
-    padPanel.classList.add('built');
+    padPanel.classList.remove('build-mode'); padPanel.classList.add('built');
     const d = TURRETS[t.type], lv = d.levels[t.level - 1], nx = d.levels[t.level] || null, lvl = t.level;
     const cost = nx ? turretUpCost(t, lvl) : 0, sell = Math.floor(t.invested * 0.6);
     const dmgMul = turretDmgMul(t.type);
@@ -2067,7 +2205,7 @@ function renderPadPanel() {
     if (t.type === 'rail') s4 = { label: '穿透上限', cur: lv.pierce, next: nx ? nx.pierce : null };
     const fmtUp = (a, b, suffix = '') => `<b>${a}${suffix}${b !== null && b !== a ? `<em class="up">→ ${b}${suffix}</em>` : ''}</b>`;
     padPanel.innerHTML = `
-      <div class="pp-head"><div class="pp-kicker">SLOT ${pad2(i + 1)} · ${d.latin}${modNote}</div></div>
+      <div class="pp-head"><div class="pp-kicker">${t.pad >= 0 ? 'SLOT ' + pad2(t.pad + 1) : 'FREE SITE'} · ${d.latin}${modNote}</div></div>
       <div class="ptype-head" style="--tc:${d.color}">
         <span class="ptype-icon">${ICONS[t.type]}</span>
         <div><h4>${d.name}</h4><small>${d.latin}</small></div>
@@ -2096,30 +2234,40 @@ function renderPadPanel() {
   padPanel.style.animation = 'none'; void padPanel.offsetWidth; padPanel.style.animation = '';
   positionPanel();
 }
-function openPanel(i) {
+function openPanelAt(wx, wy) {
   if (mode !== 'playing') return;
-  g.selectedPad = i; g.firing = false;
+  const t = towerNear(wx, wy, 46);
+  if (t) g.sel = { x: t.x, y: t.y, pad: t.pad };
+  else {
+    const s = freeSpot(wx, wy), pi = padAt(s.x, s.y);
+    g.sel = pi >= 0 ? { x: PADS[pi].x, y: PADS[pi].y, pad: pi } : { x: s.x, y: s.y, pad: -1 };
+  }
+  g.firing = false;
   renderPadPanel(); syncHUD(true);
   Sound.tone(640, 0.07, { type: 'sine', vol: 0.035, slide: 140 });
 }
+function openPanel(i) { const p = PADS[i]; if (!p) return; openPanelAt(p.x, p.y); }
 function closePanel(silent) {
-  if (!g || g.selectedPad < 0) { padPanel.classList.add('hidden'); return; }
-  g.selectedPad = -1; g.panelMode = null; padPanel.classList.add('hidden');
+  if (!g || !g.sel) { padPanel.classList.add('hidden'); return; }
+  g.sel = null; g.panelMode = null; padPanel.classList.remove('build-mode'); padPanel.classList.add('hidden');
   if (!silent) syncHUD(true);
 }
 function handleBuild(type) {
-  if (mode !== 'playing' || g.selectedPad < 0) return;
-  if (towerAtPad(g.selectedPad)) return;
+  if (mode !== 'playing' || !g.sel) return;
+  if (towerNear(g.sel.x, g.sel.y, 46)) return;
   const d = TURRETS[type], cost = turretBuildCost(type);
   if (!g.cheatMoney && g.credits < cost) { Sound.deny(); g.shake = Math.max(g.shake, 2); showToast('晶尘不足 · 击破敌人获取晶尘', '#ff8a66'); return; }
+  const p = freeSpot(g.sel.x, g.sel.y);
+  const blk = spotBlock(p.x, p.y);
+  if (blk) { Sound.deny(); showToast(blk === 'core' ? '太靠近核心 · 换个位置部署' : '与现有哨塔太近 · 换个位置部署', '#ff8a66'); return; }
   if (!g.cheatMoney) g.credits -= cost;
-  const p = PADS[g.selectedPad];
-  const t = { pad: g.selectedPad, type, level: 1, x: p.x, y: p.y, angle: nearestPathAngle(p.x, p.y), cd: 0.15, flash: 0, kick: 0, barrel: 1, invested: cost };
-  g.towers.push(t); g.towersPlaced++;
+  const pi = padAt(p.x, p.y);
+  const t = { pad: pi >= 0 ? pi : -1, type, level: 1, x: pi >= 0 ? PADS[pi].x : p.x, y: pi >= 0 ? PADS[pi].y : p.y, angle: nearestPathAngle(p.x, p.y), cd: 0.15, flash: 0, kick: 0, barrel: 1, invested: cost };
+  g.towers.push(t); g.towersPlaced++; g.sel = { x: t.x, y: t.y, pad: t.pad };
   addRing(p.x, p.y, 8, 74, 0.5, d.color, 3); addSparks(p.x, p.y, 16, d.color, { min: 50, max: 210 });
   Sound.build(); g.shake = Math.max(g.shake, 1.6);
   renderPadPanel(); syncHUD(true);
-  showToast(`${d.name} 已上线 · 哨位 ${pad2(g.selectedPad + 1)}`, d.color); saveRun();
+  showToast(`${d.name} 已上线` + (t.pad >= 0 ? ` · 哨位 ${pad2(t.pad + 1)}` : ' · 自由部署'), d.color); saveRun();
 }
 function handleUpgrade(t) {
   if (mode !== 'playing') return;
@@ -2142,7 +2290,7 @@ function handleSell(t) {
   renderPadPanel(); syncHUD(true);
   showToast(`已回收 ${d.name} · 晶尘 +${refund}`, '#e8c485'); saveRun();
 }
-function refreshPanelIfOpen() { if (g.selectedPad >= 0) { renderPadPanel(); syncHUD(true); } }
+function refreshPanelIfOpen() { if (g.sel) { renderPadPanel(); syncHUD(true); } }
 
 /* ============================================================
    FX HELPERS
@@ -2179,7 +2327,7 @@ function updateGame(dt) {
   if (g.recoil > 0) g.recoil = Math.max(0, g.recoil - dt * 8.5);
   if (g.muzzle > 0) g.muzzle = Math.max(0, g.muzzle - dt * 10);
 
-  g.hoverPad = (g.selectedPad < 0) ? padAt(mouse.wx, mouse.wy) : -1;
+  g.hoverPad = !g.sel ? padAt(mouse.wx, mouse.wy) : -1;
   // 守望者 · 核心主炮：全自动索敌与开火 —— 优先锁定最接近核心的敌人，首领略微提前
   let tgt = null, tscore = -1e9;
   for (const e of g.enemies) {
@@ -2200,6 +2348,8 @@ function updateGame(dt) {
   updateWave(dt);
   if (mode !== 'playing') return;
   updateEnemies(dt);
+  if (mode !== 'playing') return;
+  updatePools(dt);
   if (mode !== 'playing') return;
   updateProjectiles(dt);
   updateFX(dt);
@@ -2266,7 +2416,9 @@ function spawnEnemy(item) {
   const e = {
     id: nextId++, type: item.type, hp: def.hp * mul, maxHp: def.hp * mul, dist: -16 - rand(16), speed: def.speed * spdK,
     r: def.r, reward: Math.max(1, Math.round(def.reward * rewK)), dmg: def.dmg, color: def.color, off: rand(-9, 9), seed: rand(20), wob: rand(TAU),
-    slow: 0, slowT: 0, flash: 0, dead: false, x: 0, y: 0, ang: 0, isBoss, born: g.time
+    slow: 0, slowT: 0, flash: 0, dead: false, x: 0, y: 0, ang: 0, isBoss, born: g.time,
+    res: def.res || null, corrodeT: 0, burnT: 0, burnDps: 0, stunT: 0, lastHurt: -99, healT: 1.2 + rand(1.5),
+    phaseT: 2.2 + rand(2), ice: 0, iceT: 1.6 + rand(1.6), overT: 0
   };
   g.enemies.push(e); posEnemy(e);
   if (e.isBoss) {
@@ -2286,27 +2438,100 @@ function updateEnemies(dt) {
     if (e.dead) continue;
     if (e.flash > 0) e.flash = Math.max(0, e.flash - dt * 6);
     if (e.slowT > 0) { e.slowT -= dt; if (e.slowT <= 0) e.slow = 0; }
-    const slowK = e.slowT > 0 ? e.slow * (e.isBoss ? 0.5 : 1) : 0;
-    e.dist += e.speed * (1 - slowK) * dt;
+    if (e.corrodeT > 0) e.corrodeT = Math.max(0, e.corrodeT - dt);
+    if (e.burnT > 0) { e.burnT -= dt; if (e.burnDps > 0) { hurt(e, e.burnDps * dt, e.color, { src: 'flame', dot: true }); if (e.dead) continue; } }
+    // 敌人能力：再生护盾（棱镜盾卫）/ 群体治疗（蚀医）/ 暴走（熔骸）
+    if (e.type === 'aegis' && e.hp < e.maxHp && e.corrodeT <= 0 && g.time - e.lastHurt > 1.5) {
+      e.hp = Math.min(e.maxHp, e.hp + e.maxHp * 0.04 * dt);
+      if (Math.random() < dt * 3) addSparks(e.x, e.y, 1, '#7fe6ee', { min: 8, max: 40, life: 0.5 });
+    }
+    if (e.type === 'mender') {
+      e.healT -= dt;
+      if (e.healT <= 0) {
+        e.healT = 2.8; let healed = 0;
+        for (const o of g.enemies) {
+          if (o === e || o.dead || o.hp >= o.maxHp) continue;
+          if ((o.x - e.x) ** 2 + (o.y - e.y) ** 2 > 170 * 170) continue;
+          o.hp = Math.min(o.maxHp, o.hp + o.maxHp * 0.07); healed++;
+          if (g.floaters.length < 30) addFloater(o.x, o.y - o.r - 10, '+' + Math.round(o.maxHp * 0.07), '#b7f26b', 11, 0.55);
+        }
+        if (healed) addRing(e.x, e.y, 10, 170, 0.5, '#b7f26b', 2);
+      }
+    }
+    let berserk = 1;
+    if (e.type === 'magma' && e.hp < e.maxHp * 0.4) { berserk = 1.5; if (Math.random() < dt * 5) addSparks(e.x, e.y, 1, '#ffb04a', { min: 10, max: 50, life: 0.5 }); }
+    if (e.type === 'volt' && e.overT > 0) { e.overT -= dt; berserk = 1.35; }
+    if (e.type === 'phantom') {
+      e.phaseT -= dt;
+      if (e.phaseT <= 0 && e.dist < PATH_LEN - 90) {
+        e.phaseT = 3.6; const od = e.dist; e.dist = Math.min(PATH_LEN - 40, e.dist + 46); posEnemy(e);
+        addRing(e.x, e.y, 5, 34, 0.3, '#b79bff', 2); addSparks(e.x, e.y, 8, '#b79bff', { min: 20, max: 110 }); void od;
+      }
+    }
+    if (e.type === 'rime') {
+      e.iceT -= dt;
+      if (e.iceT <= 0) { e.iceT = 3.5; if (e.ice < e.maxHp * 0.25) { e.ice = e.maxHp * 0.25; addRing(e.x, e.y, 6, 26, 0.3, '#bfe9ff', 2); } }
+    }
+    let stunK = 1;
+    if (e.stunT > 0) { e.stunT -= dt; stunK = 0; }
+    const slowRes = e.isBoss ? 0.5 : (e.type === 'juggernaut' ? 0.5 : 1);
+    const slowK = e.slowT > 0 ? e.slow * slowRes : 0;
+    e.dist += e.speed * berserk * stunK * (1 - slowK) * dt;
     posEnemy(e);
     if (e.isBoss && Math.random() < dt * 14) addSparks(e.x - Math.cos(e.ang) * e.r, e.y - Math.sin(e.ang) * e.r, 1, '#ff5d3a', { min: 10, max: 60, life: 0.8, grav: -12 });
     if (e.dist >= PATH_LEN - 6) { reachCore(e); if (mode !== 'playing') return; }
   }
+}
+function spawnAcidPool(x, y, radius, life, dps, color) { g.pools.push({ x, y, r: radius, life, maxLife: life, dps, color: color || '#d98cff' }); }
+function updatePools(dt) {
+  if (!g.pools || !g.pools.length) return;
+  const stay = [];
+  for (const p of g.pools) {
+    p.life -= dt; if (p.life <= 0) continue;
+    if (p.life < 1 && Math.random() < dt * 10) addSparks(p.x + rand(-p.r, p.r) * 0.6, p.y + rand(-p.r, p.r) * 0.6, 1, p.color, { min: 6, max: 30, life: 0.5 });
+    for (const e of g.enemies) {
+      if (e.dead) continue;
+      if ((e.x - p.x) ** 2 + (e.y - p.y) ** 2 <= (p.r + e.r * 0.6) ** 2) hurt(e, p.dps * dt, p.color, { src: 'acid', dot: true, corrode: 0.7 });
+    }
+    stay.push(p);
+  }
+  g.pools = stay;
 }
 function spawnChild(parent, type, offDelta, distDelta) {
   const def = ENEMIES[type], hard = g.diff === 'hard', mod = stageMod(), mul = (hard ? 1.28 : 1) * (mod.enemyHp || 1) * waveHpMul() * (hasAffix('tough') ? 1.2 : 1) * (hasAffix('brittle') ? 0.88 : 1);
   const e = {
     id: nextId++, type, hp: def.hp * mul, maxHp: def.hp * mul, dist: Math.max(4, parent.dist + distDelta), speed: def.speed * (hard ? 1.05 : 1) * (mod.enemySpeed || 1) * waveSpdMul() * (hasAffix('haste') || hasAffix('brittle') ? 1.12 : 1),
     r: def.r, reward: Math.round(def.reward * (mod.rewardMul || 1)), dmg: def.dmg, color: def.color, off: clamp(parent.off + offDelta, -18, 18), seed: rand(20), wob: rand(TAU),
-    slow: 0, slowT: 0, flash: 0.14, dead: false, x: parent.x, y: parent.y, ang: parent.ang, isBoss: false, born: g.time
+    slow: 0, slowT: 0, flash: 0.14, dead: false, x: parent.x, y: parent.y, ang: parent.ang, isBoss: false, born: g.time,
+    res: def.res || null, corrodeT: 0, burnT: 0, burnDps: 0, stunT: 0, lastHurt: -99, healT: 1.2 + rand(1.5),
+    phaseT: 2.2 + rand(2), ice: 0, iceT: 1.6 + rand(1.6), overT: 0
   };
   g.enemies.push(e); posEnemy(e);
   addRing(e.x, e.y, 4, 34, 0.35, def.color, 2); addSparks(e.x, e.y, 6, def.color, { min: 30, max: 120 });
 }
 function hurt(e, dmg, color, o = {}) {
   if (!e || e.dead) return;
+  // 抗性 / 克制：按武器伤害类型乘算（蚀甲状态下全部伤害 +15%）
+  let k = (o.src && e.res && e.res[o.src] != null) ? e.res[o.src] : 1;
+  if (e.corrodeT > 0 && !o.dot) k *= 1.15;
+  dmg *= k;
+  // 敌人能力：飞萤闪避 / 磐甲兽单发上限 / 霜晶冰甲 / 蓄电体超频
+  if (e.type === 'wisp' && !o.dot && dmg > 0 && Math.random() < 0.3) {
+    if (g.floaters.length < 30) addFloater(e.x + rand(-6, 6), e.y - e.r - 10, '闪避', '#ffe66b', 11, 0.5);
+    return;
+  }
+  if (e.type === 'carapace' && !o.dot) dmg = Math.min(dmg, e.maxHp * 0.14);
+  if (e.ice > 0 && dmg > 0) {
+    const ab = Math.min(e.ice, dmg); e.ice -= ab; dmg -= ab;
+    if (g.floaters.length < 30 && ab > 0) addFloater(e.x + rand(-6, 6), e.y - e.r - 12, '冰甲 -' + Math.round(ab), '#bfe9ff', 11, 0.5);
+    if (dmg <= 0) { e.flash = Math.max(e.flash, 0.1); return; }
+  }
+  if (e.type === 'volt' && (o.src === 'arc' || o.src === 'beam')) e.overT = 2;
   const real = Math.min(dmg, e.hp);
   e.hp -= dmg; e.flash = Math.max(e.flash, 0.14);
+  e.lastHurt = g.time;
+  if (o.corrode) e.corrodeT = Math.max(e.corrodeT || 0, o.corrode);
+  if (o.burn) { e.burnT = Math.max(e.burnT || 0, o.burn); e.burnDps = Math.max(e.burnDps || 0, o.burnDps || 0); }
   if (o.slow) { e.slow = Math.max(e.slow, o.slow); e.slowT = Math.max(e.slowT, o.slowT || 2); }
   if (g.floaters.length < 40 && (o.showNum || (o.big && dmg >= 40))) addFloater(e.x + rand(-6, 6), e.y - e.r - 10, Math.round(real), o.big ? '#ffe9bd' : (color || '#f2eee3'), o.big ? 19 : 13, o.big ? 0.9 : 0.65);
   if (e.hp <= 0) killEnemy(e, color || e.color);
@@ -2380,6 +2605,23 @@ function updateTowers(dt) {
       if (dx * dx + dy * dy <= (reach + e.r * 0.4) ** 2) { if (!target || e.dist > target.dist) target = e; }
     }
     if (target) { const want = Math.atan2(target.y - t.y, target.x - t.x); t.angle += clamp(normAngle(want - t.angle), -11 * dt, 11 * dt); }
+    if (t.type === 'beam') {
+      // 棱光射线：持续照射同一目标会蓄热增伤
+      if (target) {
+        if (t.btarget === target.id) t.heat = Math.min(1, (t.heat || 0) + dt / 2.2);
+        else { t.btarget = target.id; t.heat = 0; }
+        const mult = 1 + (lv.ramp - 1) * (t.heat || 0);
+        hurt(target, turretDmgRaw('beam', lv.dmg) * mult * dt, def.color, { src: 'beam', dot: true });
+        t.flash = 0.6; t.kick = 0.5;
+        t.bcd = (t.bcd || 0) - dt;
+        if (t.bcd <= 0) {
+          t.bcd = 0.07;
+          g.beams.push({ kind: 'beam', x1: t.x + Math.cos(t.angle) * 22, y1: t.y + Math.sin(t.angle) * 22, x2: target.x, y2: target.y, life: 0.09, maxLife: 0.09, color: def.color, heat: t.heat || 0 });
+          if (Math.random() < 0.5) addSparks(target.x, target.y, 1, def.color, { min: 20, max: 100, life: 0.3 });
+        }
+        continue;
+      } else { t.btarget = 0; t.heat = Math.max(0, (t.heat || 0) - dt * 0.8); continue; }
+    }
     if (t.cd > 0) t.cd -= dt;
     if (t.cd <= 0) {
       if (target) { fireTower(t, target, lv, def); t.cd = 1 / lv.rate; }
@@ -2394,18 +2636,18 @@ function fireTower(t, target, lv, def) {
     const off = t.barrel * 5.5; t.barrel *= -1;
     const cs = Math.cos(ang), sn = Math.sin(ang);
     const mx = t.x + cs * 27 - sn * off, my = t.y + sn * 27 + cs * off;
-    g.projectiles.push({ kind: 'pulse', x: mx, y: my, vx: cs * 760, vy: sn * 760, speed: 760, dmg: turretDmgRaw('pulse', lv.dmg), splash: lv.splash || 0, target, r: 4, color: c, life: 1.5, trail: [{ x: mx, y: my }] });
+    g.projectiles.push({ kind: 'pulse', src: 'pulse', x: mx, y: my, vx: cs * 760, vy: sn * 760, speed: 760, dmg: turretDmgRaw('pulse', lv.dmg), splash: lv.splash || 0, target, r: 4, color: c, life: 1.5, trail: [{ x: mx, y: my }] });
     addSparks(mx, my, 3, c, { dir: ang, spread: 0.5, min: 30, max: 120 });
     if (now - Sound._lastPulse > 50) { Sound._lastPulse = now; Sound.pulse(); }
   } else if (t.type === 'arc') {
     let cur = target; const hit = new Set([cur.id]);
     const arcDmg = turretDmgRaw('arc', lv.dmg);
-    addLightning(t.x, t.y, cur.x, cur.y, c); hurt(cur, arcDmg, c, { showNum: true });
+    addLightning(t.x, t.y, cur.x, cur.y, c); hurt(cur, arcDmg, c, { showNum: true, src: 'arc' });
     for (let i = 1; i < lv.chain; i++) {
       let best = null, bd = 172 * 172;
       for (const e of g.enemies) { if (e.dead || hit.has(e.id)) continue; const d = (e.x - cur.x) ** 2 + (e.y - cur.y) ** 2; if (d < bd) { bd = d; best = e; } }
       if (!best) break;
-      hit.add(best.id); addLightning(cur.x, cur.y, best.x, best.y, c); hurt(best, arcDmg * Math.pow(0.86, i), c, {}); cur = best;
+      hit.add(best.id); addLightning(cur.x, cur.y, best.x, best.y, c); hurt(best, arcDmg * Math.pow(0.86, i), c, { src: 'arc' }); cur = best;
     }
     addRing(t.x, t.y, 4, 28, 0.22, c, 2); addSparks(t.x, t.y, 5, c, { min: 30, max: 130 });
     if (now - Sound._lastZap > 70) { Sound._lastZap = now; Sound.zap(); }
@@ -2414,7 +2656,7 @@ function fireTower(t, target, lv, def) {
     let hitAny = false;
     for (const e of g.enemies) {
       if (e.dead) continue; const d = Math.hypot(e.x - t.x, e.y - t.y);
-      if (d <= lv.range + e.r) { hitAny = true; hurt(e, turretDmgRaw('cryo', lv.dmg), c, { slow: lv.slow, slowT: lv.slowT }); addSparks(e.x, e.y, 2, '#bcdcff', { min: 10, max: 60 }); }
+      if (d <= lv.range + e.r) { hitAny = true; hurt(e, turretDmgRaw('cryo', lv.dmg), c, { slow: lv.slow, slowT: lv.slowT, src: 'cryo' }); addSparks(e.x, e.y, 2, '#bcdcff', { min: 10, max: 60 }); }
     }
     if (hitAny) Sound.cryo(); addSparks(t.x, t.y, 7, c, { min: 40, max: 150 });
   } else if (t.type === 'rail') {
@@ -2429,9 +2671,66 @@ function fireTower(t, target, lv, def) {
     const lastHit = list.length ? list[Math.min(list.length - 1, lv.pierce - 1)].proj + 54 : lv.range;
     const endProj = Math.min(lv.range, lastHit);
     g.beams.push({ kind: 'rail', x1: t.x + cs * 30, y1: t.y + sn * 30, x2: t.x + cs * endProj, y2: t.y + sn * endProj, life: 0.42, maxLife: 0.42, color: c, width: 5 });
-    list.slice(0, lv.pierce).forEach((o, idx) => { hurt(o.e, turretDmgRaw('rail', lv.dmg), c, { showNum: true, big: idx === 0 }); addSparks(o.e.x, o.e.y, 8, c, { min: 60, max: 260 }); });
+    list.slice(0, lv.pierce).forEach((o, idx) => { hurt(o.e, turretDmgRaw('rail', lv.dmg), c, { showNum: true, big: idx === 0, src: 'rail' }); addSparks(o.e.x, o.e.y, 8, c, { min: 60, max: 260 }); });
     addRing(t.x + cs * 44, t.y + sn * 44, 3, 28, 0.25, c, 2.5); addSparks(t.x + cs * 44, t.y + sn * 44, 6, c, { dir: ang, spread: 0.4, min: 40, max: 180 });
     g.shake = Math.max(g.shake, 4); Sound.rail();
+  } else if (t.type === 'flame') {
+    // 扇形烈焰：扇面内全部敌人受到灼烧 + 2 秒燃烧
+    const cone = lv.cone || 0.42, reach = lv.range, fdmg = turretDmgRaw('flame', lv.dmg);
+    for (const e of g.enemies) {
+      if (e.dead) continue;
+      const dx = e.x - t.x, dy = e.y - t.y, d2 = dx * dx + dy * dy;
+      if (d2 > (reach + e.r) ** 2) continue;
+      const da = Math.abs(normAngle(Math.atan2(dy, dx) - ang));
+      if (da > cone + Math.atan2(e.r, Math.max(14, Math.sqrt(d2)))) continue;
+      hurt(e, fdmg, c, { src: 'flame', burn: 2.0, burnDps: fdmg * (lv.burn || 0.5) });
+    }
+    g.beams.push({ kind: 'cone', x1: t.x, y1: t.y, x2: t.x + Math.cos(ang) * reach, y2: t.y + Math.sin(ang) * reach, ang, cone, life: 0.17, maxLife: 0.17, color: c, width: 8 });
+    addSparks(t.x + Math.cos(ang) * 26, t.y + Math.sin(ang) * 26, 3, c, { dir: ang, spread: cone, min: 80, max: 240, life: 0.32 });
+    if (now - (Sound._lastFlame || 0) > 90) { Sound._lastFlame = now; Sound.tone(170 + Math.random() * 30, 0.13, { type: 'sawtooth', vol: 0.024 }); }
+  } else if (t.type === 'acid') {
+    // 抛射蚀液迫击弹：落点炸开酸池
+    const off = t.barrel * 4; t.barrel *= -1;
+    const cs = Math.cos(ang), sn = Math.sin(ang);
+    const mx = t.x + cs * 24 - sn * off, my = t.y + sn * 24 + cs * off;
+    g.projectiles.push({ kind: 'acid', src: 'acid', x: mx, y: my, vx: cs * 430, vy: sn * 430, speed: 430, dmg: turretDmgRaw('acid', lv.dmg), radius: lv.radius, poolT: lv.poolT, dps: turretDmgRaw('acid', lv.dps), splash: 0, target, r: 6, color: c, life: 2.4, trail: [{ x: mx, y: my }] });
+    addSparks(mx, my, 4, c, { dir: ang, spread: 0.4, min: 40, max: 150 });
+    if (now - (Sound._lastAcid || 0) > 120) { Sound._lastAcid = now; Sound.tone(250, 0.15, { type: 'triangle', vol: 0.035, slide: -80 }); }
+  } else if (t.type === 'mortar') {
+    const off = t.barrel * 4; t.barrel *= -1;
+    const cs = Math.cos(ang), sn = Math.sin(ang);
+    const mx = t.x + cs * 24 - sn * off, my = t.y + sn * 24 + cs * off;
+    g.projectiles.push({ kind: 'mortar', src: 'blast', x: mx, y: my, vx: cs * 400, vy: sn * 400, speed: 400, dmg: turretDmgRaw('mortar', lv.dmg), radius: lv.radius, splash: 0, target, r: 7, color: c, life: 2.6, trail: [{ x: mx, y: my }] });
+    addSparks(mx, my, 5, c, { dir: ang, spread: 0.5, min: 50, max: 170 });
+    if (now - (Sound._lastMortar || 0) > 120) { Sound._lastMortar = now; Sound.tone(140, 0.18, { type: 'square', vol: 0.03, slide: -40 }); }
+  } else if (t.type === 'sniper') {
+    // 超远单体裁决弹：瞬发命中，无抗性乘区（judge 全 1.0）
+    const cs = Math.cos(ang), sn = Math.sin(ang);
+    g.beams.push({ kind: 'rail', x1: t.x + cs * 30, y1: t.y + sn * 30, x2: target.x, y2: target.y, life: 0.3, maxLife: 0.3, color: c, width: 3.2 });
+    addRing(target.x, target.y, 4, 30, 0.22, c, 2.4); addSparks(target.x, target.y, 10, c, { min: 60, max: 240 });
+    addRing(t.x + cs * 42, t.y + sn * 42, 3, 24, 0.2, c, 2.2); addSparks(t.x + cs * 42, t.y + sn * 42, 6, c, { dir: ang, spread: 0.35, min: 50, max: 200 });
+    hurt(target, turretDmgRaw('sniper', lv.dmg), c, { src: 'judge', showNum: true, big: true });
+    g.shake = Math.max(g.shake, 3.2);
+    if (now - (Sound._lastSniper || 0) > 120) { Sound._lastSniper = now; Sound.rail(); }
+  } else if (t.type === 'sonic') {
+    addRing(t.x, t.y, 12, lv.range, 0.5, c, 2.2); addRing(t.x, t.y, 6, lv.range * 0.6, 0.34, '#e6e0ff', 1.4);
+    let hitAny = false;
+    for (const e of g.enemies) {
+      if (e.dead) continue;
+      const dx = e.x - t.x, dy = e.y - t.y;
+      if (dx * dx + dy * dy > (lv.range + e.r) ** 2) continue;
+      hitAny = true;
+      hurt(e, turretDmgRaw('sonic', lv.dmg), c, { src: 'sonic' });
+      if (e.dead) continue;
+      const bossK = e.isBoss ? 0.22 : (e.type === 'juggernaut' ? 0.15 : 1);
+      e.dist = Math.max(2, e.dist - lv.push * bossK);
+      e.stunT = Math.max(e.stunT || 0, lv.stun * bossK);
+      posEnemy(e);
+    }
+    if (hitAny) addSparks(t.x, t.y, 8, c, { min: 50, max: 180 });
+    Sound.tone(300, 0.16, { type: 'sine', vol: 0.035, slide: -120 });
+  } else if (t.type === 'beam') {
+    // 持续棱光射线：走 updateTowers 的独立分支，此处不触发
   }
 }
 function updateProjectiles(dt) {
@@ -2466,11 +2765,22 @@ function updateProjectiles(dt) {
         hurt(hit, p.dmg, '#ffe9bd', {});
         addSparks(p.x, p.y, 5, '#ffe9bd', { min: 40, max: 160 }); addRing(p.x, p.y, 3, 20, 0.16, '#ffe9bd', 2);
         Sound.hit();
+      } else if (p.kind === 'mortar') {
+        for (const e of g.enemies) { if (e.dead) continue; if ((e.x - p.x) ** 2 + (e.y - p.y) ** 2 <= (p.radius + e.r) ** 2) hurt(e, p.dmg, p.color, { src: 'blast' }); }
+        addRing(p.x, p.y, 8, p.radius, 0.34, p.color, 3); addRing(p.x, p.y, 4, p.radius * 0.55, 0.24, '#fff3d6', 2);
+        addSparks(p.x, p.y, 18, p.color, { min: 60, max: 260 });
+        g.shake = Math.max(g.shake, 2.4);
+        Sound.tone(110, 0.22, { type: 'triangle', vol: 0.05, slide: -30 });
+      } else if (p.kind === 'acid') {
+        spawnAcidPool(p.x, p.y, p.radius, p.poolT, p.dps, p.color);
+        for (const e of g.enemies) { if (e.dead) continue; if ((e.x - p.x) ** 2 + (e.y - p.y) ** 2 <= (p.radius + e.r) ** 2) hurt(e, p.dmg, p.color, { src: 'acid', corrode: 2.5 }); }
+        addRing(p.x, p.y, 6, p.radius, 0.32, p.color, 2.4); addSparks(p.x, p.y, 14, p.color, { min: 50, max: 220 });
+        Sound.tone(160, 0.2, { type: 'sine', vol: 0.05, slide: -80 });
       } else {
-        hurt(hit, p.dmg, p.color, {});
+        hurt(hit, p.dmg, p.color, { src: p.src || null });
         if (p.splash > 0) {
           addRing(p.x, p.y, 6, p.splash, 0.24, p.color, 2.2);
-          for (const e of g.enemies) { if (e.dead || e === hit) continue; if ((e.x - hit.x) ** 2 + (e.y - hit.y) ** 2 <= p.splash * p.splash) hurt(e, p.dmg * 0.55, p.color, {}); }
+          for (const e of g.enemies) { if (e.dead || e === hit) continue; if ((e.x - hit.x) ** 2 + (e.y - hit.y) ** 2 <= p.splash * p.splash) hurt(e, p.dmg * 0.55, p.color, { src: p.src || null }); }
         }
         addSparks(p.x, p.y, 4, p.color, { min: 40, max: 150 }); addRing(p.x, p.y, 3, 18, 0.16, p.color, 2);
       }
@@ -2859,10 +3169,74 @@ function drawTowerArt(c, type, level, x, y, angle, time, kick, flash) {
     c.fillStyle = col; c.fillRect(41, -2.2, 6, 4.4);
     gr = c.createRadialGradient(48, 0, 0, 48, 0, 15); gr.addColorStop(0, rgba(col, 0.36)); gr.addColorStop(1, rgba(col, 0)); c.fillStyle = gr; c.beginPath(); c.arc(48, 0, 15, 0, TAU); c.fill();
     c.fillStyle = rgba(col, 0.95); c.beginPath(); c.arc(-13, 0, 3.6, 0, TAU); c.fill();
+  } else if (type === 'flame') {
+    c.fillStyle = '#2a1a12'; c.strokeStyle = 'rgba(242,238,227,.2)'; c.lineWidth = 1.2;
+    c.beginPath(); c.arc(-11, 0, 9, 0, TAU); c.fill(); c.stroke();
+    for (const s of [-1, 1]) { c.beginPath(); c.ellipse(-11, s * 10, 5.5, 3.6, 0, 0, TAU); c.fillStyle = '#3a2216'; c.fill(); c.strokeStyle = rgba(col, 0.55); c.stroke(); }
+    c.fillStyle = '#1b2537'; c.strokeStyle = 'rgba(242,238,227,.18)';
+    c.beginPath(); c.moveTo(-6, -7); c.lineTo(13, -5); c.lineTo(21, -3.4); c.lineTo(21, 3.4); c.lineTo(13, 5); c.lineTo(-6, 7); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = '#33455f'; c.fillRect(19, -6, 8, 12); c.strokeRect(19, -6, 8, 12);
+    const fl = 0.7 + 0.3 * Math.sin(time * 19);
+    gr = c.createRadialGradient(30, 0, 0, 30, 0, 16 * fl); gr.addColorStop(0, rgba('#fff3c4', 0.9)); gr.addColorStop(0.4, rgba(col, 0.65 * fl)); gr.addColorStop(1, rgba(col, 0));
+    c.fillStyle = gr; c.beginPath(); c.arc(31, 0, 16 * fl, 0, TAU); c.fill();
+    c.fillStyle = rgba(col, 0.95); c.beginPath(); c.arc(-11, 0, 4.2, 0, TAU); c.fill();
+  } else if (type === 'acid') {
+    c.fillStyle = '#1a2233'; c.strokeStyle = 'rgba(242,238,227,.2)'; c.lineWidth = 1.2;
+    c.beginPath(); c.arc(-9, 0, 12, 0, TAU); c.fill(); c.stroke();
+    c.beginPath(); c.arc(-9, 0, 7.5, 0, TAU); c.fillStyle = rgba(col, 0.35); c.fill(); c.strokeStyle = rgba(col, 0.7); c.stroke();
+    c.fillStyle = rgba('#f0d8ff', 0.7);
+    for (let k = 0; k < 3; k++) { const ba = time * 2 + k * 2.1; c.beginPath(); c.arc(-9 + Math.cos(ba) * 4, Math.sin(ba) * 4, 1.5, 0, TAU); c.fill(); }
+    c.save(); c.translate(2, 0); c.rotate(-0.35);
+    c.fillStyle = '#22304a'; c.fillRect(-4, -8, 11, 16); c.strokeRect(-4, -8, 11, 16);
+    c.fillStyle = '#2f4160'; c.fillRect(4, -6, 26, 12); c.strokeRect(4, -6, 26, 12);
+    c.fillStyle = col; c.fillRect(28, -7, 4.6, 14);
+    c.fillStyle = '#0f1626'; c.beginPath(); c.ellipse(30, 0, 3.4, 6, 0, 0, TAU); c.fill();
+    c.restore();
+    c.fillStyle = rgba(col, 0.95); c.beginPath(); c.arc(-9, 0, 3.4, 0, TAU); c.fill();
+  } else if (type === 'mortar') {
+    c.fillStyle = '#1c2436'; c.strokeStyle = 'rgba(242,238,227,.2)'; c.lineWidth = 1.2;
+    c.beginPath(); c.ellipse(-10, 0, 12, 11, 0, 0, TAU); c.fill(); c.stroke();
+    c.save(); c.rotate(-0.45);
+    c.fillStyle = '#26324a'; c.fillRect(-8, -8, 30, 16); c.strokeRect(-8, -8, 30, 16);
+    c.fillStyle = '#0f1626'; c.beginPath(); c.ellipse(22, 0, 4, 8, 0, 0, TAU); c.fill();
+    c.strokeStyle = rgba(col, 0.8); c.lineWidth = 3; c.beginPath(); c.ellipse(22, 0, 4.6, 8.6, 0, 0, TAU); c.stroke();
+    c.restore();
+    c.fillStyle = rgba(col, 0.9);
+    c.beginPath(); c.arc(-10, 0, 6.5, time, time + 2.2); c.lineTo(-10, 0); c.closePath(); c.fill();
+    c.beginPath(); c.arc(-10, 0, 3.6, 0, TAU); c.fillStyle = '#101828'; c.fill(); c.strokeStyle = rgba(col, 0.8); c.lineWidth = 1.4; c.stroke();
+    for (const s of [-1, 1]) { c.fillStyle = '#33455f'; c.fillRect(-24, s * 9 - 3, 14, 6); c.strokeStyle = 'rgba(242,238,227,.16)'; c.strokeRect(-24, s * 9 - 3, 14, 6); }
+  } else if (type === 'sniper') {
+    c.fillStyle = '#1a2233'; c.strokeStyle = 'rgba(242,238,227,.2)'; c.lineWidth = 1.2;
+    c.beginPath(); c.moveTo(-22, -7); c.lineTo(4, -6); c.lineTo(10, -4); c.lineTo(10, 4); c.lineTo(4, 6); c.lineTo(-22, 7); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = '#0f1727'; c.fillRect(6, -2.6, 52, 5.2);
+    c.fillStyle = col; c.fillRect(8, -3.8, 6, 7.6); c.fillRect(54, -3.8, 6, 7.6);
+    c.fillStyle = '#22304a'; c.fillRect(12, 5.5, 8, 6); c.fillRect(12, -11.5, 8, 6);
+    c.fillRect(-4, -12, 14, 5); c.fillRect(-4, 7, 14, 5);
+    gr = c.createRadialGradient(62, 0, 0, 62, 0, 14); gr.addColorStop(0, rgba(col, 0.5)); gr.addColorStop(1, rgba(col, 0)); c.fillStyle = gr; c.beginPath(); c.arc(62, 0, 14, 0, TAU); c.fill();
+    c.fillStyle = rgba(col, 0.95); c.beginPath(); c.arc(62, 0, 2.6, 0, TAU); c.fill();
+  } else if (type === 'sonic') {
+    for (let k = 0; k < 3; k++) {
+      c.beginPath(); c.arc(0, 0, 14 + k * 7, -0.85 + 0.25 * Math.sin(time * 3 + k), 0.85 + 0.25 * Math.sin(time * 3 + k));
+      c.strokeStyle = rgba(col, 0.85 - k * 0.22); c.lineWidth = 2.2 - k * 0.4; c.stroke();
+    }
+    c.beginPath(); c.arc(0, 0, 11, 0, TAU); c.fillStyle = '#1a1830'; c.fill(); c.strokeStyle = col; c.lineWidth = 2; c.stroke();
+    gr = c.createRadialGradient(0, 0, 0, 0, 0, 9); gr.addColorStop(0, '#efeaff'); gr.addColorStop(0.5, col); gr.addColorStop(1, rgba(col, 0)); c.fillStyle = gr; c.beginPath(); c.arc(0, 0, 9, 0, TAU); c.fill();
+    c.fillStyle = '#fff'; c.beginPath(); c.arc(0, 0, 3, 0, TAU); c.fill();
+  } else if (type === 'beam') {
+    c.fillStyle = '#1d2336'; c.strokeStyle = 'rgba(242,238,227,.2)'; c.lineWidth = 1.2;
+    c.beginPath(); c.moveTo(-20, -9); c.lineTo(-4, -11); c.lineTo(4, -5.5); c.lineTo(4, 5.5); c.lineTo(-4, 11); c.lineTo(-20, 9); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = '#101827'; c.fillRect(2, -3.4, 30, 6.8);
+    c.fillStyle = col; c.fillRect(2, -4.6, 4.5, 9.2); c.fillRect(26, -4.6, 4.5, 9.2);
+    // 聚焦棱镜
+    c.save(); c.translate(22, 0); c.rotate(time * 1.2);
+    c.beginPath(); c.moveTo(0, -14); c.lineTo(9, 0); c.lineTo(0, 14); c.lineTo(-9, 0); c.closePath();
+    gr = c.createLinearGradient(-9, -14, 9, 14); gr.addColorStop(0, 'rgba(255,255,255,.95)'); gr.addColorStop(0.5, col); gr.addColorStop(1, rgba(col, 0.35));
+    c.fillStyle = gr; c.fill(); c.strokeStyle = 'rgba(255,250,255,.85)'; c.lineWidth = 1.1; c.stroke(); c.restore();
+    gr = c.createRadialGradient(34, 0, 0, 34, 0, 13); gr.addColorStop(0, rgba(col, 0.6)); gr.addColorStop(1, rgba(col, 0)); c.fillStyle = gr; c.beginPath(); c.arc(34, 0, 13, 0, TAU); c.fill();
   }
   if (flash > 0) {
     c.save(); c.globalCompositeOperation = 'lighter';
-    const fx = type === 'pulse' ? 31 : type === 'rail' ? 48 : type === 'arc' ? 6 : 0;
+    const fx = type === 'pulse' ? 31 : type === 'rail' ? 48 : type === 'arc' ? 6 : type === 'flame' ? 32 : type === 'acid' ? 30 : type === 'mortar' ? 30 : type === 'sniper' ? 62 : type === 'sonic' ? 8 : type === 'beam' ? 34 : 0;
     gr = c.createRadialGradient(fx, 0, 0, fx, 0, 26); gr.addColorStop(0, rgba('#fff8e8', 0.82 * flash)); gr.addColorStop(0.4, rgba(col, 0.5 * flash)); gr.addColorStop(1, rgba(col, 0));
     c.fillStyle = gr; c.beginPath(); c.arc(fx, 0, 26, 0, TAU); c.fill(); c.restore();
   }
@@ -2906,6 +3280,65 @@ function drawEnemy(c, e, time, ghost) {
     }
   } else if (e.type === 'shard') {
     c.beginPath(); c.moveTo(r * 1.35, 0); c.lineTo(-r * 0.7, r * 0.8); c.lineTo(-r * 0.7, -r * 0.8); c.closePath(); c.fillStyle = '#2b1018'; c.fill(); c.strokeStyle = col; c.lineWidth = 1.8; c.stroke();
+  } else if (e.type === 'aegis') {
+    c.scale(br, br);
+    c.beginPath(); for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3 + time * 0.5, x = Math.cos(a) * r * 1.35, y = Math.sin(a) * r * 1.35; k ? c.lineTo(x, y) : c.moveTo(x, y); } c.closePath();
+    c.strokeStyle = rgba(col, 0.55); c.lineWidth = 2; c.stroke(); c.fillStyle = rgba(col, 0.1); c.fill();
+    c.beginPath(); for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3 + Math.PI / 6, x = Math.cos(a) * r * 0.82, y = Math.sin(a) * r * 0.82; k ? c.lineTo(x, y) : c.moveTo(x, y); } c.closePath(); c.fillStyle = '#0e2630'; c.fill(); c.strokeStyle = col; c.lineWidth = 2; c.stroke();
+    c.beginPath(); c.moveTo(r * 0.45, 0); c.lineTo(0, r * 0.3); c.lineTo(-r * 0.45, 0); c.lineTo(0, -r * 0.3); c.closePath(); c.fillStyle = rgba(col, 0.92); c.fill();
+  } else if (e.type === 'magma') {
+    c.scale(br, br);
+    c.beginPath(); c.arc(0, 0, r, 0, TAU); c.fillStyle = '#2a0f08'; c.fill(); c.strokeStyle = col; c.lineWidth = 2.4; c.stroke();
+    const hot = e.hp < e.maxHp * 0.4;
+    for (let k = 0; k < 5; k++) { const a = k * TAU / 5 + time * 0.3; c.beginPath(); c.moveTo(Math.cos(a) * r * 0.25, Math.sin(a) * r * 0.25); c.lineTo(Math.cos(a) * r * 0.92, Math.sin(a) * r * 0.92); c.strokeStyle = rgba(hot ? '#ffd24a' : col, 0.8); c.lineWidth = 1.8; c.stroke(); }
+    c.beginPath(); c.arc(0, 0, r * 0.4, 0, TAU); c.fillStyle = rgba('#ffd24a', 0.9); c.fill();
+    c.beginPath(); c.arc(0, 0, r * 0.2, 0, TAU); c.fillStyle = '#fff3c8'; c.fill();
+  } else if (e.type === 'mender') {
+    c.scale(br, br);
+    c.beginPath(); for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2 + Math.PI / 4, x = Math.cos(a) * r * 0.95, y = Math.sin(a) * r * 0.95; k ? c.lineTo(x, y) : c.moveTo(x, y); } c.closePath(); c.fillStyle = '#152610'; c.fill(); c.strokeStyle = col; c.lineWidth = 2.2; c.stroke();
+    c.fillStyle = rgba(col, 0.95); c.fillRect(-r * 0.14, -r * 0.55, r * 0.28, r * 1.1); c.fillRect(-r * 0.55, -r * 0.14, r * 1.1, r * 0.28);
+    c.beginPath(); c.arc(0, 0, r * 1.28, time * 1.4, time * 1.4 + 1.1); c.strokeStyle = rgba(col, 0.55); c.lineWidth = 1.6; c.stroke();
+    c.beginPath(); c.arc(0, 0, r * 1.28, time * 1.4 + Math.PI, time * 1.4 + Math.PI + 1.1); c.stroke();
+  } else if (e.type === 'phantom') {
+    c.scale(br, br);
+    c.beginPath(); c.moveTo(r * 1.25, 0); c.lineTo(0, r * 0.95); c.lineTo(-r * 0.8, 0); c.lineTo(0, -r * 0.95); c.closePath();
+    c.fillStyle = 'rgba(60,44,110,.55)'; c.fill(); c.strokeStyle = rgba(col, 0.85); c.lineWidth = 1.8; c.setLineDash([5, 4]); c.stroke(); c.setLineDash([]);
+    c.beginPath(); c.arc(0, 0, r * 0.34, 0, TAU); c.fillStyle = rgba(col, 0.9); c.fill();
+    for (let k = 0; k < 3; k++) { const sa = time * 2 + k * TAU / 3; c.beginPath(); c.arc(Math.cos(sa) * r * 0.62, Math.sin(sa) * r * 0.62, r * 0.14, 0, TAU); c.fillStyle = '#e8e0ff'; c.fill(); }
+  } else if (e.type === 'carapace') {
+    c.beginPath(); c.ellipse(0, 0, r * 1.02, r * 0.9, 0, 0, TAU); c.fillStyle = '#2b2114'; c.fill(); c.strokeStyle = col; c.lineWidth = 2.6; c.stroke();
+    for (let k = 0; k < 4; k++) { const x = -r * 0.55 + k * r * 0.37; c.beginPath(); c.moveTo(x, -r * 0.82); c.quadraticCurveTo(x + r * 0.16, 0, x, r * 0.82); c.strokeStyle = rgba(col, 0.5); c.lineWidth = 2; c.stroke(); }
+    c.beginPath(); c.moveTo(r * 0.78, 0); c.lineTo(r * 1.32, -r * 0.36); c.lineTo(r * 1.32, r * 0.36); c.closePath(); c.fillStyle = '#3c2d1a'; c.fill(); c.strokeStyle = col; c.lineWidth = 1.6; c.stroke();
+    c.beginPath(); c.arc(r * 0.34, -r * 0.2, r * 0.1, 0, TAU); c.fillStyle = '#ffe7b0'; c.fill();
+  } else if (e.type === 'wisp') {
+    c.scale(br, br);
+    for (const s of [-1, 1]) {
+      const flap = 0.55 + 0.45 * Math.sin(time * 26 + e.wob + s);
+      c.save(); c.rotate(s * (0.55 + 0.5 * flap));
+      c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(-r * 1.3, -r * 1.5 * flap, -r * 2.1, -r * 0.2); c.quadraticCurveTo(-r * 1.1, r * 0.3, 0, r * 0.35); c.closePath();
+      c.fillStyle = rgba(col, 0.42); c.fill(); c.strokeStyle = rgba(col, 0.8); c.lineWidth = 1.2; c.stroke(); c.restore();
+    }
+    c.beginPath(); c.ellipse(0, 0, r * 0.85, r * 0.55, 0, 0, TAU); c.fillStyle = '#4a3d10'; c.fill(); c.strokeStyle = col; c.lineWidth = 1.8; c.stroke();
+    c.beginPath(); c.arc(0, 0, r * 0.26, 0, TAU); c.fillStyle = '#fff8c4'; c.fill();
+  } else if (e.type === 'juggernaut') {
+    c.scale(br, br);
+    c.beginPath(); for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4 + Math.PI / 8, rr = k % 2 ? r * 1.02 : r * 0.84, x = Math.cos(a) * rr, y = Math.sin(a) * rr; k ? c.lineTo(x, y) : c.moveTo(x, y); } c.closePath();
+    c.fillStyle = '#2a1a0c'; c.fill(); c.strokeStyle = col; c.lineWidth = 2.8; c.stroke();
+    c.beginPath(); for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3 + Math.PI / 6, x = Math.cos(a) * r * 0.55, y = Math.sin(a) * r * 0.55; k ? c.lineTo(x, y) : c.moveTo(x, y); } c.closePath(); c.fillStyle = '#3d2711'; c.fill(); c.strokeStyle = rgba(col, 0.7); c.lineWidth = 1.6; c.stroke();
+    c.beginPath(); c.arc(0, 0, r * 0.26, 0, TAU); c.fillStyle = rgba('#ffd27a', 0.95); c.fill();
+    for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2 + Math.PI / 4; c.fillStyle = '#20140a'; c.fillRect(Math.cos(a) * r * 0.72 - 2.4, Math.sin(a) * r * 0.72 - 2.4, 4.8, 4.8); }
+  } else if (e.type === 'volt') {
+    c.scale(br, br);
+    c.beginPath(); for (let k = 0; k < 10; k++) { const a = k * Math.PI / 5 + time * 0.7, rr = k % 2 ? r * 0.52 : r * 1.02, x = Math.cos(a) * rr, y = Math.sin(a) * rr; k ? c.lineTo(x, y) : c.moveTo(x, y); } c.closePath();
+    c.fillStyle = '#0d2a3a'; c.fill(); c.strokeStyle = rgba(col, 0.9); c.lineWidth = 1.8; c.stroke();
+    c.beginPath(); c.arc(0, 0, r * 0.36, 0, TAU); c.fillStyle = e.overT > 0 ? '#fff3a8' : rgba(col, 0.9); c.fill();
+    if (e.overT > 0 || Math.sin(time * 24) > 0.6) { c.strokeStyle = 'rgba(220,250,255,.85)'; c.lineWidth = 1.3; c.beginPath(); c.moveTo(-r, 0); c.lineTo(-r * 0.3, -r * 0.3); c.lineTo(r * 0.2, r * 0.2); c.lineTo(r, -r * 0.1); c.stroke(); }
+  } else if (e.type === 'rime') {
+    c.scale(br, br);
+    c.beginPath(); for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3 + Math.PI / 6, x = Math.cos(a) * r, y = Math.sin(a) * r; k ? c.lineTo(x, y) : c.moveTo(x, y); } c.closePath();
+    c.fillStyle = '#12283a'; c.fill(); c.strokeStyle = col; c.lineWidth = 2.2; c.stroke();
+    c.strokeStyle = '#e8f8ff'; c.lineWidth = 1.3; for (let k = 0; k < 3; k++) { const a = k * Math.PI / 3; c.beginPath(); c.moveTo(-Math.cos(a) * r * 0.62, -Math.sin(a) * r * 0.62); c.lineTo(Math.cos(a) * r * 0.62, Math.sin(a) * r * 0.62); c.stroke(); }
+    c.beginPath(); c.arc(0, 0, r * 0.3, 0, TAU); c.fillStyle = rgba('#e8f8ff', 0.9); c.fill();
   } else if (e.type === 'boss') {
     c.save(); c.rotate(time * 0.55);
     for (let k = 0; k < 5; k++) { c.beginPath(); c.arc(0, 0, r * 1.52, k * TAU / 5, k * TAU / 5 + 0.82); c.strokeStyle = rgba(col, 0.5); c.lineWidth = 3.2; c.stroke(); }
@@ -2927,6 +3360,10 @@ function drawEnemy(c, e, time, ghost) {
     c.globalCompositeOperation = 'lighter'; c.fillStyle = `rgba(255,255,255,${clamp(e.flash * 4.6, 0, 0.78)})`;
     c.beginPath(); c.arc(0, 0, r * 1.02, 0, TAU); c.fill(); c.globalCompositeOperation = 'source-over';
   }
+  if (e.corrodeT > 0) { c.strokeStyle = 'rgba(217,140,255,.85)'; c.lineWidth = 1.8; c.setLineDash([4, 5]); c.beginPath(); c.arc(0, 0, r * 1.22, 0, TAU); c.stroke(); c.setLineDash([]); }
+  if (e.ice > 0) { c.strokeStyle = `rgba(191,233,255,${0.35 + 0.45 * clamp(e.ice / (e.maxHp * 0.25), 0, 1)})`; c.lineWidth = 2.4; c.beginPath(); c.arc(0, 0, r * 1.12, 0, TAU); c.stroke(); }
+  if (e.stunT > 0) { c.strokeStyle = 'rgba(190,178,255,.9)'; c.lineWidth = 1.8; for (let k = 0; k < 3; k++) { const sa = time * 6 + k * TAU / 3; c.beginPath(); c.arc(Math.cos(sa) * r * 0.42, Math.sin(sa) * r * 0.42 - r * 0.9, 2.4, 0, TAU); c.stroke(); } c.beginPath(); c.ellipse(0, -r * 0.9, r * 0.62, r * 0.2, 0, 0, TAU); c.stroke(); }
+  if (e.burnT > 0) { c.globalCompositeOperation = 'lighter'; const ba = 0.25 + 0.18 * Math.sin(time * 22 + e.wob); c.fillStyle = rgba('#ff8a3c', ba); c.beginPath(); c.arc(0, 0, r * 1.05, 0, TAU); c.fill(); c.globalCompositeOperation = 'source-over'; }
   c.restore();
   if (!ghost && !e.isBoss && e.hp < e.maxHp) {
     const w = Math.max(24, r * 2.1), p = clamp(e.hp / e.maxHp, 0, 1);
@@ -3014,6 +3451,18 @@ function drawProjectiles(c) {
 }
 
 function drawFX(c) {
+  // 酸池
+  for (const p of (g.pools || [])) {
+    const a = clamp(p.life / 0.6, 0, 1), tnow = g.time;
+    c.save();
+    let pg = c.createRadialGradient(p.x, p.y, p.r * 0.15, p.x, p.y, p.r);
+    pg.addColorStop(0, rgba(p.color, 0.42 * a)); pg.addColorStop(0.7, rgba(p.color, 0.22 * a)); pg.addColorStop(1, rgba(p.color, 0));
+    c.fillStyle = pg; c.beginPath(); c.arc(p.x, p.y, p.r, 0, TAU); c.fill();
+    c.strokeStyle = rgba(p.color, 0.65 * a); c.lineWidth = 1.6; c.setLineDash([6, 8]); c.lineDashOffset = -tnow * 18;
+    c.beginPath(); c.arc(p.x, p.y, p.r * (0.96 + 0.04 * Math.sin(tnow * 6 + p.x)), 0, TAU); c.stroke(); c.setLineDash([]);
+    for (let k = 0; k < 5; k++) { const ba = k * 1.9 + tnow * 1.6, br = p.r * (0.25 + 0.5 * ((k * 0.37 + tnow * 0.5) % 1)); c.beginPath(); c.arc(p.x + Math.cos(ba) * br, p.y + Math.sin(ba) * br, 2.0 + (k % 2), 0, TAU); c.fillStyle = rgba('#f2d4ff', 0.5 * a); c.fill(); }
+    c.restore();
+  }
   // 光束 / 闪电
   c.save(); c.globalCompositeOperation = 'lighter'; c.lineCap = 'round'; c.lineJoin = 'round';
   for (const b of g.beams) {
@@ -3022,6 +3471,21 @@ function drawFX(c) {
       c.beginPath(); b.pts.forEach((p, i) => i ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y));
       c.strokeStyle = rgba(b.color, 0.28 * a); c.lineWidth = 10 * a; c.stroke();
       c.strokeStyle = `rgba(255,255,255,${0.92 * a})`; c.lineWidth = 2.3 * a + 0.4; c.stroke();
+    } else if (b.kind === 'cone') {
+      const R = Math.hypot(b.x2 - b.x1, b.y2 - b.y1) || 1, ang = b.ang;
+      const cg = c.createRadialGradient(b.x1, b.y1, 8, b.x1, b.y1, R);
+      cg.addColorStop(0, `rgba(255,246,214,${0.85 * a})`); cg.addColorStop(0.35, rgba('#ffb347', 0.6 * a)); cg.addColorStop(1, rgba('#ff6a2c', 0));
+      c.fillStyle = cg; c.beginPath(); c.moveTo(b.x1, b.y1); c.arc(b.x1, b.y1, R * (0.86 + 0.14 * a), ang - b.cone, ang + b.cone); c.closePath(); c.fill();
+      c.strokeStyle = rgba('#ffd89a', 0.45 * a); c.lineWidth = 2;
+      c.beginPath(); c.moveTo(b.x1, b.y1); c.lineTo(b.x1 + Math.cos(ang - b.cone) * R, b.y1 + Math.sin(ang - b.cone) * R); c.moveTo(b.x1, b.y1); c.lineTo(b.x1 + Math.cos(ang + b.cone) * R, b.y1 + Math.sin(ang + b.cone) * R); c.stroke();
+    } else if (b.kind === 'beam') {
+      const kk = 1 + (b.heat || 0) * 1.4, R2 = Math.hypot(b.x2 - b.x1, b.y2 - b.y1) || 1, ux = (b.x2 - b.x1) / R2, uy = (b.y2 - b.y1) / R2;
+      c.strokeStyle = rgba(b.color, 0.25 * a); c.lineWidth = 12 * kk * a; c.beginPath(); c.moveTo(b.x1, b.y1); c.lineTo(b.x2, b.y2); c.stroke();
+      c.strokeStyle = rgba(b.color, 0.75 * a); c.lineWidth = 4.2 * kk * a; c.beginPath(); c.moveTo(b.x1, b.y1); c.lineTo(b.x2, b.y2); c.stroke();
+      c.strokeStyle = `rgba(255,246,252,${0.95 * a})`; c.lineWidth = 1.6 * kk * a; c.beginPath(); c.moveTo(b.x1, b.y1); c.lineTo(b.x2, b.y2); c.stroke();
+      c.fillStyle = rgba(b.color, 0.5 * a); c.beginPath(); c.arc(b.x2, b.y2, 10 * kk * a, 0, TAU); c.fill();
+      c.fillStyle = rgba('#fff6fc', 0.85 * a); c.beginPath(); c.arc(b.x2, b.y2, 4 * kk * a, 0, TAU); c.fill();
+      void ux; void uy;
     } else if (b.kind === 'rail') {
       const dx = b.x2 - b.x1, dy = b.y2 - b.y1, len = Math.hypot(dx, dy) || 1, nx = -dy / len, ny = dx / len;
       c.strokeStyle = rgba(b.color, 0.18 * a); c.lineWidth = 24 * a; c.beginPath(); c.moveTo(b.x1, b.y1); c.lineTo(b.x2, b.y2); c.stroke();
@@ -3063,9 +3527,8 @@ function drawFX(c) {
 }
 
 function drawReticle(c) {
-  // 主炮已全自动索敌，这里只负责哨位悬停时的菱形提示
-  const mx = mouse.cx, my = mouse.cy; if (!mouse.inside) return;
-  const hoverPad = g.hoverPad >= 0 && g.selectedPad < 0; if (!hoverPad) return;
+  // 主炮已全自动索敌，这里只负责自由部署时的准星
+  const mx = mouse.cx, my = mouse.cy; if (!mouse.inside || !g || g.sel || mode !== 'playing') return;
   const col = STAGE.theme.accent;
   c.save(); c.translate(mx, my); c.lineCap = 'round';
   c.rotate(Math.PI / 4); c.strokeStyle = col; c.lineWidth = 1.8; c.strokeRect(-8, -8, 16, 16); c.rotate(-Math.PI / 4);
@@ -3075,18 +3538,27 @@ function drawReticle(c) {
 
 function drawWorld(c, time) {
   // 选中哨塔的射程环
-  if (g.selectedPad >= 0) {
-    const t = towerAtPad(g.selectedPad);
-    if (t) {
-      const d = TURRETS[t.type], lv = d.levels[t.level - 1];
-      c.save(); c.beginPath(); c.arc(t.x, t.y, lv.range, 0, TAU); c.fillStyle = rgba(d.color, 0.045); c.fill();
+  if (g.sel) {
+    const selT = towerNear(g.sel.x, g.sel.y, 46);
+    if (selT) {
+      const d = TURRETS[selT.type], lv = d.levels[selT.level - 1];
+      c.save(); c.beginPath(); c.arc(selT.x, selT.y, lv.range, 0, TAU); c.fillStyle = rgba(d.color, 0.045); c.fill();
       c.setLineDash([7, 10]); c.lineDashOffset = -time * 22; c.strokeStyle = rgba(d.color, 0.6); c.lineWidth = 1.6; c.stroke(); c.restore();
     }
   }
-  for (let i = 0; i < PADS.length; i++) drawPadBase(c, PADS[i], i, time, !!towerAtPad(i), i === g.hoverPad || i === g.selectedPad);
-  if (g.hoverPad >= 0 && g.selectedPad < 0) {
+  for (let i = 0; i < PADS.length; i++) drawPadBase(c, PADS[i], i, time, !!towerAtPad(i), i === g.hoverPad || (g.sel && g.sel.pad === i));
+  if (g.hoverPad >= 0 && !g.sel) {
     const p = PADS[g.hoverPad], t = towerAtPad(g.hoverPad);
     drawPadLabel(c, p.x, p.y - 58, (t ? '管理 ' : '部署 ') + 'SLOT ' + pad2(g.hoverPad + 1), t ? TURRETS[t.type].color : STAGE.theme.accent);
+  } else if (mode === 'playing' && mouse.inside && !g.sel) {
+    // 自由部署：光标处的幽灵基座 —— 任意位置都能落塔
+    const sp = freeSpot(mouse.wx, mouse.wy), blk = spotBlock(sp.x, sp.y);
+    c.save(); c.globalAlpha = blk ? 0.32 : 0.62;
+    drawPadBase(c, sp, 0, time, false, !blk);
+    c.restore();
+    if (blk === 'core') drawPadLabel(c, sp.x, sp.y - 58, '核心禁区', '#ff8a66');
+    else if (blk === 'tower') drawPadLabel(c, sp.x, sp.y - 58, '位置过近', '#ff8a66');
+    else drawPadLabel(c, sp.x, sp.y - 58, '点此部署', STAGE.theme.accent);
   }
   // 敌人按进度排序，越接近核心越靠前
   const sorted = [...g.enemies].sort((a, b) => a.dist - b.dist);
@@ -3272,7 +3744,7 @@ function setMoneyCheat(on, quiet) {
   if (!quiet) showToast(moneyCheat ? '后门已开启 · 晶尘 <b>∞</b>' : '后门已关闭 · 恢复常规晶尘', moneyCheat ? '#e8c485' : '#8a94a6');
   try {
     if (g && typeof syncHUD === 'function') syncHUD(true);
-    if (mode === 'playing' && g && g.selectedPad >= 0) renderPadPanel();
+    if (mode === 'playing' && g && g.sel) renderPadPanel();
   } catch (e) {}
 }
 function toggleMoneyCheat() { setMoneyCheat(!moneyCheat); }
@@ -3296,7 +3768,7 @@ function resize() {
   canvas.width = Math.max(1, Math.round(cssW * dpr)); canvas.height = Math.max(1, Math.round(cssH * dpr));
   view.scale = Math.min(cssW / W, cssH / H); view.ox = (cssW - W * view.scale) / 2; view.oy = (cssH - H * view.scale) / 2;
   updateMouseWorld();
-  if (mode === 'playing' && g.selectedPad >= 0) positionPanel();
+  if (mode === 'playing' && g && g.sel) positionPanel();
 }
 function bindUI() {
   const blurClick = (id, fn) => { const el = $(id); if (el) el.addEventListener('click', e => { e.currentTarget.blur(); fn(e); }); };
@@ -3344,11 +3816,8 @@ function bindUI() {
     Sound.init();
     mouse.cx = e.clientX; mouse.cy = e.clientY; mouse.inside = true; updateMouseWorld();
     if (mode !== 'playing') return;
-    const pi = padAt(mouse.wx, mouse.wy);
-    if (pi >= 0) { openPanel(pi); return; }
-    if (g.selectedPad >= 0) { closePanel(); return; }
-    g.firing = true;
-    try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+    if (g.sel) { closePanel(); return; }
+    openPanelAt(mouse.wx, mouse.wy);
     e.preventDefault();
   });
   window.addEventListener('blur', () => { if (g) g.firing = false; if (mode === 'playing') togglePause(); });
@@ -3367,14 +3836,14 @@ function bindUI() {
       if (code === 'Escape') {
       if (!e.repeat) {
         if (mode === 'menu' && armoryModal && !armoryModal.classList.contains('hidden')) { armoryModal.classList.add('hidden'); return; }
-        if (mode === 'playing' && g.selectedPad >= 0) closePanel(); else togglePause();
+        if (mode === 'playing' && g.sel) closePanel(); else togglePause();
       }
       return;
     }
       if (code === 'KeyP') { if (!e.repeat) togglePause(); return; }
       if (code === 'KeyF') { if (!e.repeat && mode === 'playing') toggleSpeed(); return; }
-      if (mode === 'playing' && g.selectedPad >= 0 && g.panelMode === 'build' && /^Digit[1-4]$/.test(code)) {
-        const k = TURRET_KEYS[Number(code.slice(-1)) - 1]; if (k) handleBuild(k); return;
+      if (mode === 'playing' && g.sel && g.panelMode === 'build' && /^Digit[0-9]$/.test(code)) {
+        const di = Number(code.slice(-1)), k = TURRET_KEYS[di === 0 ? 9 : di - 1]; if (k) handleBuild(k); return;
       }
     }
     if (code === 'Enter') {
@@ -3415,7 +3884,7 @@ function applyTouchCopy() {
   if (!isTouchDevice()) return;
   document.body.classList.add('touch');
   const keys = document.querySelector('.menufoot .keys');
-  if (keys) keys.innerHTML = '<span><kbd>主炮</kbd>全自动索敌开火</span><span><kbd>点击哨位</kbd>部署哨塔</span><span><kbd>点星爆</kbd>范围清场</span>';
+  if (keys) keys.innerHTML = '<span><kbd>主炮</kbd>全自动索敌开火</span><span><kbd>点击空地</kbd>任意位置部署哨塔</span><span><kbd>点星爆</kbd>范围清场</span>';
   const tip = document.querySelector('.weapon-tip');
   if (tip) tip.textContent = '全自动索敌 · 优先锁定最接近核心的敌人，首领提前盯防';
 }
@@ -3442,8 +3911,8 @@ function boot() {
 window.__nocturne = {
   get mode() { return mode; }, get g() { return g; }, get STAGE() { return STAGE; }, get stageIdx() { return stageChoice; }, get STAGES() { return STAGES; },
   get PADS() { return PADS; }, get WAVES() { return WAVES; }, get CORE() { return CORE; }, get pathLen() { return PATH_LEN; },
-  startRun, goMenu, togglePause, toggleSpeed, launchWave, triggerOverdrive, endRun, continueRun, saveRun, loadRun, clearRunSave, toggleFullscreen, fsElement, setMoneyCheat, toggleMoneyCheat, get moneyCheat() { return moneyCheat; }, padAt, openPanel, closePanel, handleBuild, handleUpgrade, handleSell, syncHUD,
-  selectStage, setStage, turretBuildCost, turretUpCost, turretDmg, bestKey, loadBestAll, TURRETS, TURRET_KEYS, view,
+  startRun, goMenu, togglePause, toggleSpeed, launchWave, triggerOverdrive, endRun, continueRun, saveRun, loadRun, clearRunSave, toggleFullscreen, fsElement, setMoneyCheat, toggleMoneyCheat, get moneyCheat() { return moneyCheat; }, padAt, openPanel, openPanelAt, closePanel, handleBuild, handleUpgrade, handleSell, syncHUD, towerNear, freeSpot, spotBlock, hurt, spawnEnemy,
+  selectStage, setStage, turretBuildCost, turretUpCost, turretDmg, bestKey, loadBestAll, TURRETS, TURRET_KEYS, ENEMIES, DMG_TYPES, view,
   get affixes() { return g.affixes; }, get endless() { return g.endless; }, get rank() { return g.rank; }, get earned() { return g.earned; },
   get meta() { return loadMeta(); }, AFFIXES, META_UPGRADES, RANK_ORDER, rollAffixes, calcRank, waveAt, makeRun, makeEndlessWave, renderArmory, buyMeta, loadMeta, saveMeta, WAVE_DENSITY, CAMPAIGN_EXTRAS, clearArmory: () => { try { localStorage.removeItem(META_KEY); } catch (e) {} }
 };
