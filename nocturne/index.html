@@ -257,6 +257,7 @@ body.cheat-money .credits b,body.cheat-money .credits .gem{color:var(--gold,#e8c
 .tcard .td{display:block;margin-top:7px;font:300 11px/1.55 var(--sans);color:var(--muted);min-height:34px}
 .tcard .tc{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font:600 12.5px/1 var(--latin);color:var(--gold);letter-spacing:.02em}
 .tcard .tc kbd{font:500 9.5px/1 var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:3px 5px}
+.tcard .tc .tdps{font:500 10px/1 var(--mono);letter-spacing:.04em;color:var(--muted);font-style:normal;margin-left:auto;margin-right:6px}
 .ptype-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
 .ptype-icon{display:grid;place-items:center;width:46px;height:46px;flex:none;border-radius:12px;background:color-mix(in srgb,var(--tc,#7cf5dd) 14%,transparent);color:var(--tc,var(--cyan))}
 .ptype-head h4{margin:0;font:600 17px/1.2 var(--sans);letter-spacing:.06em;color:var(--ivory)}
@@ -577,6 +578,7 @@ body.touch .pause-keys{display:none}
   .tcard .td{display:none}
   .tcard .tc{margin-top:5px;font-size:11.5px}
   .tcard .tc kbd{display:none}
+  .tcard .tc .tdps{margin-right:0;font-size:9px}
   .pp-hint{display:none}
   .pp-close{width:26px;height:26px}
 }
@@ -1136,20 +1138,20 @@ function nearestPathAngle(x, y) {
 const DMG_TYPES = { pulse: '实弹', arc: '能量', cryo: '低温', rail: '穿甲', flame: '灼烧', acid: '腐蚀', blast: '爆裂', judge: '裁决', sonic: '震荡', beam: '棱光' };
 const ENEMIES = {
   shade:   { name: '蚀影',   hp: 52,   speed: 92,  reward: 7,  dmg: 1, r: 14, color: '#ff6242', res: {}, ab: '无抗性 · 均衡' },
-  swift:   { name: '游隼',   hp: 36,   speed: 148, reward: 6,  dmg: 1, r: 12, color: '#ffa45e', res: { cryo: 1.25, flame: 1.25, sonic: 1.25, arc: 0.7 }, ab: '高速 · 怕霜环/灼烧/震荡，绝缘抗电' },
-  bulwark: { name: '铁壁',   hp: 190,  speed: 66,  reward: 16, dmg: 3, r: 21, color: '#ffd27a', res: { pulse: 0.5, rail: 0.55, blast: 0.75, sonic: 0.9, arc: 1.3, acid: 1.6, beam: 1.15, cryo: 0.85 }, ab: '重甲 · 耐实弹/穿甲/爆裂，怕腐蚀与能量' },
-  weaver:  { name: '织网者', hp: 112,  speed: 82,  reward: 12, dmg: 3, r: 18, color: '#ff558d', res: { flame: 1.6, blast: 1.25, acid: 0.8, rail: 0.85 }, ab: '死亡分裂 2 只裂片 · 怕灼烧与爆裂' },
-  shard:   { name: '裂片',   hp: 24,   speed: 128, reward: 3,  dmg: 1, r: 9,  color: '#ff8fb4', res: { flame: 1.3, blast: 1.2 }, ab: '虫群 · 怕范围灼烧/爆裂' },
-  aegis:   { name: '棱镜盾卫', hp: 168, speed: 74, reward: 18, dmg: 3, r: 20, color: '#7fe6ee', res: { arc: 0.4, beam: 0.6, cryo: 0.8, pulse: 0.8, blast: 0.9, rail: 1.05, acid: 1.6, flame: 1.0 }, ab: '能量护盾 · 脱战 1.5 秒后每秒再生 4% 生命；腐蚀可压下护盾，实弹/能量/棱光乏力' },
-  magma:   { name: '熔骸',   hp: 150,  speed: 70, reward: 16, dmg: 3, r: 19, color: '#ff7a3c', res: { flame: 0.15, cryo: 1.7, blast: 1.15, beam: 1.1, sonic: 0.9, pulse: 0.8, acid: 0.75, arc: 0.9 }, ab: '熔核之躯 · 免疫灼烧；生命低于 40% 暴走，移速 +50%；极怕低温' },
-  mender:  { name: '蚀医',   hp: 128,  speed: 78,  reward: 15, dmg: 2, r: 17, color: '#b7f26b', res: { flame: 1.6, rail: 1.35, acid: 0.5, cryo: 0.9, pulse: 1.0, arc: 1.0 }, ab: '每 2.8 秒治疗 170 范围内友军 7% 最大生命；怕灼烧与磁轨点杀' },
-  phantom: { name: '幽影',   hp: 110,  speed: 104, reward: 14, dmg: 2, r: 16, color: '#b79bff', res: { pulse: 0.35, blast: 0.5, sonic: 0.45, rail: 0.8, flame: 0.9, cryo: 1.15, arc: 1.35, beam: 1.3, acid: 1.1, judge: 1.0 }, ab: '相位体 · 实弹/爆裂/震荡大幅减伤，怕能量、棱光与低温；每 3.6 秒向前闪现 46 距离' },
-  carapace:{ name: '磐甲兽', hp: 320,  speed: 55,  reward: 24, dmg: 4, r: 24, color: '#c9a15a', res: { pulse: 0.4, rail: 0.35, blast: 0.6, sonic: 0.7, beam: 1.25, flame: 1.3, acid: 1.5, cryo: 1.05, arc: 1.0, judge: 1.0 }, ab: '硬化甲壳 · 单次受击最多损失 14% 最大生命（抗狙杀/穿透）；怕持续腐蚀与灼烧' },
-  wisp:    { name: '飞萤',   hp: 26,   speed: 185, reward: 8,  dmg: 1, r: 10, color: '#ffe66b', res: { cryo: 0.5, sonic: 0.6, flame: 1.5, blast: 1.35, beam: 1.2, pulse: 0.9 }, ab: '极速 · 30% 概率闪避单次非持续伤害（弹道/射线/爆炸），怕灼烧与爆裂' },
-  juggernaut:{ name: '攻城巨像', hp: 520, speed: 46, reward: 30, dmg: 6, r: 28, color: '#d98a3c', res: { sonic: 0.15, cryo: 0.55, pulse: 0.7, blast: 0.65, flame: 0.85, rail: 1.15, acid: 1.3, beam: 1.15, arc: 0.9, judge: 1.0 }, ab: '巨像 · 几乎免疫击退/眩晕（仅 15% 生效）且减速减半；抵达核心重创 6 点；穿甲/腐蚀/棱光最有效' },
-  volt:    { name: '蓄电体', hp: 120,  speed: 88,  reward: 15, dmg: 2, r: 17, color: '#4fd8ff', res: { arc: 0.1, beam: 0.6, pulse: 0.8, cryo: 0.9, rail: 1.1, flame: 1.1, acid: 1.25, blast: 1.3, judge: 1.0, sonic: 1.0 }, ab: '蓄电体 · 几乎免疫能量与棱光；挨到能量/棱光伤害后超频，移速 +35% 持续 2 秒；怕爆裂与腐蚀' },
-  rime:    { name: '霜晶',   hp: 180,  speed: 70,  reward: 20, dmg: 3, r: 21, color: '#bfe9ff', res: { cryo: 0.15, flame: 1.7, blast: 1.2, beam: 1.25, rail: 0.9, pulse: 0.85, acid: 1.15, arc: 1.0, judge: 1.0, sonic: 0.95 }, ab: '寒晶外壳 · 几乎免疫低温；每 3.5 秒凝出一层 25% 最大生命的冰甲吸收伤害；极怕灼烧' },
-  boss:    { name: '深渊使徒', hp: 1600, speed: 58, reward: 120, dmg: 10, r: 42, color: '#ff4a35', res: { pulse: 0.85, arc: 0.85, beam: 0.95, sonic: 0.8, cryo: 0.55, rail: 1.05, flame: 0.9, acid: 1.1, blast: 0.9 }, ab: '首领 · 穿甲与腐蚀最有效，减速/击退/眩晕效果大幅削弱' }
+  swift:   { name: '游隼',   hp: 36,   speed: 148, reward: 6,  dmg: 1, r: 12, color: '#ffa45e', res: { cryo: 1.35, flame: 1.25, sonic: 1.3, arc: 0.75 }, ab: '高速 · 怕霜环/灼烧/震荡，绝缘抗电' },
+  bulwark: { name: '铁壁',   hp: 190,  speed: 66,  reward: 16, dmg: 3, r: 21, color: '#ffd27a', res: { pulse: 0.6, rail: 0.65, blast: 0.85, cryo: 0.9, sonic: 0.9, beam: 1.1, arc: 1.3, acid: 1.45 }, ab: '重甲 · 耐实弹/穿甲/爆裂，怕腐蚀与能量' },
+  weaver:  { name: '织网者', hp: 112,  speed: 82,  reward: 12, dmg: 3, r: 18, color: '#ff558d', res: { flame: 1.5, blast: 1.3, acid: 0.85, rail: 0.9 }, ab: '死亡分裂 2 只裂片 · 怕灼烧与爆裂' },
+  shard:   { name: '裂片',   hp: 24,   speed: 128, reward: 3,  dmg: 1, r: 9,  color: '#ff8fb4', res: { flame: 1.35, blast: 1.25 }, ab: '虫群 · 怕范围灼烧/爆裂' },
+  aegis:   { name: '棱镜盾卫', hp: 168, speed: 74, reward: 18, dmg: 3, r: 20, color: '#7fe6ee', res: { arc: 0.55, beam: 0.65, pulse: 0.85, cryo: 0.9, blast: 0.9, sonic: 0.95, rail: 1.1, flame: 1.0, acid: 1.45 }, ab: '能量护盾 · 脱战 1.5 秒后每秒再生 4% 生命；腐蚀可压下护盾，实弹/能量/棱光乏力' },
+  magma:   { name: '熔骸',   hp: 150,  speed: 70, reward: 16, dmg: 3, r: 19, color: '#ff7a3c', res: { flame: 0.25, cryo: 1.5, blast: 1.15, beam: 1.05, sonic: 0.95, arc: 0.95, pulse: 0.9, acid: 0.85, rail: 1.0 }, ab: '熔核之躯 · 免疫灼烧；生命低于 40% 暴走，移速 +50%；极怕低温' },
+  mender:  { name: '蚀医',   hp: 128,  speed: 78,  reward: 15, dmg: 2, r: 17, color: '#b7f26b', res: { flame: 1.5, rail: 1.3, acid: 0.6, cryo: 0.9 }, ab: '每 2.8 秒治疗 170 范围内友军 7% 最大生命；怕灼烧与磁轨点杀' },
+  phantom: { name: '幽影',   hp: 110,  speed: 104, reward: 14, dmg: 2, r: 16, color: '#b79bff', res: { pulse: 0.45, blast: 0.55, sonic: 0.55, rail: 0.85, flame: 0.9, cryo: 1.2, beam: 1.25, arc: 1.3, acid: 1.1 }, ab: '相位体 · 实弹/爆裂/震荡大幅减伤，怕能量、棱光与低温；每 3.6 秒向前闪现 46 距离' },
+  carapace:{ name: '磐甲兽', hp: 320,  speed: 55,  reward: 24, dmg: 4, r: 24, color: '#c9a15a', res: { pulse: 0.45, rail: 0.4, blast: 0.65, sonic: 0.75, arc: 1.0, cryo: 1.05, beam: 1.2, flame: 1.35, acid: 1.45 }, ab: '硬化甲壳 · 单次受击最多损失 14% 最大生命（抗狙杀/穿透）；怕持续腐蚀与灼烧' },
+  wisp:    { name: '飞萤',   hp: 26,   speed: 185, reward: 8,  dmg: 1, r: 10, color: '#ffe66b', res: { cryo: 0.6, sonic: 0.65, pulse: 0.9, beam: 1.15, blast: 1.3, flame: 1.4 }, ab: '极速 · 30% 概率闪避单次非持续伤害（弹道/射线/爆炸），怕灼烧与爆裂' },
+  juggernaut:{ name: '攻城巨像', hp: 520, speed: 46, reward: 30, dmg: 6, r: 28, color: '#d98a3c', res: { sonic: 0.3, cryo: 0.6, blast: 0.7, pulse: 0.75, flame: 0.9, arc: 0.95, rail: 1.15, acid: 1.25, beam: 1.1 }, ab: '巨像 · 几乎免疫击退/眩晕（仅 15% 生效）且减速减半；抵达核心重创 6 点；穿甲/腐蚀/棱光最有效' },
+  volt:    { name: '蓄电体', hp: 120,  speed: 88,  reward: 15, dmg: 2, r: 17, color: '#4fd8ff', res: { arc: 0.25, beam: 0.65, pulse: 0.85, cryo: 0.95, sonic: 1.0, rail: 1.1, flame: 1.1, acid: 1.2, blast: 1.25 }, ab: '蓄电体 · 几乎免疫能量与棱光；挨到能量/棱光伤害后超频，移速 +35% 持续 2 秒；怕爆裂与腐蚀' },
+  rime:    { name: '霜晶',   hp: 180,  speed: 70,  reward: 20, dmg: 3, r: 21, color: '#bfe9ff', res: { cryo: 0.25, flame: 1.55, blast: 1.2, beam: 1.2, pulse: 0.9, rail: 0.95, sonic: 0.95, arc: 1.0, acid: 1.1 }, ab: '寒晶外壳 · 几乎免疫低温；每 3.5 秒凝出一层 25% 最大生命的冰甲吸收伤害；极怕灼烧' },
+  boss:    { name: '深渊使徒', hp: 1600, speed: 58, reward: 120, dmg: 10, r: 42, color: '#ff4a35', res: { pulse: 0.9, arc: 0.9, beam: 0.95, sonic: 0.85, cryo: 0.7, rail: 1.05, flame: 0.95, acid: 1.1, blast: 0.95 }, ab: '首领 · 穿甲与腐蚀最有效，减速/击退/眩晕效果大幅削弱' }
 };
 
 const TURRETS = {
@@ -1162,97 +1164,55 @@ const TURRETS = {
   arc: {
     name: '棱镜链', latin: 'PRISM CHAIN', color: '#f4e4ad', cost: 120, desc: '连锁闪电 · 贯穿敌群',
     trait: '放电会在附近敌人之间逐级弹射，后续目标伤害略微衰减；敌群越密越高效；Lv.5 / Lv.6 超频档弹射目标与伤害同步提升。',
-    levels: [{ dmg: 30, rate: 1.1, range: 192, chain: 3 }, { dmg: 46, rate: 1.25, range: 208, chain: 4 }, { dmg: 68, rate: 1.4, range: 228, chain: 5 }, { dmg: 98, rate: 1.55, range: 246, chain: 7 }, { dmg: 140, rate: 1.66, range: 258, chain: 9 }, { dmg: 200, rate: 1.78, range: 270, chain: 12 }],
+    levels: [{ dmg: 55, rate: 1.1, range: 192, chain: 3 }, { dmg: 89, rate: 1.25, range: 208, chain: 4 }, { dmg: 137, rate: 1.4, range: 228, chain: 5 }, { dmg: 206, rate: 1.55, range: 246, chain: 7 }, { dmg: 302, rate: 1.66, range: 258, chain: 9 }, { dmg: 440, rate: 1.78, range: 270, chain: 12 }],
     up: [90, 150, 300, 560, 1200]
   },
   cryo: {
     name: '霜环', latin: 'CRYO HALO', color: '#8fc4ff', cost: 110, desc: '脉冲减速 · 范围控场',
     trait: '周期性释放霜环，对范围内所有敌人造成伤害并减速，为其它哨塔争取输出时间；Lv.5 / Lv.6 超频档减速更狠、范围更广。',
-    levels: [{ dmg: 10, rate: 1.15, range: 136, slow: 0.35, slowT: 1.8 }, { dmg: 16, rate: 1.25, range: 150, slow: 0.45, slowT: 2.1 }, { dmg: 24, rate: 1.4, range: 164, slow: 0.55, slowT: 2.4 }, { dmg: 34, rate: 1.55, range: 178, slow: 0.64, slowT: 2.7 }, { dmg: 52, rate: 1.66, range: 190, slow: 0.70, slowT: 2.9 }, { dmg: 80, rate: 1.78, range: 202, slow: 0.75, slowT: 3.1 }],
+    levels: [{ dmg: 34, rate: 1.15, range: 136, slow: 0.35, slowT: 1.8 }, { dmg: 55, rate: 1.25, range: 150, slow: 0.45, slowT: 2.1 }, { dmg: 85, rate: 1.4, range: 164, slow: 0.55, slowT: 2.4 }, { dmg: 127, rate: 1.55, range: 178, slow: 0.64, slowT: 2.7 }, { dmg: 187, rate: 1.66, range: 190, slow: 0.70, slowT: 2.9 }, { dmg: 272, rate: 1.78, range: 202, slow: 0.75, slowT: 3.1 }],
     up: [80, 130, 260, 520, 1150]
   },
   rail: {
     name: '磁轨炮', latin: 'RAIL LANCE', color: '#c9f56b', cost: 160, desc: '超远射程 · 直线穿透',
     trait: '蓄力射出贯穿弹道，可一次洞穿多个敌人；射速偏慢，适合放在长直道旁；Lv.5 / Lv.6 超频档穿透与伤害大幅提升。',
-    levels: [{ dmg: 85, rate: 0.55, range: 280, pierce: 3 }, { dmg: 135, rate: 0.62, range: 305, pierce: 4 }, { dmg: 210, rate: 0.7, range: 330, pierce: 6 }, { dmg: 320, rate: 0.78, range: 352, pierce: 8 }, { dmg: 470, rate: 0.84, range: 374, pierce: 10 }, { dmg: 680, rate: 0.90, range: 396, pierce: 13 }],
+    levels: [{ dmg: 146, rate: 0.55, range: 280, pierce: 3 }, { dmg: 237, rate: 0.62, range: 305, pierce: 4 }, { dmg: 365, rate: 0.7, range: 330, pierce: 6 }, { dmg: 547, rate: 0.78, range: 352, pierce: 8 }, { dmg: 803, rate: 0.84, range: 374, pierce: 10 }, { dmg: 1168, rate: 0.90, range: 396, pierce: 13 }],
     up: [120, 180, 340, 640, 1350]
   },
   flame: {
     name: '炽焰喷流', latin: 'FLAME JET', color: '#ff9a4c', cost: 130, desc: '近距扇形 · 持续灼烧',
-    trait: '向目标喷出扇形烈焰，一次灼烧扇面内全部敌人并附加 2 秒燃烧（每秒追加 50% 伤害）；射程短、范围大——克制虫群、织网者与蚀医；对熔骸几乎无效。',
-    levels: [
-      { dmg: 7,  rate: 5.0, range: 112, cone: 0.40, burn: 0.5 },
-      { dmg: 11, rate: 5.5, range: 122, cone: 0.42, burn: 0.55 },
-      { dmg: 17, rate: 6.0, range: 132, cone: 0.44, burn: 0.6 },
-      { dmg: 26, rate: 6.5, range: 142, cone: 0.46, burn: 0.65 },
-      { dmg: 38, rate: 7.0, range: 152, cone: 0.48, burn: 0.7 },
-      { dmg: 54, rate: 7.5, range: 160, cone: 0.50, burn: 0.75 }
-    ],
+    trait: '向目标喷出扇形烈焰，一次灼烧扇面内全部敌人并附加 2 秒燃烧（每秒追加 50%~75% 伤害）；射程短、范围大——克制虫群、织网者与蚀医；对熔骸几乎无效。',
+    levels: [{ dmg: 13, rate: 5.0, range: 112, cone: 0.40, burn: 0.5 }, { dmg: 21, rate: 5.5, range: 122, cone: 0.42, burn: 0.55 }, { dmg: 33, rate: 6.0, range: 132, cone: 0.44, burn: 0.6 }, { dmg: 49, rate: 6.5, range: 142, cone: 0.46, burn: 0.65 }, { dmg: 71, rate: 7.0, range: 152, cone: 0.48, burn: 0.7 }, { dmg: 104, rate: 7.5, range: 160, cone: 0.50, burn: 0.75 }],
     up: [100, 170, 320, 600, 1250]
   },
   acid: {
     name: '蚀液迫击', latin: 'ACID MORTAR', color: '#d98cff', cost: 150, desc: '抛射酸池 · 破甲腐蚀',
     trait: '抛射蚀液弹，落点炸开酸池并持续腐蚀范围内敌人（受到伤害 +15%，且护盾无法再生）；克制成群重甲、棱镜盾卫与铁壁；对蚀医效果微弱。',
-    levels: [
-      { dmg: 26, rate: 0.70, range: 230, radius: 62, poolT: 2.2, dps: 10 },
-      { dmg: 40, rate: 0.78, range: 250, radius: 68, poolT: 2.4, dps: 16 },
-      { dmg: 60, rate: 0.86, range: 272, radius: 74, poolT: 2.6, dps: 24 },
-      { dmg: 88, rate: 0.94, range: 294, radius: 80, poolT: 2.8, dps: 34 },
-      { dmg: 124, rate: 1.00, range: 314, radius: 86, poolT: 3.0, dps: 46 },
-      { dmg: 172, rate: 1.06, range: 332, radius: 92, poolT: 3.2, dps: 60 }
-    ],
+    levels: [{ dmg: 70, rate: 0.70, range: 230, radius: 62, poolT: 2.2, dps: 26 }, { dmg: 114, rate: 0.78, range: 250, radius: 68, poolT: 2.4, dps: 42 }, { dmg: 175, rate: 0.86, range: 272, radius: 74, poolT: 2.6, dps: 65 }, { dmg: 262, rate: 0.94, range: 294, radius: 80, poolT: 2.8, dps: 97 }, { dmg: 385, rate: 1.00, range: 314, radius: 86, poolT: 3.0, dps: 143 }, { dmg: 560, rate: 1.06, range: 332, radius: 92, poolT: 3.2, dps: 208 }],
     up: [110, 190, 360, 660, 1300]
   },
   mortar: {
     name: '破片迫击', latin: 'SHARD MORTAR', color: '#ffc857', cost: 140, desc: '抛射爆裂弹 · 范围轰炸',
     trait: '朝敌群抛射爆裂弹，落点半径内全部敌人一起承受伤害；射速慢但单发爆炸伤害高，是清理虫群与织网者的主力；对重甲效果打折。',
-    levels: [
-      { dmg: 60,  rate: 0.52, range: 235, radius: 78 },
-      { dmg: 92,  rate: 0.58, range: 255, radius: 84 },
-      { dmg: 138, rate: 0.64, range: 276, radius: 90 },
-      { dmg: 205, rate: 0.70, range: 298, radius: 96 },
-      { dmg: 300, rate: 0.76, range: 318, radius: 102 },
-      { dmg: 430, rate: 0.82, range: 336, radius: 108 }
-    ],
+    levels: [{ dmg: 135, rate: 0.52, range: 235, radius: 78 }, { dmg: 219, rate: 0.58, range: 255, radius: 84 }, { dmg: 337, rate: 0.64, range: 276, radius: 90 }, { dmg: 506, rate: 0.70, range: 298, radius: 96 }, { dmg: 742, rate: 0.76, range: 318, radius: 102 }, { dmg: 1080, rate: 0.82, range: 336, radius: 108 }],
     up: [110, 190, 360, 660, 1300]
   },
   sniper: {
     name: '裁决狙击', latin: 'VERDICT LANCE', color: '#ff6b6b', cost: 170, desc: '超远射程 · 单体狙杀',
-    trait: '无需接近战场：超远射程锁定最接近核心的单个敌人打出一发裁决弹（无视抗性，全身为 1.0 倍）。射速很慢，专门点杀蚀医、盾卫与首领。',
-    levels: [
-      { dmg: 150,  rate: 0.42, range: 420 },
-      { dmg: 230,  rate: 0.46, range: 440 },
-      { dmg: 340,  rate: 0.50, range: 462 },
-      { dmg: 500,  rate: 0.54, range: 486 },
-      { dmg: 720,  rate: 0.58, range: 510 },
-      { dmg: 1040, rate: 0.62, range: 530 }
-    ],
+    trait: '无需接近战场：超远射程锁定最接近核心的单个敌人打出一发裁决弹（裁决伤害对所有敌人恒为 1.0 倍，不吃克制与抗性）。射速很慢，专门点杀蚀医、盾卫与首领。',
+    levels: [{ dmg: 210, rate: 0.42, range: 420 }, { dmg: 341, rate: 0.46, range: 440 }, { dmg: 525, rate: 0.50, range: 462 }, { dmg: 787, rate: 0.54, range: 486 }, { dmg: 1155, rate: 0.58, range: 510 }, { dmg: 1680, rate: 0.62, range: 530 }],
     up: [130, 220, 420, 760, 1450]
   },
   sonic: {
     name: '震荡脉冲', latin: 'SONIC PULSE', color: '#9b8cff', cost: 135, desc: '范围击退 · 短暂眩晕',
     trait: '周期性释放震荡波：范围内全部敌人受伤并被向后击退一段距离、短暂停步（首领效果大打折扣）。伤害偏低但能把敌人按回火力网里，克制成群快攻。',
-    levels: [
-      { dmg: 14,  rate: 0.90, range: 150, push: 26, stun: 0.45 },
-      { dmg: 22,  rate: 1.00, range: 164, push: 30, stun: 0.55 },
-      { dmg: 34,  rate: 1.10, range: 178, push: 34, stun: 0.65 },
-      { dmg: 52,  rate: 1.20, range: 192, push: 40, stun: 0.75 },
-      { dmg: 78,  rate: 1.30, range: 206, push: 46, stun: 0.85 },
-      { dmg: 112, rate: 1.40, range: 218, push: 52, stun: 0.95 }
-    ],
+    levels: [{ dmg: 45, rate: 0.90, range: 150, push: 26, stun: 0.45 }, { dmg: 73, rate: 1.00, range: 164, push: 30, stun: 0.55 }, { dmg: 112, rate: 1.10, range: 178, push: 34, stun: 0.65 }, { dmg: 169, rate: 1.20, range: 192, push: 40, stun: 0.75 }, { dmg: 247, rate: 1.30, range: 206, push: 46, stun: 0.85 }, { dmg: 360, rate: 1.40, range: 218, push: 52, stun: 0.95 }],
     up: [100, 180, 340, 620, 1250]
   },
   beam: {
     name: '棱光射线', latin: 'PRISM BEAM', color: '#ff5fa2', cost: 155, desc: '持续激光 · 越烧越强',
     trait: '对单个敌人持续射出棱光射线，照射越久伤害越高（最高 2–2.4 倍），换目标后重新蓄热。适合放在长弯道尽头磨首领与厚血敌人。',
-    levels: [
-      { dmg: 34,  range: 210, ramp: 2.0, rate: 16 },
-      { dmg: 52,  range: 224, ramp: 2.0, rate: 16 },
-      { dmg: 78,  range: 240, ramp: 2.1, rate: 16 },
-      { dmg: 118, range: 258, ramp: 2.2, rate: 16 },
-      { dmg: 176, range: 274, ramp: 2.3, rate: 16 },
-      { dmg: 250, range: 288, ramp: 2.4, rate: 16 }
-    ],
+    levels: [{ dmg: 62, range: 210, ramp: 2.0, rate: 16 }, { dmg: 100, range: 224, ramp: 2.0, rate: 16 }, { dmg: 155, range: 240, ramp: 2.1, rate: 16 }, { dmg: 232, range: 258, ramp: 2.2, rate: 16 }, { dmg: 341, range: 274, ramp: 2.3, rate: 16 }, { dmg: 496, range: 288, ramp: 2.4, rate: 16 }],
     up: [120, 200, 380, 700, 1350]
   }
 };
@@ -1616,6 +1576,14 @@ function turretUpCost(t, lvl) {
 function turretDmgMul(type) { const d = stageMod().dmgMul; return (d && d[type]) || 1; }
 function turretDmgRaw(type, base) { return base * turretDmgMul(type); }
 function turretDmg(type, base) { return Math.round(base * turretDmgMul(type)); }
+/* 统一 DPS 口径（Lv.1 单目标）：灼烧=直伤×频率＋持续燃烧；酸池=直伤×频率＋池每秒；棱光=每秒伤害 */
+function turretDps(k) {
+  const lv = TURRETS[k].levels[0];
+  if (k === 'flame') return Math.round(lv.dmg * lv.rate + lv.dmg * (lv.burn || 0.5));
+  if (k === 'acid') return Math.round(lv.dmg * lv.rate + lv.dps);
+  if (k === 'beam') return Math.round(lv.dmg);
+  return Math.round(lv.dmg * lv.rate);
+}
 
 /* ============================================================
    STATE
@@ -2186,7 +2154,7 @@ function renderPadPanel() {
           <span class="ti">${ICONS[k]}</span>
           <span class="tn">${d.name}<em>${d.latin.split(' ')[0]}</em></span>
           <span class="td">${d.desc}</span>
-          <span class="tc"><span>◈ ${cost}</span><kbd>${idx === 9 ? 0 : idx + 1}</kbd></span>
+          <span class="tc"><span>◈ ${cost}</span><em class="tdps">${turretDps(k)} DPS</em><kbd>${idx === 9 ? 0 : idx + 1}</kbd></span>
         </button>`; }).join('')}</div>
       <div class="pp-hint">点击卡片即可部署 · 也可按 1 – 9 / 0 快速选择 · 按 Esc 关闭</div>`;
     padPanel.querySelector('#ppClose').addEventListener('click', e => { e.currentTarget.blur(); closePanel(); });
@@ -2203,6 +2171,12 @@ function renderPadPanel() {
     if (t.type === 'arc') s4 = { label: '弹射目标', cur: lv.chain, next: nx ? nx.chain : null };
     if (t.type === 'cryo') s4 = { label: '减速比例', cur: Math.round(lv.slow * 100) + '%', next: nx ? Math.round(nx.slow * 100) + '%' : null };
     if (t.type === 'rail') s4 = { label: '穿透上限', cur: lv.pierce, next: nx ? nx.pierce : null };
+    if (t.type === 'flame') s4 = { label: '燃烧/秒', cur: Math.round(lv.dmg * lv.burn), next: nx ? Math.round(nx.dmg * nx.burn) : null };
+    if (t.type === 'acid') s4 = { label: '酸池每秒', cur: lv.dps, next: nx ? nx.dps : null };
+    if (t.type === 'mortar') s4 = { label: '爆炸半径', cur: lv.radius, next: nx ? nx.radius : null };
+    if (t.type === 'sniper') s4 = { label: '伤害类型', cur: '裁决 ×1.0', next: null };
+    if (t.type === 'sonic') s4 = { label: '眩晕时长', cur: lv.stun.toFixed(2) + 's', next: nx ? nx.stun.toFixed(2) + 's' : null };
+    if (t.type === 'beam') s4 = { label: '蓄热上限', cur: '×' + lv.ramp.toFixed(1), next: nx ? '×' + nx.ramp.toFixed(1) : null };
     const fmtUp = (a, b, suffix = '') => `<b>${a}${suffix}${b !== null && b !== a ? `<em class="up">→ ${b}${suffix}</em>` : ''}</b>`;
     padPanel.innerHTML = `
       <div class="pp-head"><div class="pp-kicker">${t.pad >= 0 ? 'SLOT ' + pad2(t.pad + 1) : 'FREE SITE'} · ${d.latin}${modNote}</div></div>
@@ -2213,8 +2187,8 @@ function renderPadPanel() {
         ${closeBtn}
       </div>
       <div class="pstats">
-        <div class="pstat"><span>单次伤害</span>${fmtUp(turretDmg(t.type, lv.dmg), nx ? turretDmg(t.type, nx.dmg) : null)}</div>
-        <div class="pstat"><span>攻击频率</span>${fmtUp(lv.rate.toFixed(1), nx ? nx.rate.toFixed(1) : null, '/s')}</div>
+        <div class="pstat"><span>${t.type === 'beam' ? '每秒伤害' : (t.type === 'acid' ? '落点伤害' : '单次伤害')}</span>${fmtUp(turretDmg(t.type, lv.dmg), nx ? turretDmg(t.type, nx.dmg) : null)}</div>
+        <div class="pstat"><span>${t.type === 'beam' ? '照射方式' : '攻击频率'}</span>${t.type === 'beam' ? '<b>持续光束</b>' : fmtUp(lv.rate.toFixed(1), nx ? nx.rate.toFixed(1) : null, '/s')}</div>
         <div class="pstat"><span>覆盖射程</span>${fmtUp(lv.range, nx ? nx.range : null)}</div>
         <div class="pstat"><span>${s4.label}</span>${fmtUp(s4.cur, s4.next)}</div>
       </div>
