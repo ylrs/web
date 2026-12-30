@@ -339,7 +339,7 @@ body:not(.muted) .ico-off{display:none}
 .stage-card .sc-latin{display:block;margin-top:4px;font:500 8px/1 var(--mono);letter-spacing:.22em;color:rgba(242,238,227,.5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stage-card .sc-badge{position:absolute;z-index:3;right:8px;bottom:8px;display:none;align-items:center;gap:4px;padding:4px 8px;border-radius:999px;background:var(--sa,#7cf5dd);color:#05070b;font:600 9px/1 var(--sans);letter-spacing:.1em;box-shadow:0 0 16px rgba(0,0,0,.4);white-space:nowrap}
 .stage-card.done .sc-badge{display:inline-flex}
-.stage-card.done .sc-body{right:64px}
+.stage-card.done .sc-body{right:80px}
 .stage-card.active{border-color:var(--sa,#7cf5dd);box-shadow:0 14px 40px rgba(0,0,0,.45),0 0 34px rgba(0,0,0,.35);transform:translateY(-4px);background:rgba(12,18,30,.7)}
 .stage-card.active canvas{opacity:1}
 .stage-card.active::before{content:"";position:absolute;z-index:3;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--sa,#7cf5dd),transparent)}
@@ -422,6 +422,205 @@ body:not(.muted) .ico-off{display:none}
   .hero-title .ch,.hero-title .title-dot,.reveal{animation-duration:.01s!important;animation-delay:0s!important}
   .fx-grain{display:none}
 }
+
+/* ---------- 10 mobile · 手机适配（横屏优先） ---------- */
+#rotateGate{display:none;position:fixed;inset:0;z-index:200;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:32px;text-align:center;background:radial-gradient(120% 80% at 50% 0%,#101a2c 0%,#06080d 62%,#04060a 100%);color:var(--ivory)}
+body.need-rotate #rotateGate{display:flex}
+.rg-phone{width:58px;height:96px;border:2px solid #7cf5dd;border-radius:14px;position:relative;animation:rgTurn 2.6s ease-in-out infinite;box-shadow:0 0 36px rgba(124,245,221,.28)}
+.rg-phone::after{content:"";position:absolute;left:50%;bottom:7px;width:18px;height:3px;margin-left:-9px;border-radius:3px;background:rgba(124,245,221,.85)}
+@keyframes rgTurn{0%,18%{transform:rotate(0)}52%,82%{transform:rotate(90deg)}100%{transform:rotate(0)}}
+#rotateGate b{font:700 22px/1.3 var(--serif);letter-spacing:.14em}
+#rotateGate span{font:400 12.5px/1.8 var(--sans);letter-spacing:.06em;color:rgba(242,238,227,.62);max-width:250px}
+body.touch .pause-keys{display:none}
+@media (orientation:landscape) and (pointer:coarse){
+  .hud-tl{left:max(16px,env(safe-area-inset-left))}
+  .hud-bl{left:max(14px,env(safe-area-inset-left))}
+  .hud-tr{right:max(14px,env(safe-area-inset-right))}
+  .hud-br{right:max(14px,env(safe-area-inset-right))}
+  .menu{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+}
+/* 矮屏横屏（手机横置）：大厅整屏放得下 + 面板/结算/暂停紧凑 */
+@media (max-height:480px){
+  .menu{padding:10px 20px 8px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .brand-txt span{display:none}
+  .btn-nav{height:34px;padding:0 14px;font-size:11px}
+  .hero{justify-content:flex-start;padding:6px 0 2px;flex:0 0 auto;max-width:100%}
+  .eyebrow{font-size:9px;letter-spacing:.16em;margin-bottom:0}
+  .hero-title{font-size:clamp(38px,11vh,54px);margin-top:4px}
+  .title-sub{margin-top:7px;gap:8px}
+  .title-sub .latin{font-size:10.5px;letter-spacing:.34em}
+  .title-sub .cn{font-size:11px}
+  .title-sub .bar{width:22px}
+  .hero-lead{display:none}
+  .stage-rail{margin-top:8px;padding:2px 2px 5px;gap:8px}
+  .stage-card{width:132px;height:90px;border-radius:13px}
+  .stage-card:hover{transform:none}
+  .stage-card.active{transform:none;border-color:var(--sa,#7cf5dd)}
+  .stage-card .sc-top{left:8px;right:7px;top:6px}
+  .stage-card .sc-idx{font-size:8px}
+  .stage-card .sc-tag{font-size:7.5px;padding:2px 5px;letter-spacing:.12em}
+  .stage-card .sc-waves{display:none}
+  .stage-card .sc-body{left:8px;right:7px;bottom:6px}
+  .stage-card .sc-name{font-size:13.5px}
+  .stage-card .sc-latin{font-size:6.5px;margin-top:2px;letter-spacing:.16em}
+  .stage-card .sc-badge{right:5px;bottom:5px;font-size:7.5px;padding:3px 6px}
+  .stage-card.done .sc-body{right:62px}
+.stage-card.done .sc-name{font-size:12.5px}
+  .stage-brief{margin-top:6px;gap:4px 10px}
+  .stage-brief .sb-latin{font-size:9.5px;letter-spacing:.2em}
+  .stage-brief .sb-name{font-size:14px}
+  .stage-brief .sb-cond{font-size:9.5px;padding:3px 9px}
+  .stage-brief .sb-tagline{display:none}
+  .hero-actions{margin-top:10px;gap:8px 10px}
+  .btn-primary{height:42px;padding:4px 5px 4px 18px;font-size:13px}
+  .btn-primary .arrow{width:32px;height:32px}
+  .btn-primary .arrow svg{width:15px;height:15px}
+  .diff{height:42px;padding:3px 4px 3px 10px}
+  .diff-label{display:none}
+  .diff-btn{padding:7px 11px;font-size:11.5px}
+  .btn-text{height:34px;font-size:11.5px}
+  .best-line{margin-top:6px;font-size:9.5px}
+  .menufoot{display:none}
+  /* 作战手册 / 暂停 / 结算 紧凑 */
+  .sheet{padding:18px 22px 16px;max-height:94vh;border-radius:18px}
+  .sheet h2{font-size:22px;margin-top:8px}
+  .sheet-lead{margin-top:8px;font-size:12px;line-height:1.7}
+  .howto-grid{gap:10px;margin-top:12px}
+  .step{padding:12px}
+  .howto-stages{margin-top:10px;padding:12px}
+  .overlay{padding:8px}
+  .pause-card{padding:0}
+  .pause-kicker{font-size:9px}
+  .pause-title{font-size:30px;margin-top:8px}
+  .pause-lead{margin-top:8px;font-size:12px}
+  .pause-actions{margin-top:14px;gap:8px}
+  .pause-actions .btn-primary{min-width:210px;height:42px}
+  .pause-actions .btn-ghost{height:38px;padding:0 16px;font-size:12px}
+  .result-card{padding:12px 22px 12px;max-height:96vh;border-radius:18px}
+  .result-mark{width:42px;height:42px;margin-bottom:6px}
+  .result-kicker{font-size:9px}
+  .result-title{font-size:26px;margin-top:6px}
+  .result-lead{margin-top:5px;font-size:11.5px;line-height:1.65}
+  .result-stats{grid-template-columns:repeat(4,1fr)!important;margin-top:10px}
+  .rstat{padding:7px 10px}
+  .rstat span{font-size:7.5px}
+  .rstat b{font-size:17px;margin-top:4px}
+  .result-best{margin-top:8px;padding:4px 10px;font-size:9px}
+  .result-actions{margin-top:10px;gap:8px}
+  .result-actions .btn-primary{height:40px;padding:4px 6px 4px 16px;font-size:12.5px}
+  .result-actions .btn-primary .arrow{width:30px;height:30px}
+  .result-actions .btn-ghost{height:38px;padding:0 14px;font-size:11.5px}
+  /* HUD 紧凑 */
+  .hud-tl{left:16px;top:10px}
+  .hud-stage{margin-bottom:4px}
+  .wave-line b{font-size:26px}
+  .wave-title{font-size:13px;margin-top:2px}
+  .wave-track{width:150px;margin-top:4px}
+  .wave-sub{font-size:9px;margin-top:3px}
+  .hud-tr{right:14px;top:8px;gap:7px}
+  .hud-tr-row{gap:7px}
+  .round-btn{width:32px;height:32px}
+  .credits{height:32px;padding:0 10px;gap:5px}
+  .credits b{font-size:14px;line-height:32px}
+  .credits span{line-height:32px;font-size:9px}
+  .core-top b{font-size:18px}
+  .core-top .lbl{font-size:8px}
+  .core-ticks{height:7px;margin-top:6px}
+  .core-ticks i{width:5px;height:7px}
+  .hud-bl{left:14px;bottom:10px;gap:6px}
+  .weapon-card{display:none}
+  .overdrive{padding:5px 12px 5px 5px}
+  .overdrive .od-ring{width:36px;height:36px}
+  .overdrive .od-ring svg{width:36px;height:36px}
+  .hud-br{right:14px;bottom:10px;padding:8px 10px}
+  .nw-label{font-size:9px}
+  .nw-label b{font-size:11px}
+  .boss-bar{top:62px}
+  .toast{bottom:auto;top:10px;padding:8px 16px;font-size:11px}
+  /* 哨位面板：底部一行四列，不再被屏幕底部裁切 */
+  .pad-panel{left:8px!important;right:8px;top:auto!important;bottom:8px;width:auto!important;max-height:calc(100vh - 16px);overflow:auto;padding:10px 12px 10px;border-radius:16px}
+  .pad-panel.built{width:auto!important;max-width:440px;left:50%!important;right:auto!important;transform:translateX(-50%)}
+  .pad-panel .pp-head{margin-bottom:6px}
+  .pad-panel .pp-title{font-size:16px;margin-top:4px}
+  .pad-panel .pp-kicker{font-size:8px}
+  .pp-grid{grid-template-columns:repeat(4,1fr);gap:7px}
+  .tcard{padding:8px 9px 8px}
+  .tcard .ti{width:28px;height:28px;margin-bottom:5px;border-radius:8px}
+  .tcard .ti svg{width:16px;height:16px}
+  .tcard .tn{font-size:12px;flex-wrap:wrap;gap:2px 5px}
+  .tcard .tn em{display:none}
+  .tcard .td{display:none}
+  .tcard .tc{margin-top:5px;font-size:11.5px}
+  .tcard .tc kbd{display:none}
+  .pp-hint{display:none}
+  .pp-close{width:26px;height:26px}
+}
+
+/* ===== NIGHTFALL 2.0 · 深度系统 ===== */
+.sb-best{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:2px;font:500 10px/1.4 var(--mono);letter-spacing:.12em;color:rgba(242,238,227,.5)}
+.sb-best span{color:rgba(242,238,227,.66)}
+.sb-best i{font-style:normal;color:var(--sa,#e8c485);opacity:.8}
+.stage-card .sc-waves .sc-best{color:var(--gold,#e8c485);font:600 8.5px/1 var(--mono);letter-spacing:.1em}
+.stage-card .sc-waves .sc-best:empty{display:none}
+.hud-affix{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:-4px 0 10px;max-width:320px}
+.ha-chip{display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;border:1px solid rgba(255,138,102,.42);background:rgba(8,12,20,.55);color:#ffb99b;font:500 9px/1.2 var(--sans);letter-spacing:.14em;backdrop-filter:blur(8px)}
+.ha-chip.endless{border-color:rgba(124,245,221,.5);color:#7cf5dd}
+.nav-num{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:rgba(232,196,133,.16);color:var(--gold,#e8c485);font:600 10px/1 var(--latin);letter-spacing:.02em}
+.result-rank{display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:5px 16px 5px 6px;border-radius:999px;border:1px solid rgba(232,196,133,.36);background:rgba(232,196,133,.07)}
+.result-rank b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font:700 20px/1 var(--latin);color:#05070b;background:linear-gradient(140deg,#f4e4ad,#e8c485);box-shadow:0 0 16px rgba(232,196,133,.4)}
+.result-rank[data-rank="S"] b{background:linear-gradient(140deg,#fff0b8,#ffb85c);box-shadow:0 0 24px rgba(255,190,100,.65)}
+.result-rank[data-rank="A"] b{background:linear-gradient(140deg,#d8f3ff,#8fc4ff)}
+.result-rank[data-rank="B"] b{background:linear-gradient(140deg,#d9d3c4,#9b968a)}
+.result-rank[data-rank="C"] b{background:linear-gradient(140deg,#b9b3a6,#77736a)}
+.result-rank span{font:500 9.5px/1 var(--mono);letter-spacing:.2em;color:var(--gold,#e8c485)}
+.result-mods{display:flex;flex-direction:column;align-items:center;gap:7px;margin-top:12px}
+.rm-affixes{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.rm-chip{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c,#7cf5dd) 50%,transparent);background:rgba(5,7,11,.5);color:var(--c,#7cf5dd);font:400 10px/1.4 var(--sans);letter-spacing:.06em}
+.rm-earned{font:500 9.5px/1.4 var(--mono);letter-spacing:.14em;color:rgba(242,238,227,.56)}
+.rm-earned b{color:var(--gold,#e8c485);font-weight:600}
+.howto-extra{display:flex;flex-direction:column;gap:6px;margin-top:14px;padding:12px 16px;border-radius:14px;border:1px solid rgba(232,196,133,.26);background:rgba(232,196,133,.05)}
+.howto-extra b{font:600 10px/1.2 var(--mono);letter-spacing:.2em;color:var(--gold,#e8c485)}
+.howto-extra span{font:300 11.5px/1.75 var(--sans);color:rgba(242,238,227,.62)}
+.armory-sheet{width:min(620px,100%)}
+.armory-cores{display:flex;align-items:baseline;gap:10px;margin-top:18px;padding-bottom:14px;border-bottom:1px solid var(--line,rgba(242,238,227,.12));font:500 10px/1 var(--mono);letter-spacing:.2em;color:rgba(242,238,227,.56)}
+.armory-cores b{font:600 26px/1 var(--latin);color:var(--gold,#e8c485)}
+.armory-list{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.ar-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 14px;border:1px solid var(--line,rgba(242,238,227,.12));border-radius:14px;background:rgba(255,255,255,.022)}
+.ar-row.maxed{border-color:rgba(124,245,221,.28)}
+.ar-name{display:flex;align-items:baseline;gap:8px;font:600 14px/1.2 var(--sans);letter-spacing:.06em;color:var(--ivory,#f2eee3)}
+.ar-name em{font:500 8.5px/1 var(--mono);letter-spacing:.14em;color:rgba(242,238,227,.44);font-style:normal}
+.ar-desc{margin-top:4px;font:300 11.5px/1.5 var(--sans);color:rgba(242,238,227,.6)}
+.ar-pips{display:flex;gap:5px;margin-top:8px}
+.ar-pips i{width:18px;height:4px;border-radius:2px;background:rgba(242,238,227,.14)}
+.ar-pips i.on{background:var(--tc,#7cf5dd);box-shadow:0 0 8px color-mix(in srgb,var(--tc,#7cf5dd) 55%,transparent)}
+.ar-buy{flex:none;height:36px;min-width:78px;padding:0 14px;border-radius:999px;border:1px solid rgba(232,196,133,.4);background:rgba(232,196,133,.1);color:var(--gold,#e8c485);font:600 11.5px/1 var(--latin);letter-spacing:.06em;cursor:pointer;transition:all .2s}
+.ar-buy:hover:not(:disabled){background:rgba(232,196,133,.22);transform:translateY(-1px)}
+.ar-buy:disabled{opacity:.38;cursor:default}
+@media (max-height:480px){
+  .sb-best{display:none}
+  .hud-affix{margin:-6px 0 4px;gap:4px}
+  .ha-chip{font-size:8px;padding:2px 6px}
+  .result-rank{margin-top:6px;padding:3px 12px 3px 4px;gap:8px}
+  .result-rank b{width:26px;height:26px;font-size:15px}
+  .result-mods{margin-top:6px;gap:4px}
+  .rm-chip{font-size:8.5px;padding:2px 7px}
+  .rm-earned{font-size:8.5px}
+  .armory-sheet{padding:14px 16px 12px}
+  .armory-sheet .sheet-kicker{display:none}
+  .armory-sheet h2{font-size:19px;margin-top:2px}
+  .armory-sheet .sheet-lead{display:none}
+  .armory-cores{margin-top:8px;padding-bottom:6px}
+  .armory-cores b{font-size:18px}
+  .armory-list{margin-top:6px;gap:5px}
+  .ar-row{padding:6px 10px;gap:10px}
+  .ar-name{font-size:12px}
+  .ar-desc{font-size:9.5px;margin-top:1px;line-height:1.45}
+  .ar-pips{margin-top:4px}
+  .ar-pips i{width:14px;height:3px}
+  .ar-buy{height:28px;min-width:60px;font-size:10.5px}
+  .armory-sheet .sheet-foot{margin-top:8px}
+  .armory-sheet .sheet-foot .btn-ghost{height:34px;padding:0 16px;font-size:11.5px}
+}
 </style>
 </head>
 <body>
@@ -445,6 +644,7 @@ body:not(.muted) .ico-off{display:none}
       <div class="brand-txt"><b>NOCTURNE</b><span>长夜防线</span></div>
     </div>
     <div class="top-actions reveal" style="--d:.12s">
+      <button id="armoryBtn" class="btn-nav" type="button" aria-label="打开星核军械库"><span>军械库</span><b class="nav-num" id="armoryCoresMini">0</b></button>
       <button id="howtoBtn" class="btn-nav" type="button" aria-label="打开作战手册">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.6 9.2a2.5 2.5 0 1 1 3.4 2.3c-.8.4-1 .9-1 1.7"/><circle cx="12" cy="17" r=".7" fill="currentColor" stroke="none"/></svg>
         <span>作战手册</span>
@@ -477,6 +677,7 @@ body:not(.muted) .ico-off{display:none}
       <span class="sb-id"><span class="sb-latin" id="menuStageLatin">STAGE 01 · EMBER MARCH</span><span class="sb-name" id="menuStageName">余烬边陲</span></span>
       <span class="sb-cond"><span class="sb-tag" id="menuStageTag">余温</span><span id="menuStageDesc">初始晶尘 +20 · 9 处哨位 · 6 波敌袭</span></span>
       <span class="sb-tagline" id="menuStageTagline"></span>
+      <div class="sb-best" id="menuStageBest"></div>
     </div>
     <div class="hero-actions reveal" style="--d:.74s">
       <button id="startBtn" class="btn-primary" type="button">
@@ -489,6 +690,7 @@ body:not(.muted) .ico-off{display:none}
         <button class="diff-btn" type="button" data-diff="hard">极限</button>
       </div>
       <button id="howtoBtn2" class="btn-text" type="button"><span class="q">?</span><span>先看作战手册</span></button>
+      <button id="endlessBtn" class="btn-text" type="button"><span class="q">∞</span><span>无尽试炼</span></button>
     </div>
     <div id="bestLine" class="best-line reveal" style="--d:.82s">最佳战绩 · 尚未出征</div>
   </main>
@@ -544,17 +746,33 @@ body:not(.muted) .ico-off{display:none}
     <div class="howto-stages" aria-label="五境战场与战地条件">
       <div class="hs-head"><b>五境战场 · 战地条件</b><span>FIVE FRONTS · ZONE MODIFIERS</span></div>
       <ul>
-        <li style="--sc:#ffcf8f"><i>STAGE 01</i><b>余烬边陲</b><span><em>余温</em>初始晶尘 +20 · 9 处哨位 · 6 波敌袭</span></li>
-        <li style="--sc:#a9d8ff"><i>STAGE 02</i><b>霜寂回廊</b><span><em>霜寂</em>敌人移速 −8% · 生命 +18% · 霜环部署与强化成本 −20%</span></li>
-        <li style="--sc:#ff8a5c"><i>STAGE 03</i><b>熔核裂谷</b><span><em>熔核</em>核心完整度 −2 · 流光炮与棱镜链伤害 +15% · 敌人移速 +5%</span></li>
-        <li style="--sc:#7fe6ee"><i>STAGE 04</i><b>潮汐之环</b><span><em>潮汐</em>击杀晶尘 +20% · 敌人移速 +7% · 生命 +6% · 仅 8 处哨位</span></li>
-        <li style="--sc:#7cf5dd"><i>STAGE 05</i><b>永夜终章</b><span><em>永夜</em>无修正 · 10 波敌袭 · 双重首领 · 最终试炼</span></li>
+        <li style="--sc:#ffcf8f"><i>STAGE 01</i><b>余烬边陲</b><span><em>余温</em>初始晶尘 +20 · 9 处哨位 · 14 波敌袭</span></li>
+        <li style="--sc:#a9d8ff"><i>STAGE 02</i><b>霜寂回廊</b><span><em>霜寂</em>敌人移速 −8% · 生命 +18% · 霜环成本 −20% · 16 波敌袭</span></li>
+        <li style="--sc:#ff8a5c"><i>STAGE 03</i><b>熔核裂谷</b><span><em>熔核</em>核心完整度 −2 · 流光炮与棱镜链伤害 +15% · 敌人移速 +5% · 18 波敌袭</span></li>
+        <li style="--sc:#7fe6ee"><i>STAGE 04</i><b>潮汐之环</b><span><em>潮汐</em>击杀晶尘 +20% · 敌人移速 +7% · 生命 +6% · 仅 8 处哨位 · 18 波敌袭</span></li>
+        <li style="--sc:#7cf5dd"><i>STAGE 05</i><b>永夜终章</b><span><em>永夜</em>敌方 +12% 生命 / +4% 移速 · 20 波敌袭 · 三重首领 · 最终试炼</span></li>
       </ul>
     </div>
     <div class="sheet-controls" aria-label="操作键位">
       <span><kbd>鼠标</kbd>瞄准</span><span><kbd>左键</kbd>主炮射击</span><span><kbd>点击哨位</kbd>建造 / 强化 / 回收</span><span><kbd>1–4</kbd>选择哨塔</span><span><kbd>空格</kbd>星爆</span><span><kbd>F</kbd>加速</span><span><kbd>P / Esc</kbd>暂停</span><span><kbd>M</kbd>静音</span>
     </div>
+    <div class="howto-extra"><b>NIGHTFALL 2.0 · 变数 / 星核 / 无尽</b><span>五处战场加长到 14 / 16 / 18 / 18 / 20 波，每波敌潮 ×1.4，中段还会插入「先影 / 再临」首领波；每一次出征随机降临 2 条「变数词缀」（狂潮、疾行、铁壁、兽潮…）；波次越高敌人越强，通关与高评级产出「星核」，可在军械库兑换永久强化；通关后开启「无尽试炼」，看你能守到第几重回响；全程零渗漏且足够快，可拿到最高的 S 评级。</span></div>
     <div class="sheet-foot"><button id="howtoBack" class="btn-ghost" type="button">返回大厅</button></div>
+  </div>
+</div>
+
+<!-- 军械库 / ARMORY -->
+<div id="armoryModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="armoryTitle">
+  <div class="sheet armory-sheet">
+    <button id="armoryClose" class="sheet-close" type="button" aria-label="关闭军械库">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="sheet-kicker">ARMORY · 星核军械库</div>
+    <h2 id="armoryTitle">用星核，换长夜的筹码</h2>
+    <p class="sheet-lead">守住一处战场、刷出新评级、深入无尽回响，都会得到「星核」。星核带来的强化永久生效，适用于之后每一局守夜。</p>
+    <div class="armory-cores"><span>持有星核</span><b id="armoryCores">0</b></div>
+    <div id="armoryList" class="armory-list"></div>
+    <div class="sheet-foot"><button id="armoryClose2" class="btn-ghost" type="button">返回大厅</button></div>
   </div>
 </div>
 
@@ -564,6 +782,7 @@ body:not(.muted) .ico-off{display:none}
 <section id="hud" class="hud hidden" aria-label="战斗界面">
   <div class="hud-tl">
     <div class="hud-stage" id="hudStage"><span class="hs-dot"></span><b id="hudStageName">STAGE 01 · 余烬边陲</b><span class="hs-cond" id="hudCond">余温</span></div>
+          <div class="hud-affix" id="hudAffix"></div>
     <div class="wave-line"><span class="lbl">WAVE</span><b id="waveNum">01</b><i>/ <span id="waveTotal">10</span></i></div>
     <div class="wave-title" id="waveTitle">余烬初现</div>
     <div class="wave-track"><i id="waveBar"></i></div>
@@ -617,6 +836,7 @@ body:not(.muted) .ico-off{display:none}
 </section>
 
 <!-- 哨位建造 / 强化面板 -->
+<div id="rotateGate" aria-hidden="true"><div class="rg-phone"></div><b>请横屏游玩</b><span>把手机转过来，战场会铺满整块屏幕；横屏后点击「继续作战」即可回到战斗。</span></div>
 <div id="padPanel" class="pad-panel hidden" role="dialog" aria-label="哨位面板"></div>
 
 <!-- 波次横幅 & 提示 -->
@@ -661,8 +881,10 @@ body:not(.muted) .ico-off{display:none}
     <div class="result-kicker" id="resultKicker">MISSION COMPLETE</div>
     <h2 class="result-title" id="resultTitle">长夜已明</h2>
     <p class="result-lead" id="resultLead"></p>
+          <div id="resultRank" class="result-rank hidden"></div>
     <div class="result-stats" id="resultStats"></div>
     <div id="resultBest" class="result-best hidden">NEW BEST · 新纪录</div>
+          <div id="resultMods" class="result-mods"></div>
     <div class="result-actions">
       <button id="nextStageBtn" class="btn-primary hidden" type="button"><span class="next-label">下一关</span><span class="arrow"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
       <button id="againBtn" class="btn-primary" type="button"><span>再战一场</span><span class="arrow"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
@@ -709,6 +931,8 @@ const menuStageName = $('menuStageName'), menuStageLatin = $('menuStageLatin'), 
 const wbKicker = $('wbKicker'), wbTitle = $('wbTitle'), wbSub = $('wbSub');
 const bestLineEl = $('bestLine');
 const resultKicker = $('resultKicker'), resultTitle = $('resultTitle'), resultLead = $('resultLead'), resultStats = $('resultStats'), resultBest = $('resultBest'), resultMark = $('resultMark'), resultArcA = $('resultArcA'), resultArcB = $('resultArcB'), hardBtn = $('hardBtn');
+const resultRankEl = $('resultRank'), resultModsEl = $('resultMods'), hudAffixEl = $('hudAffix'), menuStageBestEl = $('menuStageBest');
+const armoryModal = $('armoryModal'), armoryListEl = $('armoryList'), armoryCoresEl = $('armoryCores');
 const OD_CIRC = 2 * Math.PI * 19;
 
 /* ============================================================
@@ -876,36 +1100,36 @@ function nearestPathAngle(x, y) {
 const ENEMIES = {
   shade:   { name: '蚀影',   hp: 52,   speed: 92,  reward: 7,  dmg: 1, r: 14, color: '#ff6242' },
   swift:   { name: '游隼',   hp: 36,   speed: 148, reward: 6,  dmg: 1, r: 12, color: '#ffa45e' },
-  bulwark: { name: '铁壁',   hp: 190,  speed: 66,  reward: 16, dmg: 2, r: 21, color: '#ffd27a' },
-  weaver:  { name: '织网者', hp: 112,  speed: 82,  reward: 12, dmg: 2, r: 18, color: '#ff558d' },
+  bulwark: { name: '铁壁',   hp: 190,  speed: 66,  reward: 16, dmg: 3, r: 21, color: '#ffd27a' },
+  weaver:  { name: '织网者', hp: 112,  speed: 82,  reward: 12, dmg: 3, r: 18, color: '#ff558d' },
   shard:   { name: '裂片',   hp: 24,   speed: 128, reward: 3,  dmg: 1, r: 9,  color: '#ff8fb4' },
-  boss:    { name: '深渊使徒', hp: 1600, speed: 58, reward: 120, dmg: 8, r: 42, color: '#ff4a35' }
+  boss:    { name: '深渊使徒', hp: 1600, speed: 58, reward: 120, dmg: 10, r: 42, color: '#ff4a35' }
 };
 
 const TURRETS = {
   pulse: {
     name: '流光炮', latin: 'PULSE ARRAY', color: '#7cf5dd', cost: 80, desc: '高频单点 · 稳定输出',
-    trait: '优先锁定最接近核心的敌人；升至满级后，弹丸附带小范围溅射。',
-    levels: [{ dmg: 16, rate: 3.0, range: 180, splash: 0 }, { dmg: 26, rate: 3.6, range: 195, splash: 0 }, { dmg: 40, rate: 4.2, range: 214, splash: 34 }],
-    up: [70, 120]
+    trait: '优先锁定最接近核心的敌人；升至 Lv.3 起弹丸附带溅射，Lv.4 溅射范围更大。',
+    levels: [{ dmg: 16, rate: 3.0, range: 180, splash: 0 }, { dmg: 26, rate: 3.6, range: 195, splash: 0 }, { dmg: 40, rate: 4.2, range: 214, splash: 34 }, { dmg: 60, rate: 4.8, range: 232, splash: 46 }],
+    up: [70, 120, 240]
   },
   arc: {
     name: '棱镜链', latin: 'PRISM CHAIN', color: '#f4e4ad', cost: 120, desc: '连锁闪电 · 贯穿敌群',
     trait: '放电会在附近敌人之间逐级弹射，后续目标伤害略微衰减；敌群越密越高效。',
-    levels: [{ dmg: 30, rate: 1.1, range: 192, chain: 3 }, { dmg: 46, rate: 1.25, range: 208, chain: 4 }, { dmg: 68, rate: 1.4, range: 228, chain: 5 }],
-    up: [90, 150]
+    levels: [{ dmg: 30, rate: 1.1, range: 192, chain: 3 }, { dmg: 46, rate: 1.25, range: 208, chain: 4 }, { dmg: 68, rate: 1.4, range: 228, chain: 5 }, { dmg: 98, rate: 1.55, range: 246, chain: 7 }],
+    up: [90, 150, 300]
   },
   cryo: {
     name: '霜环', latin: 'CRYO HALO', color: '#8fc4ff', cost: 110, desc: '脉冲减速 · 范围控场',
     trait: '周期性释放霜环，对范围内所有敌人造成伤害并减速，为其它哨塔争取输出时间。',
-    levels: [{ dmg: 10, rate: 1.15, range: 136, slow: 0.35, slowT: 1.8 }, { dmg: 16, rate: 1.25, range: 150, slow: 0.45, slowT: 2.1 }, { dmg: 24, rate: 1.4, range: 164, slow: 0.55, slowT: 2.4 }],
-    up: [80, 130]
+    levels: [{ dmg: 10, rate: 1.15, range: 136, slow: 0.35, slowT: 1.8 }, { dmg: 16, rate: 1.25, range: 150, slow: 0.45, slowT: 2.1 }, { dmg: 24, rate: 1.4, range: 164, slow: 0.55, slowT: 2.4 }, { dmg: 34, rate: 1.55, range: 178, slow: 0.64, slowT: 2.7 }],
+    up: [80, 130, 260]
   },
   rail: {
     name: '磁轨炮', latin: 'RAIL LANCE', color: '#c9f56b', cost: 160, desc: '超远射程 · 直线穿透',
     trait: '蓄力射出贯穿弹道，可一次洞穿多个敌人；射速偏慢，适合放在长直道旁。',
-    levels: [{ dmg: 85, rate: 0.55, range: 280, pierce: 3 }, { dmg: 135, rate: 0.62, range: 305, pierce: 4 }, { dmg: 210, rate: 0.7, range: 330, pierce: 6 }],
-    up: [120, 180]
+    levels: [{ dmg: 85, rate: 0.55, range: 280, pierce: 3 }, { dmg: 135, rate: 0.62, range: 305, pierce: 4 }, { dmg: 210, rate: 0.7, range: 330, pierce: 6 }, { dmg: 320, rate: 0.78, range: 352, pierce: 8 }],
+    up: [120, 180, 340]
   }
 };
 const TURRET_KEYS = ['pulse', 'arc', 'cryo', 'rail'];
@@ -927,7 +1151,7 @@ STAGES = [
   {
     id: 'ember', idx: '01', name: '余烬边陲', latin: 'EMBER MARCH',
     tagline: '长夜的第一道裂口。余烬仍有余温，敌影已沿旧道而来。',
-    modTag: '余温', condDesc: '初始晶尘 +20 · 9 处哨位 · 6 波敌袭',
+    modTag: '余温', condDesc: '初始晶尘 +20 · 9 处哨位 · 14 波敌袭',
     mod: { credits: 300, core: 20 },
     core: [1395, 470],
     path: [[-80, 330], [140, 330], [330, 250], [500, 190], [650, 270], [640, 440], [510, 540], [380, 600], [400, 740], [600, 800], [860, 770], [1010, 640], [1060, 480], [1180, 380], [1310, 400], [1395, 470]],
@@ -953,7 +1177,7 @@ STAGES = [
   {
     id: 'frost', idx: '02', name: '霜寂回廊', latin: 'FROST VEIL',
     tagline: '霜寂回廊里，敌人迟缓却更坚韧；让霜环替你争取时间。',
-    modTag: '霜寂', condDesc: '敌人移速 −8% · 生命 +18% · 霜环部署与强化成本 −20%',
+    modTag: '霜寂', condDesc: '敌人移速 −8% · 生命 +18% · 霜环成本 −20% · 16 波敌袭',
     mod: { credits: 260, core: 20, enemyHp: 1.18, enemySpeed: 0.92, costMul: { cryo: 0.8 } },
     core: [1395, 430],
     path: [[-80, 720], [120, 720], [320, 720], [470, 660], [470, 430], [350, 330], [190, 300], [160, 170], [320, 110], [560, 150], [720, 280], [760, 470], [700, 610], [840, 700], [1060, 690], [1220, 590], [1290, 440], [1390, 420]],
@@ -981,7 +1205,7 @@ STAGES = [
   {
     id: 'magma', idx: '03', name: '熔核裂谷', latin: 'MAGMA RIFT',
     tagline: '熔核在裂谷深处翻涌。火力被淬炼得更锋利，核心却更脆弱。',
-    modTag: '熔核', condDesc: '核心完整度 −2 · 流光炮与棱镜链伤害 +15% · 敌人移速 +5%',
+    modTag: '熔核', condDesc: '核心完整度 −2 · 流光炮与棱镜链伤害 +15% · 敌人移速 +5% · 18 波敌袭',
     mod: { credits: 270, core: 18, hardCore: 14, enemyHp: 1.08, enemySpeed: 1.05, dmgMul: { pulse: 1.15, arc: 1.15 } },
     core: [1395, 580],
     path: [[-80, 215], [160, 215], [420, 225], [640, 290], [760, 420], [700, 570], [560, 655], [340, 670], [205, 760], [340, 825], [560, 765], [765, 775], [980, 730], [1140, 630], [1250, 500], [1350, 520], [1395, 580]],
@@ -1010,7 +1234,7 @@ STAGES = [
   {
     id: 'tide', idx: '04', name: '潮汐之环', latin: 'TIDAL RING',
     tagline: '潮汐成环，敌群如浪涌来。以战养战，用更猛的攻势换取更丰厚的晶尘。',
-    modTag: '潮汐', condDesc: '击杀晶尘 +20% · 敌人移速 +7% · 生命 +6% · 仅 8 处哨位',
+    modTag: '潮汐', condDesc: '击杀晶尘 +20% · 敌人移速 +7% · 生命 +6% · 仅 8 处哨位 · 18 波敌袭',
     mod: { credits: 320, core: 20, enemyHp: 1.06, enemySpeed: 1.07, rewardMul: 1.2 },
     core: [1395, 660],
     path: [[-80, 300], [150, 260], [330, 330], [400, 500], [300, 660], [430, 790], [650, 740], [780, 560], [900, 370], [1060, 300], [1160, 420], [1080, 580], [1120, 730], [1270, 780], [1395, 680]],
@@ -1038,9 +1262,9 @@ STAGES = [
   },
   {
     id: 'longest', idx: '05', name: '永夜终章', latin: 'THE LONGEST NIGHT',
-    tagline: '永夜的核心地带。十波敌袭与两位深渊使徒，是长夜最后的试炼。',
-    modTag: '永夜', condDesc: '无修正 · 10 波敌袭 · 双重首领 · 最终试炼',
-    mod: { credits: 280, core: 20 },
+    tagline: '永夜的核心地带。二十波敌袭、三度首领与永夜主宰，是长夜最后的试炼。',
+    modTag: '永夜', condDesc: '敌方 +12% 生命 / +4% 移速 · 20 波敌袭 · 三重首领 · 最终试炼',
+    mod: { credits: 290, core: 20, hardCore: 15, enemyHp: 1.12, enemySpeed: 1.04 },
     core: [1395, 470],
     path: [[-80, 300], [140, 300], [360, 250], [500, 360], [470, 570], [350, 690], [520, 770], [800, 720], [930, 560], [880, 380], [980, 230], [1200, 250], [1300, 380], [1395, 470]],
     pads: [[240, 155], [545, 150], [700, 405], [640, 635], [225, 575], [780, 540], [1080, 455], [1140, 650], [680, 135]],
@@ -1068,6 +1292,82 @@ STAGES = [
   }
 ];
 
+/* ============================================================
+   NIGHTFALL 2.1 · 兵潮扩容
+   —— 五处战场加长到 14 / 16 / 18 / 18 / 20 波；
+      每波非首领敌量 ×WAVE_DENSITY；中段插入「先影 / 再临」首领波。
+   ============================================================ */
+const WAVE_DENSITY = 1.4;
+const CAMPAIGN_EXTRAS = [
+  /* STAGE 01 · 余烬边陲  +8 → 14 波 */
+  [
+    { name: '余烬复燃', groups: [{ t: 'shade', n: 10, delay: 0, gap: 0.6 }, { t: 'swift', n: 8, delay: 3.2, gap: 0.42 }] },
+    { name: '焦土合围', groups: [{ t: 'bulwark', n: 4, delay: 0, gap: 1.7 }, { t: 'shade', n: 10, delay: 1, gap: 0.5 }, { t: 'weaver', n: 3, delay: 6, gap: 1.6 }] },
+    { name: '灰烬洪流', groups: [{ t: 'swift', n: 14, delay: 0, gap: 0.3 }, { t: 'shade', n: 10, delay: 3, gap: 0.45 }, { t: 'bulwark', n: 3, delay: 7, gap: 1.7 }] },
+    { name: '长夜巡游', groups: [{ t: 'weaver', n: 6, delay: 0, gap: 1.4 }, { t: 'shade', n: 12, delay: 1.2, gap: 0.45 }, { t: 'swift', n: 8, delay: 6, gap: 0.34 }] },
+    { name: '余烬领主 · 先影', boss: true, bossName: '余烬领主', bossLatin: 'EMBER LORD · SHADE', groups: [{ t: 'boss', n: 1, delay: 1.2, gap: 1, hpMul: 0.55 }, { t: 'shade', n: 10, delay: 3, gap: 0.55 }, { t: 'swift', n: 8, delay: 6, gap: 0.4 }, { t: 'bulwark', n: 3, delay: 9, gap: 1.8 }] },
+    { name: '残光骤雨', groups: [{ t: 'swift', n: 16, delay: 0, gap: 0.26 }, { t: 'weaver', n: 5, delay: 3, gap: 1.3 }, { t: 'bulwark', n: 4, delay: 7, gap: 1.55 }] },
+    { name: '铁壁合流', groups: [{ t: 'bulwark', n: 6, delay: 0, gap: 1.4 }, { t: 'shade', n: 14, delay: 1, gap: 0.4 }, { t: 'weaver', n: 5, delay: 6, gap: 1.3 }, { t: 'swift', n: 8, delay: 10, gap: 0.32 }] },
+    { name: '灰烬奔潮', groups: [{ t: 'shade', n: 14, delay: 0, gap: 0.36 }, { t: 'swift', n: 14, delay: 2.5, gap: 0.28 }, { t: 'weaver', n: 6, delay: 6, gap: 1.25 }, { t: 'bulwark', n: 5, delay: 9, gap: 1.4 }] }
+  ],
+  /* STAGE 02 · 霜寂回廊  +8 → 16 波 */
+  [
+    { name: '霜风再临', groups: [{ t: 'shade', n: 11, delay: 0, gap: 0.55 }, { t: 'swift', n: 8, delay: 3, gap: 0.38 }] },
+    { name: '冰晶回廊', groups: [{ t: 'weaver', n: 5, delay: 0, gap: 1.7 }, { t: 'shade', n: 10, delay: 1, gap: 0.5 }, { t: 'bulwark', n: 4, delay: 6, gap: 1.9 }] },
+    { name: '寒鸦群', groups: [{ t: 'swift', n: 15, delay: 0, gap: 0.28 }, { t: 'weaver', n: 4, delay: 3, gap: 1.5 }, { t: 'shade', n: 10, delay: 6, gap: 0.45 }] },
+    { name: '霜寂之王 · 先声', boss: true, bossName: '霜寂之王', bossLatin: 'FROST SOVEREIGN · ECHO', groups: [{ t: 'boss', n: 1, delay: 1.2, gap: 1, hpMul: 0.6 }, { t: 'shade', n: 10, delay: 3, gap: 0.5 }, { t: 'bulwark', n: 3, delay: 6, gap: 1.8 }, { t: 'swift', n: 8, delay: 9, gap: 0.36 }] },
+    { name: '雪幕围城', groups: [{ t: 'bulwark', n: 5, delay: 0, gap: 1.6 }, { t: 'weaver', n: 5, delay: 1, gap: 1.5 }, { t: 'shade', n: 12, delay: 2, gap: 0.42 }, { t: 'swift', n: 8, delay: 7, gap: 0.3 }] },
+    { name: '碎冰急流', groups: [{ t: 'swift', n: 16, delay: 0, gap: 0.25 }, { t: 'bulwark', n: 4, delay: 3, gap: 1.6 }, { t: 'weaver', n: 5, delay: 7, gap: 1.4 }] },
+    { name: '极寒深处', groups: [{ t: 'weaver', n: 6, delay: 0, gap: 1.25 }, { t: 'bulwark', n: 6, delay: 0.8, gap: 1.45 }, { t: 'shade', n: 12, delay: 2, gap: 0.4 }, { t: 'swift', n: 10, delay: 8, gap: 0.28 }] },
+    { name: '霜寂无声', groups: [{ t: 'shade', n: 14, delay: 0, gap: 0.34 }, { t: 'swift', n: 14, delay: 2, gap: 0.26 }, { t: 'bulwark', n: 6, delay: 5, gap: 1.4 }, { t: 'weaver', n: 6, delay: 8, gap: 1.2 }] }
+  ],
+  /* STAGE 03 · 熔核裂谷  +9 → 18 波 */
+  [
+    { name: '熔岩奔涌', groups: [{ t: 'shade', n: 12, delay: 0, gap: 0.5 }, { t: 'swift', n: 8, delay: 3, gap: 0.36 }] },
+    { name: '黑曜方阵', groups: [{ t: 'bulwark', n: 5, delay: 0, gap: 1.6 }, { t: 'shade', n: 10, delay: 1, gap: 0.48 }, { t: 'weaver', n: 4, delay: 6, gap: 1.5 }] },
+    { name: '火雨倾盆', groups: [{ t: 'swift', n: 16, delay: 0, gap: 0.27 }, { t: 'shade', n: 10, delay: 3, gap: 0.42 }, { t: 'weaver', n: 5, delay: 6, gap: 1.4 }] },
+    { name: '熔脉深处', groups: [{ t: 'weaver', n: 6, delay: 0, gap: 1.3 }, { t: 'bulwark', n: 5, delay: 0.8, gap: 1.5 }, { t: 'swift', n: 10, delay: 4, gap: 0.3 }] },
+    { name: '地心回响 · 再鸣', boss: true, bossName: '地心回响', bossLatin: 'CORE ECHO · REBORN', groups: [{ t: 'boss', n: 1, delay: 1.2, gap: 1, hpMul: 0.72 }, { t: 'shade', n: 10, delay: 3, gap: 0.48 }, { t: 'weaver', n: 4, delay: 6, gap: 1.4 }, { t: 'bulwark', n: 3, delay: 9, gap: 1.8 }] },
+    { name: '赤焰围猎', groups: [{ t: 'swift', n: 16, delay: 0, gap: 0.25 }, { t: 'bulwark', n: 5, delay: 2.5, gap: 1.5 }, { t: 'shade', n: 12, delay: 5, gap: 0.36 }] },
+    { name: '熔浆急行', groups: [{ t: 'shade', n: 14, delay: 0, gap: 0.34 }, { t: 'swift', n: 12, delay: 2, gap: 0.26 }, { t: 'weaver', n: 6, delay: 6, gap: 1.25 }] },
+    { name: '裂谷余震', groups: [{ t: 'bulwark', n: 6, delay: 0, gap: 1.4 }, { t: 'weaver', n: 6, delay: 1, gap: 1.3 }, { t: 'shade', n: 12, delay: 3, gap: 0.38 }, { t: 'swift', n: 10, delay: 8, gap: 0.28 }] },
+    { name: '熔核咆哮', groups: [{ t: 'shade', n: 14, delay: 0, gap: 0.32 }, { t: 'swift', n: 14, delay: 2, gap: 0.25 }, { t: 'bulwark', n: 6, delay: 5, gap: 1.35 }, { t: 'weaver', n: 6, delay: 8, gap: 1.2 }] }
+  ],
+  /* STAGE 04 · 潮汐之环  +9 → 18 波 */
+  [
+    { name: '汐潮再起', groups: [{ t: 'shade', n: 12, delay: 0, gap: 0.48 }, { t: 'swift', n: 10, delay: 2.5, gap: 0.34 }] },
+    { name: '沧浪叠', groups: [{ t: 'weaver', n: 5, delay: 0, gap: 1.4 }, { t: 'swift', n: 12, delay: 1, gap: 0.3 }, { t: 'bulwark', n: 4, delay: 5, gap: 1.5 }] },
+    { name: '碎浪尖兵', groups: [{ t: 'swift', n: 18, delay: 0, gap: 0.25 }, { t: 'shade', n: 10, delay: 3, gap: 0.4 }, { t: 'weaver', n: 5, delay: 6, gap: 1.3 }] },
+    { name: '潮汐回旋', groups: [{ t: 'bulwark', n: 6, delay: 0, gap: 1.45 }, { t: 'weaver', n: 5, delay: 1, gap: 1.35 }, { t: 'shade', n: 12, delay: 3, gap: 0.38 }, { t: 'swift', n: 10, delay: 8, gap: 0.28 }] },
+    { name: '深潮之喉 · 暗潮', boss: true, bossName: '深潮之喉', bossLatin: 'THROAT OF THE DEEP · UNDERCURRENT', groups: [{ t: 'boss', n: 1, delay: 1.2, gap: 1, hpMul: 0.75 }, { t: 'weaver', n: 5, delay: 3, gap: 1.3 }, { t: 'shade', n: 10, delay: 5, gap: 0.45 }, { t: 'swift', n: 10, delay: 9, gap: 0.3 }] },
+    { name: '狂澜拍岸', groups: [{ t: 'swift', n: 18, delay: 0, gap: 0.24 }, { t: 'bulwark', n: 5, delay: 3, gap: 1.5 }, { t: 'shade', n: 12, delay: 6, gap: 0.34 }] },
+    { name: '涌潮不绝', groups: [{ t: 'shade', n: 14, delay: 0, gap: 0.32 }, { t: 'weaver', n: 6, delay: 2, gap: 1.25 }, { t: 'swift', n: 12, delay: 6, gap: 0.26 }] },
+    { name: '海渊合围', groups: [{ t: 'bulwark', n: 6, delay: 0, gap: 1.4 }, { t: 'weaver', n: 6, delay: 1, gap: 1.25 }, { t: 'shade', n: 14, delay: 3, gap: 0.34 }, { t: 'swift', n: 12, delay: 8, gap: 0.26 }] },
+    { name: '白夜怒潮', groups: [{ t: 'shade', n: 16, delay: 0, gap: 0.3 }, { t: 'swift', n: 16, delay: 2, gap: 0.24 }, { t: 'weaver', n: 6, delay: 5, gap: 1.2 }, { t: 'bulwark', n: 6, delay: 8, gap: 1.35 }] }
+  ],
+  /* STAGE 05 · 永夜终章  +10 → 20 波 */
+  [
+    { name: '长夜回廊', groups: [{ t: 'shade', n: 12, delay: 0, gap: 0.5 }, { t: 'swift', n: 10, delay: 3, gap: 0.34 }] },
+    { name: '灰烬与冰', groups: [{ t: 'bulwark', n: 5, delay: 0, gap: 1.6 }, { t: 'weaver', n: 5, delay: 1, gap: 1.5 }, { t: 'shade', n: 10, delay: 2, gap: 0.45 }] },
+    { name: '双影夹击', groups: [{ t: 'swift', n: 16, delay: 0, gap: 0.26 }, { t: 'shade', n: 12, delay: 2.5, gap: 0.38 }, { t: 'weaver', n: 5, delay: 7, gap: 1.3 }] },
+    { name: '深渊使徒 · 再临', boss: true, bossName: '深渊使徒', bossLatin: 'ABYSS HERALD · RETURN', groups: [{ t: 'boss', n: 1, delay: 1.2, gap: 1, hpMul: 0.8 }, { t: 'shade', n: 10, delay: 3, gap: 0.48 }, { t: 'bulwark', n: 4, delay: 6, gap: 1.7 }, { t: 'swift', n: 10, delay: 9, gap: 0.3 }] },
+    { name: '无声之潮', groups: [{ t: 'shade', n: 14, delay: 0, gap: 0.34 }, { t: 'bulwark', n: 5, delay: 1, gap: 1.5 }, { t: 'weaver', n: 5, delay: 5, gap: 1.3 }, { t: 'swift', n: 10, delay: 8, gap: 0.28 }] },
+    { name: '熔火夜行', groups: [{ t: 'swift', n: 18, delay: 0, gap: 0.24 }, { t: 'weaver', n: 6, delay: 3, gap: 1.25 }, { t: 'bulwark', n: 5, delay: 7, gap: 1.45 }] },
+    { name: '诸境回响', groups: [{ t: 'weaver', n: 6, delay: 0, gap: 1.2 }, { t: 'bulwark', n: 6, delay: 0.8, gap: 1.4 }, { t: 'shade', n: 14, delay: 2, gap: 0.34 }, { t: 'swift', n: 12, delay: 8, gap: 0.26 }] },
+    { name: '铁壁长河', groups: [{ t: 'bulwark', n: 8, delay: 0, gap: 1.25 }, { t: 'shade', n: 14, delay: 1, gap: 0.34 }, { t: 'swift', n: 14, delay: 5, gap: 0.25 }, { t: 'weaver', n: 6, delay: 10, gap: 1.2 }] },
+    { name: '万影归巢', groups: [{ t: 'shade', n: 18, delay: 0, gap: 0.28 }, { t: 'swift', n: 16, delay: 2, gap: 0.24 }, { t: 'weaver', n: 7, delay: 5, gap: 1.15 }, { t: 'bulwark', n: 6, delay: 9, gap: 1.3 }] },
+    { name: '黎明之前', groups: [{ t: 'swift', n: 18, delay: 0, gap: 0.23 }, { t: 'bulwark', n: 7, delay: 2, gap: 1.3 }, { t: 'weaver', n: 7, delay: 5, gap: 1.15 }, { t: 'shade', n: 16, delay: 8, gap: 0.3 }] }
+  ]
+];
+(function expandCampaign() {
+  STAGES.forEach((st, i) => {
+    const pack = CAMPAIGN_EXTRAS[i]; if (!pack || !pack.length) return;
+    const waves = st.waves.slice();
+    const finalWave = waves.pop();
+    st.waves = waves.concat(pack, [finalWave]);
+  });
+})();
+
 function setStage(idx) {
   stageChoice = ((idx % STAGES.length) + STAGES.length) % STAGES.length;
   STAGE = STAGES[stageChoice];
@@ -1081,7 +1381,7 @@ function setStage(idx) {
 }
 setStage(0);
 
-function countWave(w) { return w.groups.reduce((n, gr) => n + gr.n, 0); }
+function countWave(w) { return w.groups.reduce((n, gr) => n + (gr.t === 'boss' ? gr.n : Math.round(gr.n * WAVE_DENSITY)), 0); }
 function aggregateWave(w) {
   const order = ['boss', 'bulwark', 'weaver', 'shade', 'swift', 'shard']; const m = {};
   w.groups.forEach(gr => { m[gr.t] = (m[gr.t] || 0) + gr.n; });
@@ -1122,22 +1422,107 @@ const mouse = { cx: cssW * 0.62, cy: cssH * 0.5, wx: 0, wy: 0, inside: false };
 let ambientT = 0, lastT = performance.now(), hudAcc = 0, bannerTimer = null, toastTimer = null, resultTimer = null, resultToken = 0;
 let lastCore = -1, lastMax = -1, lastBr = -2;
 
-function makeRun(diff) {
+function makeRun(diff, opts) {
   const hard = diff === 'hard'; const mod = stageMod();
+  const meta = loadMeta(); const o = opts || {};
   const baseCore = Number.isFinite(mod.core) ? mod.core : 20;
-  const core = hard ? (Number.isFinite(mod.hardCore) ? mod.hardCore : baseCore - 4) : baseCore;
+  const core = (hard ? (Number.isFinite(mod.hardCore) ? mod.hardCore : baseCore - 4) : baseCore) + (meta.up.core || 0);
   const baseCred = Number.isFinite(mod.credits) ? mod.credits : 280;
-  const credits = hard ? Math.round(baseCred * 0.855 / 5) * 5 : baseCred;
+  const credits = Math.round((hard ? baseCred * 0.8 : baseCred) / 5) * 5 + (meta.up.credit || 0) * 25;
+  const endless = !!o.endless;
+  const affixes = Array.isArray(o.affixes) ? o.affixes : rollAffixes(2);
+  const odMax = Math.round(30 * (1 - (meta.up.od || 0) * 0.1) * (affixes.includes('coldod') ? 1.35 : 1));
   return {
+    endless, affixes, endlessWaves: null, earned: 0, rank: null,
     diff, credits, core, maxCore: core, won: false,
-    wave: 1, waveActive: false, waveTimer: 6.5, waveClock: 0, spawnQueue: [], waveTotal: countWave(WAVES[0]), waveKilled: 0, waveTime: 0,
+    wave: 1, waveActive: false, waveTimer: 5.5, waveClock: 0, spawnQueue: [], waveTotal: countWave(WAVES[0]), waveKilled: 0, waveTime: 0,
     enemies: [], towers: [], projectiles: [], particles: [], beams: [], rings: [], floaters: [],
     kills: 0, shots: 0, hits: 0, time: 0, towersPlaced: 0,
     selectedPad: -1, panelMode: null, hoverPad: -1,
     firing: false, fireCd: 0, aimAngle: Math.PI, lock: null, recoil: 0, muzzle: 0,
-    odCd: 0, odMax: 30, speed: 1, shake: 0, flash: 0, damageFlash: 0
+    odCd: 0, odMax, speed: 1, shake: 0, flash: 0, damageFlash: 0
   };
 }
+/* ============================================================
+   NIGHTFALL 2.0 · 变数词缀 / 星核军械库 / 评级 / 无尽试炼
+   ============================================================ */
+const AFFIXES = [
+  { id: 'frenzy',  name: '狂潮', latin: 'HORDE',    desc: '每波敌袭额外涌出 25% 的杂兵', color: '#ff8a66' },
+  { id: 'haste',   name: '疾行', latin: 'SWIFT',    desc: '所有敌人移速 +12%', color: '#ffcf8f' },
+  { id: 'tough',   name: '铁壁', latin: 'CARAPACE', desc: '所有敌人生命 +20%', color: '#e8c485' },
+  { id: 'lean',    name: '拮据', latin: 'LEAN',     desc: '击破奖励晶尘 −20%', color: '#a9d8ff' },
+  { id: 'fog',     name: '迷雾', latin: 'MIST',     desc: '主炮自动锁定距离 −40%', color: '#8fc4ff' },
+  { id: 'coldod',  name: '迟滞', latin: 'LAG',      desc: '星爆冷却时间 +35%', color: '#f4e4ad' },
+  { id: 'armored', name: '玄甲', latin: 'AEGIS',    desc: '首领生命 +35%', color: '#ff558d' },
+  { id: 'swarm',   name: '兽潮', latin: 'SWARM',    desc: '每波额外混入一批蚀影（随波次增长）', color: '#ff9a66' },
+  { id: 'brittle', name: '脆壳', latin: 'BRITTLE',  desc: '敌人生命 −12%，但移速 +12%', color: '#7cf5dd' }
+];
+function rollAffixes(n = 2) {
+  const pool = AFFIXES.slice(); const out = [];
+  while (out.length < n && pool.length) out.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0].id);
+  return out;
+}
+function hasAffix(id) { return !!(g && g.affixes && g.affixes.includes(id)); }
+const META_KEY = 'nocturne_meta_v1';
+const META_UPGRADES = [
+  { id: 'dmg',    name: '主炮校准', latin: 'CALIBRATION', desc: '核心主炮单发伤害 +8% / 级', max: 3, cost: [2, 4, 6], color: '#ffe9bd' },
+  { id: 'credit', name: '战备储粮', latin: 'PROVISIONS',  desc: '每局初始晶尘 +25 / 级',     max: 3, cost: [2, 4, 6], color: '#e8c485' },
+  { id: 'core',   name: '核心护盾', latin: 'BULWARK',     desc: '核心完整度上限 +1 / 级',   max: 3, cost: [3, 5, 8], color: '#7cf5dd' },
+  { id: 'od',     name: '星爆电容', latin: 'CAPACITOR',   desc: '星爆冷却时间 −10% / 级',   max: 3, cost: [2, 4, 6], color: '#f4e4ad' }
+];
+function loadMeta() {
+  try {
+    const m = JSON.parse(localStorage.getItem(META_KEY));
+    if (m && typeof m === 'object') return { cores: Math.max(0, m.cores | 0), up: Object.assign({ dmg: 0, credit: 0, core: 0, od: 0 }, m.up || {}) };
+  } catch (e) {}
+  return { cores: 0, up: { dmg: 0, credit: 0, core: 0, od: 0 } };
+}
+function saveMeta(m) { try { localStorage.setItem(META_KEY, JSON.stringify(m)); } catch (e) {} }
+function metaLv(id) { return loadMeta().up[id] || 0; }
+const RANK_ORDER = { C: 1, B: 2, A: 3, S: 4 };
+function calcRank(win, coreRatio, time) {
+  if (!win) return null;
+  const par = WAVES.length * 36;
+  if (coreRatio >= 0.999 && time <= par) return 'S';
+  if (coreRatio >= 0.8) return 'A';
+  if (coreRatio >= 0.5) return 'B';
+  return 'C';
+}
+function romanNum(n) {
+  const map = [[10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']];
+  let out = '', v = Math.round(n);
+  for (const [num, sym] of map) while (v >= num) { out += sym; v -= num; }
+  return out || 'I';
+}
+function makeEndlessWave(k) {
+  const count = Math.min(34, 8 + Math.round(k * 1.2));
+  const gap = Math.max(0.24, 0.6 - k * 0.012);
+  const hpMul = 1 + (k - 1) * 0.05;
+  const seq = ['shade', 'shade', 'swift', 'weaver', 'bulwark', 'shade', 'swift', 'shard'];
+  const tally = {}; const order = [];
+  for (let i = 0; i < count; i++) {
+    const t = k % 4 === 0 ? seq[(i * 2 + 1) % seq.length] : seq[(i + k) % seq.length];
+    if (!tally[t]) { tally[t] = 0; order.push(t); }
+    tally[t]++;
+  }
+  const groups = []; let d = 0;
+  order.forEach(t => { groups.push({ t, n: tally[t], delay: d, gap, hpMul }); d += 1.1; });
+  const boss = k % 5 === 0;
+  if (boss) groups.unshift({ t: 'boss', n: 1, delay: 0.6, gap: 1, hpMul: 0.45 + k * 0.08 });
+  const names = ['余烬回响', '霜寂回声', '裂谷余震', '潮汐回环', '永夜回廊'];
+  return { name: boss ? `无尽首领 · ${romanNum(k / 5)}` : `${names[k % 5]} · 第 ${k} 重`, boss, bossName: '永夜回响', bossLatin: 'ENDLESS ECHO', groups, endless: true };
+}
+function waveAt(i) {
+  if (!g || !g.endless) return WAVES[i - 1];
+  if (i <= WAVES.length) return WAVES[i - 1];
+  const k = i - WAVES.length;
+  if (!g.endlessWaves) g.endlessWaves = {};
+  if (!g.endlessWaves[k]) g.endlessWaves[k] = makeEndlessWave(k);
+  return g.endlessWaves[k];
+}
+function waveHpMul() { return 1 + Math.max(0, g.wave - 1) * (g.diff === 'hard' ? 0.25 : 0.19); }
+function waveSpdMul() { return 1 + Math.min(0.36, Math.max(0, g.wave - 1) * (g.diff === 'hard' ? 0.03 : 0.021)); }
+
 let g = makeRun('normal');
 
 /* ============================================================
@@ -1159,19 +1544,23 @@ function loadBestAll() {
 function saveBestAll(o) { try { localStorage.setItem(BEST_KEY, JSON.stringify(o)); } catch (e) {} }
 function updateBestLine() {
   if (!bestLineEl || !STAGE) return;
-  const all = loadBestAll(); const rows = []; let wins = 0;
+  const all = loadBestAll(); const rows = []; let wins = 0, sCount = 0;
   for (let s = 0; s < STAGES.length; s++) {
     const n = all[bestKey(s, 'normal')], h = all[bestKey(s, 'hard')];
     const nw = !!(n && n.win), hw = !!(h && h.win);
     if (nw || hw) {
       wins++;
-      rows.push(`S${pad2(s + 1)} ` + (nw && hw ? '双境通关' : nw ? '通关' : '极限通关'));
+      const rk = [n && n.rank, h && h.rank].filter(Boolean).sort((a, b) => RANK_ORDER[b] - RANK_ORDER[a])[0];
+      if (rk === 'S') sCount++;
+      rows.push(`S${pad2(s + 1)} ` + (nw && hw ? '双境通关' : nw ? '通关' : '极限通关') + (rk ? ` ${rk}` : ''));
     } else if (n && n.wave) rows.push(`S${pad2(s + 1)} 第 ${pad2(n.wave)} 波`);
     else if (h && h.wave) rows.push(`S${pad2(s + 1)} 极限 第 ${pad2(h.wave)} 波`);
   }
+  const meta = loadMeta();
   bestLineEl.innerHTML = wins || rows.length
-    ? `战役进度 <b>${wins} / ${STAGES.length}</b> 关通关 · ${rows.slice(-3).join(' · ')}` + (rows.length > 3 ? ` · 共 ${rows.length} 项战绩` : '')
-    : `当前战场 · <b>${STAGE.name}</b> · 最佳战绩 尚未出征`;
+    ? `战役进度 <b>${wins} / ${STAGES.length}</b> 关通关${sCount ? ` · <b>${sCount}</b> 个 S 评级` : ''} · 星核 <b>${meta.cores}</b>` + (rows.length ? ` · ${rows.slice(-3).join(' · ')}` : '')
+    : `当前战场 · <b>${STAGE.name}</b> · 最佳战绩 尚未出征 · 星核 <b>${meta.cores}</b>`;
+  const mini = document.getElementById('armoryCoresMini'); if (mini) mini.textContent = meta.cores;
 }
 
 /* ============================================================
@@ -1196,9 +1585,9 @@ function applyStageIdentity() {
    ============================================================ */
 function syncHUD(force) {
   if (!g) return;
-  const w = WAVES[g.wave - 1]; if (!w) return;
+  const w = waveAt(g.wave); if (!w) return;
   waveNumEl.textContent = pad2(g.wave);
-  if (waveTotalEl) waveTotalEl.textContent = pad2(WAVES.length);
+  if (waveTotalEl) waveTotalEl.textContent = g.endless ? '∞' : pad2(WAVES.length);
   waveTitleEl.textContent = w.name + (g.waveActive ? (w.boss ? ' · 首领战' : '') : ' · 部署阶段');
   const remaining = g.enemies.reduce((n, e) => n + (e.dead ? 0 : 1), 0) + g.spawnQueue.length;
   if (g.waveActive) {
@@ -1221,7 +1610,7 @@ function syncHUD(force) {
   odProgEl.style.strokeDashoffset = String(OD_CIRC * (1 - ratio));
   const ready = g.odCd <= 0;
   odBtn.classList.toggle('cooling', !ready); odBtn.classList.toggle('ready', ready);
-  odSubEl.textContent = ready ? '就绪 · 按空格释放' : `冷却中 · ${g.odCd.toFixed(1)}s`;
+  odSubEl.textContent = ready ? (document.body.classList.contains('touch') ? '就绪 · 点击释放' : '就绪 · 按空格释放') : `冷却中 · ${g.odCd.toFixed(1)}s`;
   const sp = g.speed > 1 ? '×2' : '×1'; if (speedBtnEl.textContent !== sp) speedBtnEl.textContent = sp;
   speedBtnEl.classList.toggle('active', g.speed > 1);
   const boss = g.enemies.find(e => e.isBoss && !e.dead);
@@ -1235,7 +1624,7 @@ function syncHUD(force) {
   nextWaveBtn.classList.toggle('hidden', !showBr);
   if (showBr) {
     if (lastBr !== g.wave || force) {
-      lastBr = g.wave; const nw = WAVES[g.wave - 1];
+      lastBr = g.wave; const nw = waveAt(g.wave);
       nwTitleEl.textContent = `第 ${pad2(g.wave)} 波 · ${nw.name}`; nwPipsEl.innerHTML = buildPips(nw);
     }
   }
@@ -1265,26 +1654,39 @@ function placeMouseDefault() {
 function updateMouseWorld() {
   mouse.wx = (mouse.cx - view.ox) / view.scale; mouse.wy = (mouse.cy - view.oy) / view.scale;
 }
-function startRun(diff, stageIdx) {
+function startRun(diff, stageIdx, opts) {
   resultToken++; clearTimeout(resultTimer); clearTimeout(bannerTimer); clearTimeout(toastTimer);
   if (typeof stageIdx === 'number') setStage(stageIdx);
   applyStageIdentity();
   diffChoice = diff;
   Sound.init(); Sound.startMusic();
-  g = makeRun(diff);
+  const o = opts || {};
+  g = makeRun(diff, { endless: !!o.endless, affixes: o.affixes });
   mode = 'playing'; document.body.classList.add('playing');
   menuEl.classList.add('leaving');
   setTimeout(() => { if (mode !== 'menu') menuEl.classList.add('hidden'); }, 520);
-  howtoModal.classList.add('hidden'); pauseOverlay.classList.add('hidden'); resultOverlay.classList.add('hidden');
+  howtoModal.classList.add('hidden'); if (armoryModal) armoryModal.classList.add('hidden');
+  pauseOverlay.classList.add('hidden'); resultOverlay.classList.add('hidden');
   padPanel.classList.add('hidden'); toastEl.classList.remove('show'); waveBannerEl.classList.remove('show');
   hudEl.classList.remove('hidden'); hudEl.classList.remove('hit'); requestAnimationFrame(() => hudEl.classList.add('show'));
   lastBr = -2; lastCore = -1; lastMax = -1;
   if (!mouse.inside) placeMouseDefault();
+  renderAffixHUD();
   syncHUD(true);
   const acc = STAGE.theme.accent;
   addRing(CORE.x, CORE.y, 60, 260, 0.9, STAGE.theme.core.main, 3);
-  showToast(`STAGE ${STAGE.idx} · ${STAGE.name} · 点击发光哨位部署哨塔`, acc);
+  const afNames = g.affixes.map(id => (AFFIXES.find(a => a.id === id) || {}).name).filter(Boolean).join(' · ');
+  showToast(`${g.endless ? '无尽试炼' : 'STAGE ' + STAGE.idx} · ${STAGE.name} · 变数 ${afNames || '无'}`, acc);
   lastT = performance.now();
+}
+function renderAffixHUD() {
+  if (!hudAffixEl || !g) return;
+  let html = (g.affixes || []).map(id => {
+    const a = AFFIXES.find(x => x.id === id);
+    return a ? `<span class="ha-chip" style="color:${a.color};border-color:${a.color}66" title="${a.desc}">${a.name}</span>` : '';
+  }).join('');
+  if (g.endless) html += '<span class="ha-chip endless">无尽 ∞</span>';
+  hudAffixEl.innerHTML = html;
 }
 function goMenu() {
   resultToken++; clearTimeout(resultTimer); clearTimeout(bannerTimer);
@@ -1311,6 +1713,7 @@ function endRun(win) {
   mode = 'result'; g.firing = false; closePanel(true);
   document.body.classList.remove('playing'); hudEl.classList.remove('show'); setTimeout(() => { if (mode !== 'playing') hudEl.classList.add('hidden'); }, 620);
   bossBarEl.classList.add('hidden'); clearTimeout(bannerTimer); waveBannerEl.classList.remove('show');
+  padPanel.classList.add('hidden'); mouse.pad = -1; mouse.panel = false;
   if (win) {
     g.shake = 16; g.flash = 1;
     addRing(CORE.x, CORE.y, 30, 680, 1.5, '#f4e4ad', 7); addRing(CORE.x, CORE.y, 20, 500, 1.15, '#7cf5dd', 3);
@@ -1322,48 +1725,121 @@ function endRun(win) {
     Sound.lose();
   }
   g.won = !!win;
-  const all = loadBestAll(); const bk = bestKey(stageChoice, g.diff); const prev = all[bk] || { wave: 0, win: false };
-  const reached = win ? WAVES.length : g.wave;
-  const improved = reached > prev.wave || (win && !prev.win);
-  if (improved) {
-    all[bk] = { wave: reached, win: win || (!!prev.win && reached >= prev.wave), hard: g.diff === 'hard' };
-    saveBestAll(all);
+  const all = loadBestAll(); const bk = bestKey(stageChoice, g.diff);
+  const prev = Object.assign({ wave: 0, win: false, hard: false, endless: 0, rank: null, hardWin: false }, all[bk] || {});
+  const rec = Object.assign({}, prev);
+  let reached = 0, improved = false, earned = 0, rank = null;
+  if (g.endless) {
+    reached = g.wave;
+    const k = Math.max(0, g.wave - WAVES.length);
+    const tier = Math.floor(k / 5), prevTier = Math.floor(Math.max(0, (prev.endless || 0) - WAVES.length) / 5);
+    improved = reached > (prev.endless || 0);
+    if (improved) rec.endless = reached;
+    if (g.diff === 'hard') rec.hard = true;
+    if (tier > prevTier) earned = tier - prevTier;
+  } else {
+    reached = win ? WAVES.length : g.wave;
+    const ratio = g.maxCore > 0 ? Math.max(0, g.core) / g.maxCore : 0;
+    if (win) rank = calcRank(true, ratio, g.time);
+    improved = reached > prev.wave || (win && !prev.win) || !!(rank && RANK_ORDER[rank] > (RANK_ORDER[prev.rank] || 0));
+    if (improved) {
+      rec.wave = Math.max(prev.wave, reached);
+      rec.win = prev.win || !!win;
+      if (rank && RANK_ORDER[rank] > (RANK_ORDER[prev.rank] || 0)) rec.rank = rank;
+    }
+    if (win) {
+      if (!prev.win) earned += g.diff === 'hard' ? 3 : 2;
+      if (g.diff === 'hard' && prev.win && !prev.hardWin) earned += 1;
+      if (rank && RANK_ORDER[rank] > (RANK_ORDER[prev.rank] || 0)) earned += 1;
+      if (g.diff === 'hard') rec.hardWin = true;
+    }
+    if (g.diff === 'hard') rec.hard = true;
   }
+  if (earned > 0) { const meta = loadMeta(); meta.cores += earned; saveMeta(meta); }
+  g.earned = earned; g.rank = rank;
+  all[bk] = rec; saveBestAll(all);
   const token = ++resultToken;
   resultTimer = setTimeout(() => {
     if (mode !== 'result' || token !== resultToken) return;
-    fillResult(win, improved, reached);
+    syncStageCards();
+    fillResult(!!win, improved, reached);
     resultOverlay.classList.remove('hidden');
   }, win ? 1150 : 950);
 }
+function renderArmory() {
+  if (!armoryListEl) return;
+  const meta = loadMeta();
+  if (armoryCoresEl) armoryCoresEl.textContent = meta.cores;
+  armoryListEl.innerHTML = META_UPGRADES.map(u => {
+    const lv = meta.up[u.id] || 0, maxed = lv >= u.max, cost = maxed ? 0 : u.cost[lv];
+    const can = !maxed && meta.cores >= cost;
+    const pips = Array.from({ length: u.max }, (_, i) => `<i class="${i < lv ? 'on' : ''}"></i>`).join('');
+    return `<div class="ar-row${maxed ? ' maxed' : ''}" style="--tc:${u.color}">
+      <div class="ar-info"><div class="ar-name">${u.name}<em>${u.latin}</em></div><div class="ar-desc">${u.desc}</div><div class="ar-pips">${pips}</div></div>
+      <button class="ar-buy" type="button" data-up="${u.id}" ${can ? '' : 'disabled'}>${maxed ? '已满级' : `◈ ${cost}`}</button>
+    </div>`;
+  }).join('');
+  armoryListEl.querySelectorAll('.ar-buy').forEach(b => b.addEventListener('click', () => buyMeta(b.dataset.up)));
+  const mini = document.getElementById('armoryCoresMini'); if (mini) mini.textContent = meta.cores;
+}
+function buyMeta(id) {
+  const def = META_UPGRADES.find(u => u.id === id); if (!def) return;
+  const meta = loadMeta(); const lv = meta.up[id] || 0;
+  if (lv >= def.max) return;
+  const cost = def.cost[lv];
+  if (meta.cores < cost) { Sound.deny(); showToast('星核不足 · 继续守住战场', '#ff8a66'); return; }
+  meta.cores -= cost; meta.up[id] = lv + 1; saveMeta(meta);
+  Sound.upgrade(); showToast(`${def.name} 强化至 <b>Lv.${lv + 1}</b>`, def.color);
+  renderArmory(); updateBestLine();
+}
 function fillResult(win, improved, reached) {
   const acc = g.shots > 0 ? Math.round((g.hits / g.shots) * 100) : 0;
+  const endless = !!g.endless;
   resultMark.classList.toggle('defeat', !win); resultKicker.classList.toggle('defeat', !win);
   const lastStage = stageChoice >= STAGES.length - 1, hasNext = !lastStage;
-  resultKicker.textContent = win ? `MISSION COMPLETE · ${STAGE.latin}` : `SIGNAL LOST · STAGE ${STAGE.idx} ${STAGE.latin}`;
-  resultTitle.textContent = win ? (lastStage ? '长夜已明' : '战场已定') : '长夜未央';
+  resultKicker.textContent = endless
+    ? `ENDLESS ECHO · STAGE ${STAGE.idx} ${STAGE.latin}`
+    : (win ? `MISSION COMPLETE · ${STAGE.latin}` : `SIGNAL LOST · STAGE ${STAGE.idx} ${STAGE.latin}`);
+  resultTitle.textContent = endless ? '无尽回响' : (win ? (lastStage ? '长夜已明' : '战场已定') : '长夜未央');
   resultArcA.setAttribute('stroke', win ? '#7cf5dd' : '#ff8a66');
-  resultLead.innerHTML = win
-    ? (lastStage
-      ? `最后一缕敌意消散在光里，核心仍在呼吸。${g.diff === 'hard' ? '你在极限难度下守住了它。' : ''}本次用时 ${fmtTime(g.time)}。`
-      : `STAGE ${STAGE.idx} · ${STAGE.name} 的敌意已消散。${g.diff === 'hard' ? '极限难度下依旧稳固。' : ''}下一处战场已在地图上亮起——本次用时 ${fmtTime(g.time)}。`)
-    : `核心熄灭在 ${STAGE.name} 第 ${pad2(reached)} 波，但长夜不是终点。整理防线，再守一次——本次用时 ${fmtTime(g.time)}。`;
+  resultLead.innerHTML = endless
+    ? (reached > WAVES.length
+      ? `本关 ${WAVES.length} 波之后，回响仍在继续。你止步于第 <b>${pad2(reached)}</b> 波${g.diff === 'hard' ? '（极限难度）' : ''} · 用时 ${fmtTime(g.time)}。`
+      : `无尽试炼中，你在第 <b>${pad2(reached)}</b> 波倒下（本关正式战役共 ${WAVES.length} 波）${g.diff === 'hard' ? ' · 极限难度' : ''} · 用时 ${fmtTime(g.time)}。`)
+    : (win
+      ? (lastStage ? `最后一缕敌意消散在光里……` : `STAGE ${STAGE.idx} · ${STAGE.name} 已收复，余波仍在深处回响。`) + ` · 用时 ${fmtTime(g.time)}。`
+      : `核心熄灭在 ${STAGE.name} 第 <b>${pad2(reached)}</b> 波。调整哨位布局，再守一次。`);
   resultStats.innerHTML = `
-    <div class="rstat hl"><span>抵达波次</span><b>${pad2(reached)}<small>/ ${pad2(WAVES.length)}</small></b></div>
-    <div class="rstat"><span>击破敌袭</span><b>${g.kills}<small>敌</small></b></div>
-    <div class="rstat"><span>射击命中率</span><b>${g.shots ? acc : '—'}${g.shots ? '<small>%</small>' : ''}</b></div>
-    <div class="rstat"><span>核心完整度</span><b>${Math.max(0, g.core)}<small>/ ${g.maxCore}</small></b></div>`;
+    <div class="rstat hl"><span>${endless ? '坚守波次' : '抵达波次'}</span><b>${pad2(reached)}<small>/ ${endless ? '∞' : pad2(WAVES.length)}</small></b></div>
+    <div class="rstat"><span>击破 / KILLS</span><b>${g.kills}</b></div>
+    <div class="rstat"><span>命中率 / ACC</span><b>${acc}<small>%</small></b></div>
+    <div class="rstat"><span>核心 / CORE</span><b>${Math.max(0, g.core)}<small>/${g.maxCore}</small></b></div>`;
   resultBest.classList.toggle('hidden', !improved);
-  hardBtn.classList.toggle('hidden', !(win && g.diff === 'normal'));
-  if (nextStageBtn) {
-    const showNext = win && hasNext;
-    nextStageBtn.classList.toggle('hidden', !showNext);
-    if (againBtn) againBtn.classList.toggle('hidden', showNext);
-    if (replayBtn) replayBtn.classList.toggle('hidden', !showNext);
-    const nx = hasNext ? STAGES[stageChoice + 1] : null;
-    const label = nextStageBtn.querySelector('.next-label');
-    if (label && nx) label.textContent = `下一关 · ${nx.name}`;
+  const rankEl = document.getElementById('resultRank');
+  if (rankEl) {
+    rankEl.classList.toggle('hidden', !g.rank);
+    if (g.rank) { rankEl.dataset.rank = g.rank; rankEl.innerHTML = `<b>${g.rank}</b><span>评级 · RANK${g.rank === 'S' ? ' · 零渗漏速通' : ''}</span>`; }
   }
+  const modsEl = document.getElementById('resultMods');
+  if (modsEl) {
+    const chips = (g.affixes || []).map(id => {
+      const a = AFFIXES.find(x => x.id === id);
+      return a ? `<span class="rm-chip" style="--c:${a.color}">${a.name} · ${a.desc}</span>` : '';
+    }).join('');
+    modsEl.innerHTML = (chips ? `<div class="rm-affixes">${chips}</div>` : '') +
+      (g.earned ? `<div class="rm-earned">星核 <b>+${g.earned}</b> · 可在军械库兑换永久强化</div>` : '') +
+      (endless ? `<div class="rm-earned">每越过 5 重无尽回响，+1 星核</div>` : '');
+  }
+  hardBtn.classList.toggle('hidden', !(win && g.diff === 'normal' && !endless));
+  if (nextStageBtn) {
+    const showNext = win && hasNext && !endless;
+    nextStageBtn.classList.toggle('hidden', !showNext);
+    const lbl = nextStageBtn.querySelector('.next-label');
+    if (lbl) lbl.textContent = `下一战场 · ${STAGES[Math.min(STAGES.length - 1, stageChoice + 1)].name}`;
+  }
+  const setBtnLabel = (btn, txt) => { if (!btn) return; const sp = btn.querySelector('span'); if (sp) sp.textContent = txt; else btn.textContent = txt; };
+  setBtnLabel(againBtn, endless ? '再次深入' : '再战一场');
+  setBtnLabel(replayBtn, endless ? '从头再战' : '重战本关');
 }
 
 /* ============================================================
@@ -1534,7 +2010,7 @@ function updateGame(dt) {
 
   g.hoverPad = (g.selectedPad < 0) ? padAt(mouse.wx, mouse.wy) : -1;
   let dx = mouse.wx - CORE.x, dy = mouse.wy - CORE.y; g.aimAngle = Math.atan2(dy, dx);
-  g.lock = nearestEnemyTo(mouse.wx, mouse.wy, 38);
+  g.lock = nearestEnemyTo(mouse.wx, mouse.wy, hasAffix('fog') ? 23 : 38);
   if (g.lock) g.aimAngle = Math.atan2(g.lock.y - CORE.y, g.lock.x - CORE.x);
 
   if (g.firing && g.selectedPad < 0) {
@@ -1570,36 +2046,56 @@ function updateWave(dt) {
 function launchWave(skipBonus) {
   if (mode !== 'playing' || g.waveActive) return;
   if (skipBonus && g.waveTimer > 0.35) { g.credits += 20; showToast('提前迎战 · 晶尘 <b>+20</b>', '#e8c485'); }
-  const w = WAVES[g.wave - 1]; const q = [];
-  w.groups.forEach(gr => { for (let i = 0; i < gr.n; i++) q.push({ at: gr.delay + i * gr.gap, type: gr.t, hpMul: gr.hpMul || 1 }); });
+  const w = waveAt(g.wave); if (!w) return;
+  const q = [];
+  const frenzy = hasAffix('frenzy'), swarm = hasAffix('swarm');
+  w.groups.forEach(gr => {
+    let n = gr.n;
+    if (gr.t !== 'boss') n = Math.max(gr.n, Math.round(gr.n * WAVE_DENSITY * (frenzy ? 1.25 : 1)));
+    for (let i = 0; i < n; i++) q.push({ at: gr.delay + i * gr.gap, type: gr.t, hpMul: gr.hpMul || 1 });
+  });
+  if (swarm && !w.endless) { const sn = Math.round(5 + g.wave * 0.4); for (let i = 0; i < sn; i++) q.push({ at: 1.2 + i * 1.15, type: 'shade', hpMul: 1 }); }
   q.sort((a, b) => a.at - b.at);
   g.spawnQueue = q; g.waveTotal = q.length; g.waveKilled = 0; g.waveActive = true; g.waveClock = 0; g.waveTimer = 0; g.waveTime = 0;
-  showBanner(`WAVE ${pad2(g.wave)} / ${pad2(WAVES.length)}`, w.name, w.boss ? `警告 · ${w.bossName || '首领'} 逼近核心` : `${g.waveTotal} 个敌意信号接近中`, w.boss);
+  showBanner(g.endless ? `WAVE ${pad2(g.wave)} · ENDLESS` : `WAVE ${pad2(g.wave)} / ${pad2(WAVES.length)}`, w.name,
+    w.boss ? `警告 · ${w.bossName || '首领'} 逼近核心` : `${g.waveTotal} 个敌意信号接近中`, w.boss);
   Sound.waveStart(!!w.boss); g.shake = Math.max(g.shake, w.boss ? 5 : 1.6);
   syncHUD(true);
 }
+
 function onWaveCleared() {
-  g.waveActive = false; const bonus = 60 + g.wave * 12; g.credits += bonus;
+  g.waveActive = false; const bonus = 30 + g.wave * 8; g.credits += bonus;
   addFloater(CORE.x, CORE.y - 120, `波次肃清  +${bonus}`, '#e8c485', 17, 1.5);
-  if (g.wave >= WAVES.length) { endRun(true); return; }
+  if (!g.endless && g.wave >= WAVES.length) { endRun(true); return; }
   showToast(`第 ${pad2(g.wave)} 波肃清 · 晶尘 <b>+${bonus}</b>`, '#e8c485'); Sound.waveClear();
-  g.wave++; g.waveTimer = 8; g.waveTotal = countWave(WAVES[g.wave - 1]); g.waveKilled = 0; g.spawnQueue = [];
+  g.wave++; g.waveTimer = 6; g.waveTotal = countWave(waveAt(g.wave)); g.waveKilled = 0; g.spawnQueue = [];
   syncHUD(true);
 }
+
 function spawnEnemy(item) {
   const def = ENEMIES[item.type], hard = g.diff === 'hard', mod = stageMod();
-  const mul = (item.hpMul || 1) * (hard ? (item.type === 'boss' ? 1.35 : 1.28) : 1) * (mod.enemyHp || 1);
+  const isBoss = item.type === 'boss';
+  let mul = (item.hpMul || 1) * (hard ? (isBoss ? 1.35 : 1.28) : 1) * (mod.enemyHp || 1) * waveHpMul();
+  let spdK = (hard ? 1.05 : 1) * (mod.enemySpeed || 1) * waveSpdMul();
+  let rewK = (mod.rewardMul || 1);
+  if (hasAffix('tough')) mul *= 1.2;
+  if (hasAffix('brittle')) { mul *= 0.88; spdK *= 1.12; }
+  if (hasAffix('haste')) spdK *= 1.12;
+  if (hasAffix('armored') && isBoss) mul *= 1.35;
+  if (hasAffix('lean')) rewK *= 0.8;
   const e = {
-    id: nextId++, type: item.type, hp: def.hp * mul, maxHp: def.hp * mul, dist: -16 - rand(16), speed: def.speed * (hard ? 1.05 : 1) * (mod.enemySpeed || 1),
-    r: def.r, reward: Math.round(def.reward * (mod.rewardMul || 1)), dmg: def.dmg, color: def.color, off: rand(-9, 9), seed: rand(20), wob: rand(TAU),
-    slow: 0, slowT: 0, flash: 0, dead: false, x: 0, y: 0, ang: 0, isBoss: item.type === 'boss', born: g.time
+    id: nextId++, type: item.type, hp: def.hp * mul, maxHp: def.hp * mul, dist: -16 - rand(16), speed: def.speed * spdK,
+    r: def.r, reward: Math.max(1, Math.round(def.reward * rewK)), dmg: def.dmg, color: def.color, off: rand(-9, 9), seed: rand(20), wob: rand(TAU),
+    slow: 0, slowT: 0, flash: 0, dead: false, x: 0, y: 0, ang: 0, isBoss, born: g.time
   };
   g.enemies.push(e); posEnemy(e);
   if (e.isBoss) {
-    g.shake = Math.max(g.shake, 8); const p = pathAt(0);
-    addRing(p.x + 30, p.y, 20, 190, 0.9, '#ff5d3a', 5); addSparks(p.x + 30, p.y, 26, '#ff5d3a', { min: 60, max: 320, life: 1.2 });
+    showToast(`⚠ 首领降临 · ${(waveAt(g.wave) || {}).bossName || def.name}`, '#ff558d');
+    g.shake = Math.max(g.shake, 8);
+    addRing(CORE.x, CORE.y, 40, 420, 1.1, '#ff558d', 3);
   }
 }
+
 function posEnemy(e) {
   const p = pathAt(e.dist); const sway = Math.sin(ambientT * 1.25 + e.seed) * 2.6; const lat = e.off + sway;
   e.ang = p.ang;
@@ -1618,9 +2114,9 @@ function updateEnemies(dt) {
   }
 }
 function spawnChild(parent, type, offDelta, distDelta) {
-  const def = ENEMIES[type], hard = g.diff === 'hard', mod = stageMod(), mul = (hard ? 1.28 : 1) * (mod.enemyHp || 1);
+  const def = ENEMIES[type], hard = g.diff === 'hard', mod = stageMod(), mul = (hard ? 1.28 : 1) * (mod.enemyHp || 1) * waveHpMul() * (hasAffix('tough') ? 1.2 : 1) * (hasAffix('brittle') ? 0.88 : 1);
   const e = {
-    id: nextId++, type, hp: def.hp * mul, maxHp: def.hp * mul, dist: Math.max(4, parent.dist + distDelta), speed: def.speed * (hard ? 1.05 : 1) * (mod.enemySpeed || 1),
+    id: nextId++, type, hp: def.hp * mul, maxHp: def.hp * mul, dist: Math.max(4, parent.dist + distDelta), speed: def.speed * (hard ? 1.05 : 1) * (mod.enemySpeed || 1) * waveSpdMul() * (hasAffix('haste') || hasAffix('brittle') ? 1.12 : 1),
     r: def.r, reward: Math.round(def.reward * (mod.rewardMul || 1)), dmg: def.dmg, color: def.color, off: clamp(parent.off + offDelta, -18, 18), seed: rand(20), wob: rand(TAU),
     slow: 0, slowT: 0, flash: 0.14, dead: false, x: parent.x, y: parent.y, ang: parent.ang, isBoss: false, born: g.time
   };
@@ -1648,14 +2144,14 @@ function killEnemy(e, color) {
   if (e.isBoss) {
     g.shake = Math.max(g.shake, 19); g.flash = Math.max(g.flash, 0.9);
     for (let i = 0; i < 3; i++) addRing(e.x, e.y, 18, 300 + i * 120, 1.05 + i * 0.2, i === 0 ? '#fff3d6' : e.color, 6 - i * 1.5);
-    const bw = WAVES[g.wave - 1] || {}; const bn = bw.bossName || '深渊使徒';
+    const bw = waveAt(g.wave) || {}; const bn = bw.bossName || '深渊使徒';
     addFloater(e.x, e.y - 64, bn + ' · 陨落', '#ffd9c2', 22, 1.6);
     showToast(bn + ' 已被击破 · 晶尘 <b>+' + e.reward + '</b>', '#e8c485');
   }
 }
 function reachCore(e) {
   if (e.dead) return; e.dead = true;
-  const dmg = e.isBoss ? 8 : e.dmg;
+  const dmg = e.dmg;
   g.core = Math.max(0, g.core - dmg);
   g.credits = Math.max(0, g.credits - Math.min(12, 3 + dmg * 2));
   g.shake = Math.min(28, 9 + dmg * 2.6); g.flash = Math.max(g.flash, 0.6); g.damageFlash = 1;
@@ -1671,7 +2167,7 @@ function fireManual() {
   const ang = g.lock ? Math.atan2(g.lock.y - CORE.y, g.lock.x - CORE.x) : g.aimAngle;
   const cx = Math.cos(ang), sy = Math.sin(ang);
   const mx = CORE.x + cx * 92, my = CORE.y + sy * 92;
-  g.projectiles.push({ kind: 'bullet', x: mx, y: my, vx: cx * 1700, vy: sy * 1700, speed: 1700, dmg: 24, target: g.lock || null, r: 5, color: '#ffeccb', life: 1.3, trail: [{ x: mx, y: my }] });
+  g.projectiles.push({ kind: 'bullet', x: mx, y: my, vx: cx * 1700, vy: sy * 1700, speed: 1700, dmg: 24 * (1 + 0.08 * metaLv('dmg')), target: g.lock || null, r: 5, color: '#ffeccb', life: 1.3, trail: [{ x: mx, y: my }] });
   addSparks(mx, my, 4, '#ffe9bd', { dir: ang, spread: 0.5, min: 40, max: 150, drag: 4 });
   addRing(mx, my, 4, 22, 0.12, '#f4e4ad', 2);
   Sound.shoot();
@@ -1682,7 +2178,7 @@ function triggerOverdrive() {
   g.odCd = g.odMax; g.shake = 18; g.flash = 0.9;
   addRing(CORE.x, CORE.y, 80, 1280, 1.05, '#f4e4ad', 8); addRing(CORE.x, CORE.y, 40, 940, 1.3, '#7cf5dd', 3.2); addRing(CORE.x, CORE.y, 20, 620, 0.75, '#ffffff', 2);
   addSparks(CORE.x, CORE.y, 70, '#f4e4ad', { min: 120, max: 720, life: 1.25, size: 1.3, drag: 1.6 }); addSparks(CORE.x, CORE.y, 40, '#7cf5dd', { min: 80, max: 520, life: 1.1, drag: 1.6 });
-  const dmg = 110 + g.wave * 8;
+  const dmg = 92 + g.wave * 6;
   for (const e of [...g.enemies]) {
     if (e.dead) continue;
     hurt(e, dmg, '#f4e4ad', { slow: 0.55, slowT: 2.4, showNum: true, big: true });
@@ -2472,7 +2968,7 @@ function buildStageCards() {
     <button class="stage-card" type="button" role="tab" data-stage="${i}" style="--sa:${s.theme.accent}" aria-label="STAGE ${s.idx} ${s.name} · ${s.latin}">
       <canvas width="352" height="276" aria-hidden="true"></canvas>
       <span class="sc-top"><span class="sc-idx">STAGE ${s.idx}</span><span class="sc-tag">${s.modTag}</span></span>
-      <span class="sc-waves"><b>${pad2(s.waves.length)}<small>WAVES</small></b><span>${s.mod.credits} 晶尘</span><span>${s.pads.length} 哨位</span></span>
+      <span class="sc-waves"><b>${pad2(s.waves.length)}<small>WAVES</small></b><span class="sc-best"></span><span>${s.mod.credits} 晶尘</span><span>${s.pads.length} 哨位</span></span>
       <span class="sc-body"><span class="sc-name">${s.name}</span><span class="sc-latin">${s.latin}</span></span>
       <span class="sc-badge">通关</span>
     </button>`).join('');
@@ -2487,17 +2983,31 @@ function syncStageCards() {
     const i = Number(card.dataset.stage);
     const n = all[bestKey(i, 'normal')], h = all[bestKey(i, 'hard')];
     const win = !!(n && n.win), hwin = !!(h && h.win);
+    const rkN = n && n.rank, rkH = h && h.rank;
+    const best = [rkN, rkH].filter(Boolean).sort((a, b) => RANK_ORDER[b] - RANK_ORDER[a])[0];
+    const bestEndless = Math.max((n && n.endless) || 0, (h && h.endless) || 0);
     card.classList.toggle('active', i === stageChoice);
     card.setAttribute('aria-selected', i === stageChoice ? 'true' : 'false');
     card.classList.toggle('done', win || hwin);
     card.classList.toggle('hard-done', hwin);
     const badge = card.querySelector('.sc-badge');
-    if (badge) badge.textContent = hwin ? '极限通关' : '通关';
+    if (badge) badge.textContent = (hwin ? '极限通关' : '通关') + (best ? ` ${best}` : '');
+    const sbest = card.querySelector('.sc-best');
+    if (sbest) sbest.textContent = [best ? `${best} 级` : '', bestEndless ? `无尽 ${bestEndless}` : ''].filter(Boolean).join(' · ');
     card.style.setProperty('--sa', STAGES[i].theme.accent);
   });
   const th = STAGE.theme;
   stageRailEl.style.setProperty('--sa', th.accent);
   const brief = document.querySelector('.stage-brief'); if (brief) brief.style.setProperty('--sa', th.accent);
+  const sb = document.getElementById('menuStageBest');
+  if (sb) {
+    const n = all[bestKey(stageChoice, 'normal')], h = all[bestKey(stageChoice, 'hard')];
+    const fmtR = (r) => r ? (r.win ? (r.rank ? `${r.rank} 级` : '已通关') : (r.wave ? `第 ${r.wave} 波` : '未出征')) : '未出征';
+    const parts = [`标准 ${fmtR(n)}`, `极限 ${fmtR(h)}`];
+    const eBest = Math.max((n && n.endless) || 0, (h && h.endless) || 0);
+    if (eBest) parts.push(`无尽 ${eBest} 波`);
+    sb.innerHTML = parts.map(x => `<span>${x}</span>`).join('<i>·</i>');
+  }
 }
 function drawStageThumbs() {
   if (!stageRailEl) return;
@@ -2589,6 +3099,11 @@ function resize() {
 function bindUI() {
   const blurClick = (id, fn) => { const el = $(id); if (el) el.addEventListener('click', e => { e.currentTarget.blur(); fn(e); }); };
   blurClick('startBtn', () => { Sound.init(); startRun(diffChoice, stageChoice); });
+  blurClick('endlessBtn', () => startRun(diffChoice, stageChoice, { endless: true }));
+  const openArmory = () => { renderArmory(); if (armoryModal) armoryModal.classList.remove('hidden'); Sound.tone(700, 0.07, { type: 'sine', vol: 0.03, slide: 120 }); };
+  const closeArmory = () => { if (armoryModal) armoryModal.classList.add('hidden'); };
+  blurClick('armoryBtn', openArmory); blurClick('armoryClose', closeArmory); blurClick('armoryClose2', closeArmory);
+  if (armoryModal) armoryModal.addEventListener('click', e => { if (e.target === armoryModal) closeArmory(); });
   document.querySelectorAll('.diff-btn').forEach(b => b.addEventListener('click', () => {
     diffChoice = b.dataset.diff; document.querySelectorAll('.diff-btn').forEach(x => x.classList.toggle('active', x === b)); updateBestLine();
     Sound.init(); Sound.tone(diffChoice === 'hard' ? 180 : 660, 0.08, { type: 'sine', vol: 0.035, slide: diffChoice === 'hard' ? -30 : 100 });
@@ -2605,11 +3120,11 @@ function bindUI() {
   blurClick('overdriveBtn', () => triggerOverdrive());
   blurClick('nextWaveBtn', () => { if (mode === 'playing' && !g.waveActive) launchWave(true); });
   blurClick('resumeBtn', () => togglePause());
-  blurClick('pauseRestartBtn', () => startRun(g.diff, stageChoice));
+  blurClick('pauseRestartBtn', () => startRun(g.diff, stageChoice, { endless: g.endless }));
   blurClick('pauseMenuBtn', () => goMenu());
-  blurClick('againBtn', () => startRun(g.diff, stageChoice));
-  blurClick('replayBtn', () => startRun(g.diff, stageChoice));
-  blurClick('nextStageBtn', () => startRun(g.diff, Math.min(STAGES.length - 1, stageChoice + 1)));
+  blurClick('againBtn', () => startRun(g.diff, stageChoice, { endless: g.endless }));
+  blurClick('replayBtn', () => startRun(g.diff, stageChoice, { endless: g.endless }));
+  blurClick('nextStageBtn', () => startRun(g.diff, Math.min(STAGES.length - 1, stageChoice + 1), { endless: false }));
   blurClick('hardBtn', () => startRun('hard', stageChoice));
   blurClick('resultMenuBtn', () => goMenu());
 
@@ -2638,7 +3153,13 @@ function bindUI() {
     if (code === 'KeyM') { if (!e.repeat) { Sound.init(); Sound.toggle(); } return; }
     if (mode === 'playing' || mode === 'paused') {
       if (code === 'Space') { e.preventDefault(); if (!e.repeat && mode === 'playing') triggerOverdrive(); return; }
-      if (code === 'Escape') { if (!e.repeat) { if (mode === 'playing' && g.selectedPad >= 0) closePanel(); else togglePause(); } return; }
+      if (code === 'Escape') {
+      if (!e.repeat) {
+        if (mode === 'menu' && armoryModal && !armoryModal.classList.contains('hidden')) { armoryModal.classList.add('hidden'); return; }
+        if (mode === 'playing' && g.selectedPad >= 0) closePanel(); else togglePause();
+      }
+      return;
+    }
       if (code === 'KeyP') { if (!e.repeat) togglePause(); return; }
       if (code === 'KeyF') { if (!e.repeat && mode === 'playing') toggleSpeed(); return; }
       if (mode === 'playing' && g.selectedPad >= 0 && g.panelMode === 'build' && /^Digit[1-4]$/.test(code)) {
@@ -2646,10 +3167,10 @@ function bindUI() {
       }
     }
     if (code === 'Enter') {
-      if (mode === 'menu' && howtoModal.classList.contains('hidden')) { e.preventDefault(); Sound.init(); startRun(diffChoice, stageChoice); }
+      if (mode === 'menu' && howtoModal.classList.contains('hidden') && !(armoryModal && !armoryModal.classList.contains('hidden'))) { e.preventDefault(); Sound.init(); startRun(diffChoice, stageChoice); }
       else if (mode === 'result' && !resultOverlay.classList.contains('hidden')) {
         e.preventDefault();
-        if (g.won && stageChoice < STAGES.length - 1) startRun(g.diff, stageChoice + 1); else startRun(g.diff, stageChoice);
+        if (g.endless) startRun(g.diff, stageChoice, { endless: true, affixes: rollAffixes(2) }); else if (g.won && stageChoice < STAGES.length - 1) startRun(g.diff, stageChoice + 1); else startRun(g.diff, stageChoice);
       }
       else if (mode === 'paused' && !pauseOverlay.classList.contains('hidden')) { e.preventDefault(); togglePause(); }
     } else if (code === 'Escape' && mode === 'menu' && !howtoModal.classList.contains('hidden')) {
@@ -2673,9 +3194,34 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 
+/* ============================================================
+   MOBILE ADAPT · 触屏文案与竖屏引导
+   ============================================================ */
+function isTouchDevice() {
+  try { return window.matchMedia('(pointer: coarse)').matches || (navigator.maxTouchPoints || 0) > 0; } catch (e) { return false; }
+}
+function applyTouchCopy() {
+  if (!isTouchDevice()) return;
+  document.body.classList.add('touch');
+  const keys = document.querySelector('.menufoot .keys');
+  if (keys) keys.innerHTML = '<span><kbd>拖动屏幕</kbd>瞄准</span><span><kbd>按住屏幕</kbd>射击</span><span><kbd>点星爆</kbd>范围清场</span><span><kbd>点击哨位</kbd>部署哨塔</span>';
+  const tip = document.querySelector('.weapon-tip');
+  if (tip) tip.textContent = '按住屏幕向准星持续射击 · 靠近敌人自动锁定';
+}
+function syncRotateGate() {
+  const portrait = window.innerHeight > window.innerWidth;
+  const need = portrait && isTouchDevice() && Math.min(window.innerWidth, window.innerHeight) <= 560;
+  const was = document.body.classList.contains('need-rotate');
+  if (need === was) return;
+  document.body.classList.toggle('need-rotate', need);
+  if (need && mode === 'playing') togglePause();
+}
 function boot() {
   try { if (localStorage.getItem('nocturne_mute') === '1') { Sound.muted = true; document.body.classList.add('muted'); } } catch (e) {}
   buildStageCards(); stageUiReady = true; rebuildStageVisuals(); resize(); bindUI();
+  applyTouchCopy(); syncRotateGate();
+  window.addEventListener('resize', syncRotateGate);
+  window.addEventListener('orientationchange', () => setTimeout(syncRotateGate, 140));
   lastT = performance.now();
   requestAnimationFrame(function start(now) { lastT = now; requestAnimationFrame(frame); });
 }
@@ -2684,7 +3230,9 @@ window.__nocturne = {
   get mode() { return mode; }, get g() { return g; }, get STAGE() { return STAGE; }, get stageIdx() { return stageChoice; }, get STAGES() { return STAGES; },
   get PADS() { return PADS; }, get WAVES() { return WAVES; }, get CORE() { return CORE; }, get pathLen() { return PATH_LEN; },
   startRun, goMenu, togglePause, toggleSpeed, launchWave, triggerOverdrive, endRun, padAt, openPanel, closePanel, handleBuild, handleUpgrade, handleSell, syncHUD,
-  selectStage, setStage, turretBuildCost, turretUpCost, turretDmg, bestKey, loadBestAll, TURRETS, TURRET_KEYS, view
+  selectStage, setStage, turretBuildCost, turretUpCost, turretDmg, bestKey, loadBestAll, TURRETS, TURRET_KEYS, view,
+  get affixes() { return g.affixes; }, get endless() { return g.endless; }, get rank() { return g.rank; }, get earned() { return g.earned; },
+  get meta() { return loadMeta(); }, AFFIXES, META_UPGRADES, RANK_ORDER, rollAffixes, calcRank, waveAt, makeRun, makeEndlessWave, renderArmory, buyMeta, loadMeta, saveMeta, WAVE_DENSITY, CAMPAIGN_EXTRAS, clearArmory: () => { try { localStorage.removeItem(META_KEY); } catch (e) {} }
 };
 boot();</script>
 </body>
