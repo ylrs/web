@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#05070b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="长夜防线">
+<link rel="manifest" href='data:application/manifest+json,{"name":"长夜防线 NOCTURNE","short_name":"长夜防线","display":"standalone","orientation":"landscape","background_color":"%2305070b","theme_color":"%2305070b","start_url":"./","scope":"./"}' />
 <title>长夜防线 · NOCTURNE — 守住最后一束光</title>
 <meta name="description" content="长夜防线 NOCTURNE：一款关于守候与火力的网页版射击塔防游戏。部署哨塔、全自动主炮、释放星爆，守住最后一束光。">
 <link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
@@ -86,12 +91,21 @@ body:not(.muted) .ico-off{display:none}
 .meta-item b{display:flex;align-items:baseline;gap:4px;font:500 24px/1 var(--latin);letter-spacing:.01em;color:var(--ivory)}
 .meta-item b small{font:500 11px/1 var(--sans);color:var(--muted);letter-spacing:.06em}
 .meta-item span{display:block;margin-top:8px;font:400 10.5px/1 var(--sans);letter-spacing:.2em;color:var(--muted)}
-.hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:14px 16px;margin-top:32px}
+.hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:14px 12px;margin-top:32px}
 .btn-primary{position:relative;display:inline-flex;align-items:center;gap:16px;padding:8px 9px 8px 28px;border:0;border-radius:999px;background:var(--ivory);color:#070a10;font:600 15.5px/1 var(--sans);letter-spacing:.1em;cursor:pointer;transition:all .38s var(--ease);box-shadow:0 14px 44px rgba(0,0,0,.42);white-space:nowrap}
 .btn-primary .arrow{width:42px;height:42px;border-radius:50%;background:#070a10;color:var(--ivory);display:grid;place-items:center;transition:all .38s var(--ease);flex:none}
 .btn-primary:hover{background:var(--cyan);transform:translateY(-2px);box-shadow:0 20px 56px rgba(124,245,221,.2)}
 .btn-primary:hover .arrow{transform:rotate(-45deg);background:#070a10}
 .btn-primary:active{transform:translateY(0) scale(.985)}
+#continueBtn{background:var(--gold,#e8c485);padding:8px 9px 8px 24px;gap:12px}
+#continueBtn:hover{background:#f7e9bb}
+#continueBtn em{font-style:normal;font:500 10px/1 var(--mono);letter-spacing:.1em;opacity:.58;margin-left:7px}
+@media (max-width:900px),(max-height:480px){
+  body.has-save #howtoBtn2{display:none}
+  #continueBtn em{display:none}
+  #continueBtn{padding:7px 8px 7px 20px;gap:10px}
+  #continueBtn .arrow{width:34px;height:34px}
+}
 .btn-primary:focus-visible,.btn-ghost:focus-visible,.icon-round:focus-visible,.btn-nav:focus-visible,.round-btn:focus-visible,.tcard:focus-visible,.overdrive:focus-visible,.diff-btn:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 .diff{display:flex;align-items:center;gap:4px;padding:5px 6px 5px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(8,12,20,.46);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);height:58px}
 .diff-label{font:500 10px/1 var(--mono);letter-spacing:.2em;color:var(--muted);margin-right:8px}
@@ -675,11 +689,15 @@ body.touch .pause-keys{display:none}
     <div id="stageRail" class="stage-rail reveal" style="--d:.66s" role="tablist" aria-label="选择战场"></div>
     <div class="stage-brief reveal" style="--d:.72s" aria-live="polite">
       <span class="sb-id"><span class="sb-latin" id="menuStageLatin">STAGE 01 · EMBER MARCH</span><span class="sb-name" id="menuStageName">余烬边陲</span></span>
-      <span class="sb-cond"><span class="sb-tag" id="menuStageTag">余温</span><span id="menuStageDesc">初始晶尘 +20 · 15 处哨位 · 14 波敌袭</span></span>
+      <span class="sb-cond"><span class="sb-tag" id="menuStageTag">余温</span><span id="menuStageDesc">初始晶尘 +20 · 15 处哨位 · 100 波敌袭</span></span>
       <span class="sb-tagline" id="menuStageTagline"></span>
       <div class="sb-best" id="menuStageBest"></div>
     </div>
     <div class="hero-actions reveal" style="--d:.74s">
+      <button id="continueBtn" class="btn-primary" type="button" style="display:none">
+        <span id="contLabel">继续作战</span>
+        <span class="arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </button>
       <button id="startBtn" class="btn-primary" type="button">
         <span>开始部署</span>
         <span class="arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
@@ -701,6 +719,8 @@ body.touch .pause-keys{display:none}
       <span><kbd>点击哨位</kbd>部署 / 强化哨塔</span>
       <span><kbd>1–4</kbd>选择哨塔</span>
       <span><kbd>空格</kbd>星爆</span>
+      <span><kbd>F</kbd>加速</span>
+      <span><kbd>G</kbd>全屏</span>
     </div>
     <div class="credit">BUILT FOR THE LONGEST NIGHT · 2026</div>
   </footer>
@@ -746,17 +766,17 @@ body.touch .pause-keys{display:none}
     <div class="howto-stages" aria-label="五境战场与战地条件">
       <div class="hs-head"><b>五境战场 · 战地条件</b><span>FIVE FRONTS · ZONE MODIFIERS</span></div>
       <ul>
-        <li style="--sc:#ffcf8f"><i>STAGE 01</i><b>余烬边陲</b><span><em>余温</em>初始晶尘 +20 · 15 处哨位 · 14 波敌袭</span></li>
-        <li style="--sc:#a9d8ff"><i>STAGE 02</i><b>霜寂回廊</b><span><em>霜寂</em>敌人移速 −8% · 生命 +18% · 霜环成本 −20% · 16 波敌袭</span></li>
-        <li style="--sc:#ff8a5c"><i>STAGE 03</i><b>熔核裂谷</b><span><em>熔核</em>核心完整度 −2 · 流光炮与棱镜链伤害 +15% · 敌人移速 +5% · 18 波敌袭</span></li>
-        <li style="--sc:#7fe6ee"><i>STAGE 04</i><b>潮汐之环</b><span><em>潮汐</em>击杀晶尘 +20% · 敌人移速 +7% · 生命 +6% · 仅 13 处哨位 · 18 波敌袭</span></li>
-        <li style="--sc:#7cf5dd"><i>STAGE 05</i><b>永夜终章</b><span><em>永夜</em>敌方 +12% 生命 / +4% 移速 · 20 波敌袭 · 三重首领 · 最终试炼</span></li>
+        <li style="--sc:#ffcf8f"><i>STAGE 01</i><b>余烬边陲</b><span><em>余温</em>初始晶尘 +20 · 15 处哨位 · 100 波敌袭</span></li>
+        <li style="--sc:#a9d8ff"><i>STAGE 02</i><b>霜寂回廊</b><span><em>霜寂</em>敌人移速 −8% · 生命 +18% · 霜环成本 −20% · 100 波敌袭</span></li>
+        <li style="--sc:#ff8a5c"><i>STAGE 03</i><b>熔核裂谷</b><span><em>熔核</em>核心完整度 −2 · 流光炮与棱镜链伤害 +15% · 敌人移速 +5% · 100 波敌袭</span></li>
+        <li style="--sc:#7fe6ee"><i>STAGE 04</i><b>潮汐之环</b><span><em>潮汐</em>击杀晶尘 +20% · 敌人移速 +7% · 生命 +6% · 仅 13 处哨位 · 100 波敌袭</span></li>
+        <li style="--sc:#7cf5dd"><i>STAGE 05</i><b>永夜终章</b><span><em>永夜</em>敌方 +12% 生命 / +4% 移速 · 100 波敌袭 · 十度首领 · 最终试炼</span></li>
       </ul>
     </div>
     <div class="sheet-controls" aria-label="操作键位">
-      <span><kbd>主炮</kbd>全自动索敌开火</span><span><kbd>点击哨位</kbd>建造 / 强化 / 回收</span><span><kbd>1–4</kbd>选择哨塔</span><span><kbd>空格</kbd>星爆</span><span><kbd>F</kbd>加速</span><span><kbd>P / Esc</kbd>暂停</span><span><kbd>M</kbd>静音</span>
+      <span><kbd>主炮</kbd>全自动索敌开火</span><span><kbd>点击哨位</kbd>建造 / 强化 / 回收</span><span><kbd>1–4</kbd>选择哨塔</span><span><kbd>空格</kbd>星爆</span><span><kbd>F</kbd>加速</span><span><kbd>G</kbd>全屏</span><span><kbd>P / Esc</kbd>暂停</span><span><kbd>M</kbd>静音</span>
     </div>
-    <div class="howto-extra"><b>NIGHTFALL 2.0 · 变数 / 星核 / 无尽</b><span>五处战场加长到 14 / 16 / 18 / 18 / 20 波，每波敌潮 ×1.4，中段还会插入「先影 / 再临」首领波；每一次出征随机降临 2 条「变数词缀」（狂潮、疾行、铁壁、兽潮…）；波次越高敌人越强，通关与高评级产出「星核」，可在军械库兑换永久强化；通关后开启「无尽试炼」，看你能守到第几重回响；全程零渗漏且足够快，可拿到最高的 S 评级。</span></div>
+    <div class="howto-extra"><b>NIGHTFALL 2.2 · 百波 / 变数 / 星核 / 无尽</b><span>五处战场各 100 波，每波敌潮 ×1.4，整十波为主帅「再临」首领波、第 100 波为终局首领；每一次出征随机降临 2 条「变数词缀」（狂潮、疾行、铁壁、兽潮…）；波次越高敌人越强，通关与高评级产出「星核」，可在军械库兑换永久强化；通关后开启「无尽试炼」，看你能守到第几重回响；全程零渗漏且足够快，可拿到最高的 S 评级。</span></div>
     <div class="sheet-foot"><button id="howtoBack" class="btn-ghost" type="button">返回大厅</button></div>
   </div>
 </div>
@@ -801,6 +821,9 @@ body.touch .pause-keys{display:none}
       <button id="hudSoundBtn" class="round-btn sound-btn" type="button" title="静音 (M)" aria-label="切换声音">
         <span class="ico ico-on"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.2v5.6h3.6l4.6 3.7V5.5L7.6 9.2H4z"/><path d="M15.4 9.5a3.6 3.6 0 0 1 0 5"/><path d="M18 7a7 7 0 0 1 0 10"/></svg></span>
         <span class="ico ico-off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.2v5.6h3.6l4.6 3.7V5.5L7.6 9.2H4z"/><path d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg></span>
+      </button>
+      <button id="fsBtn" class="round-btn" type="button" title="全屏 (G)" aria-label="切换全屏">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
       </button>
       <button id="pauseBtn" class="round-btn" type="button" title="暂停 (P / Esc)" aria-label="暂停游戏">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg>
@@ -861,7 +884,7 @@ body.touch .pause-keys{display:none}
       <button id="pauseMenuBtn" class="btn-ghost" type="button">返回大厅</button>
     </div>
     <div class="pause-keys">
-      <span><kbd>主炮</kbd>自动开火</span><span><kbd>空格</kbd>星爆</span><span><kbd>F</kbd>加速</span><span><kbd>M</kbd>静音</span><span><kbd>P</kbd>继续</span>
+      <span><kbd>主炮</kbd>自动开火</span><span><kbd>空格</kbd>星爆</span><span><kbd>F</kbd>加速</span><span><kbd>G</kbd>全屏</span><span><kbd>M</kbd>静音</span><span><kbd>P</kbd>继续</span>
     </div>
   </div>
 </div>
@@ -1109,27 +1132,27 @@ const ENEMIES = {
 const TURRETS = {
   pulse: {
     name: '流光炮', latin: 'PULSE ARRAY', color: '#7cf5dd', cost: 80, desc: '高频单点 · 稳定输出',
-    trait: '优先锁定最接近核心的敌人；升至 Lv.3 起弹丸附带溅射，Lv.4 溅射范围更大。',
-    levels: [{ dmg: 16, rate: 3.0, range: 180, splash: 0 }, { dmg: 26, rate: 3.6, range: 195, splash: 0 }, { dmg: 40, rate: 4.2, range: 214, splash: 34 }, { dmg: 60, rate: 4.8, range: 232, splash: 46 }],
-    up: [70, 120, 240]
+    trait: '优先锁定最接近核心的敌人；Lv.3 起弹丸附带溅射，Lv.4 溅射范围更大；Lv.5 / Lv.6 进入超频档，伤害、射速与射程再度跃升。',
+    levels: [{ dmg: 16, rate: 3.0, range: 180, splash: 0 }, { dmg: 26, rate: 3.6, range: 195, splash: 0 }, { dmg: 40, rate: 4.2, range: 214, splash: 34 }, { dmg: 60, rate: 4.8, range: 232, splash: 46 }, { dmg: 88, rate: 5.2, range: 244, splash: 54 }, { dmg: 128, rate: 5.6, range: 256, splash: 62 }],
+    up: [70, 120, 240, 520, 1150]
   },
   arc: {
     name: '棱镜链', latin: 'PRISM CHAIN', color: '#f4e4ad', cost: 120, desc: '连锁闪电 · 贯穿敌群',
-    trait: '放电会在附近敌人之间逐级弹射，后续目标伤害略微衰减；敌群越密越高效。',
-    levels: [{ dmg: 30, rate: 1.1, range: 192, chain: 3 }, { dmg: 46, rate: 1.25, range: 208, chain: 4 }, { dmg: 68, rate: 1.4, range: 228, chain: 5 }, { dmg: 98, rate: 1.55, range: 246, chain: 7 }],
-    up: [90, 150, 300]
+    trait: '放电会在附近敌人之间逐级弹射，后续目标伤害略微衰减；敌群越密越高效；Lv.5 / Lv.6 超频档弹射目标与伤害同步提升。',
+    levels: [{ dmg: 30, rate: 1.1, range: 192, chain: 3 }, { dmg: 46, rate: 1.25, range: 208, chain: 4 }, { dmg: 68, rate: 1.4, range: 228, chain: 5 }, { dmg: 98, rate: 1.55, range: 246, chain: 7 }, { dmg: 140, rate: 1.66, range: 258, chain: 9 }, { dmg: 200, rate: 1.78, range: 270, chain: 12 }],
+    up: [90, 150, 300, 560, 1200]
   },
   cryo: {
     name: '霜环', latin: 'CRYO HALO', color: '#8fc4ff', cost: 110, desc: '脉冲减速 · 范围控场',
-    trait: '周期性释放霜环，对范围内所有敌人造成伤害并减速，为其它哨塔争取输出时间。',
-    levels: [{ dmg: 10, rate: 1.15, range: 136, slow: 0.35, slowT: 1.8 }, { dmg: 16, rate: 1.25, range: 150, slow: 0.45, slowT: 2.1 }, { dmg: 24, rate: 1.4, range: 164, slow: 0.55, slowT: 2.4 }, { dmg: 34, rate: 1.55, range: 178, slow: 0.64, slowT: 2.7 }],
-    up: [80, 130, 260]
+    trait: '周期性释放霜环，对范围内所有敌人造成伤害并减速，为其它哨塔争取输出时间；Lv.5 / Lv.6 超频档减速更狠、范围更广。',
+    levels: [{ dmg: 10, rate: 1.15, range: 136, slow: 0.35, slowT: 1.8 }, { dmg: 16, rate: 1.25, range: 150, slow: 0.45, slowT: 2.1 }, { dmg: 24, rate: 1.4, range: 164, slow: 0.55, slowT: 2.4 }, { dmg: 34, rate: 1.55, range: 178, slow: 0.64, slowT: 2.7 }, { dmg: 52, rate: 1.66, range: 190, slow: 0.70, slowT: 2.9 }, { dmg: 80, rate: 1.78, range: 202, slow: 0.75, slowT: 3.1 }],
+    up: [80, 130, 260, 520, 1150]
   },
   rail: {
     name: '磁轨炮', latin: 'RAIL LANCE', color: '#c9f56b', cost: 160, desc: '超远射程 · 直线穿透',
-    trait: '蓄力射出贯穿弹道，可一次洞穿多个敌人；射速偏慢，适合放在长直道旁。',
-    levels: [{ dmg: 85, rate: 0.55, range: 280, pierce: 3 }, { dmg: 135, rate: 0.62, range: 305, pierce: 4 }, { dmg: 210, rate: 0.7, range: 330, pierce: 6 }, { dmg: 320, rate: 0.78, range: 352, pierce: 8 }],
-    up: [120, 180, 340]
+    trait: '蓄力射出贯穿弹道，可一次洞穿多个敌人；射速偏慢，适合放在长直道旁；Lv.5 / Lv.6 超频档穿透与伤害大幅提升。',
+    levels: [{ dmg: 85, rate: 0.55, range: 280, pierce: 3 }, { dmg: 135, rate: 0.62, range: 305, pierce: 4 }, { dmg: 210, rate: 0.7, range: 330, pierce: 6 }, { dmg: 320, rate: 0.78, range: 352, pierce: 8 }, { dmg: 470, rate: 0.84, range: 374, pierce: 10 }, { dmg: 680, rate: 0.90, range: 396, pierce: 13 }],
+    up: [120, 180, 340, 640, 1350]
   }
 };
 const TURRET_KEYS = ['pulse', 'arc', 'cryo', 'rail'];
@@ -1151,7 +1174,7 @@ STAGES = [
   {
     id: 'ember', idx: '01', name: '余烬边陲', latin: 'EMBER MARCH',
     tagline: '长夜的第一道裂口。余烬仍有余温，敌影已沿旧道而来。',
-    modTag: '余温', condDesc: '初始晶尘 +20 · 15 处哨位 · 14 波敌袭',
+    modTag: '余温', condDesc: '初始晶尘 +20 · 15 处哨位 · 100 波敌袭',
     mod: { credits: 300, core: 20 },
     core: [1395, 470],
     path: [[-80, 330], [140, 330], [330, 250], [500, 190], [650, 270], [640, 440], [510, 540], [380, 600], [400, 740], [600, 800], [860, 770], [1010, 640], [1060, 480], [1180, 380], [1310, 400], [1395, 470]],
@@ -1177,7 +1200,7 @@ STAGES = [
   {
     id: 'frost', idx: '02', name: '霜寂回廊', latin: 'FROST VEIL',
     tagline: '霜寂回廊里，敌人迟缓却更坚韧；让霜环替你争取时间。',
-    modTag: '霜寂', condDesc: '敌人移速 −8% · 生命 +18% · 霜环成本 −20% · 16 波敌袭',
+    modTag: '霜寂', condDesc: '敌人移速 −8% · 生命 +18% · 霜环成本 −20% · 100 波敌袭',
     mod: { credits: 260, core: 20, enemyHp: 1.18, enemySpeed: 0.92, costMul: { cryo: 0.8 } },
     core: [1395, 430],
     path: [[-80, 720], [120, 720], [320, 720], [470, 660], [470, 430], [350, 330], [190, 300], [160, 170], [320, 110], [560, 150], [720, 280], [760, 470], [700, 610], [840, 700], [1060, 690], [1220, 590], [1290, 440], [1390, 420]],
@@ -1205,7 +1228,7 @@ STAGES = [
   {
     id: 'magma', idx: '03', name: '熔核裂谷', latin: 'MAGMA RIFT',
     tagline: '熔核在裂谷深处翻涌。火力被淬炼得更锋利，核心却更脆弱。',
-    modTag: '熔核', condDesc: '核心完整度 −2 · 流光炮与棱镜链伤害 +15% · 敌人移速 +5% · 18 波敌袭',
+    modTag: '熔核', condDesc: '核心完整度 −2 · 流光炮与棱镜链伤害 +15% · 敌人移速 +5% · 100 波敌袭',
     mod: { credits: 270, core: 18, hardCore: 14, enemyHp: 1.08, enemySpeed: 1.05, dmgMul: { pulse: 1.15, arc: 1.15 } },
     core: [1395, 580],
     path: [[-80, 215], [160, 215], [420, 225], [640, 290], [760, 420], [700, 570], [560, 655], [340, 670], [205, 760], [340, 825], [560, 765], [765, 775], [980, 730], [1140, 630], [1250, 500], [1350, 520], [1395, 580]],
@@ -1234,7 +1257,7 @@ STAGES = [
   {
     id: 'tide', idx: '04', name: '潮汐之环', latin: 'TIDAL RING',
     tagline: '潮汐成环，敌群如浪涌来。以战养战，用更猛的攻势换取更丰厚的晶尘。',
-    modTag: '潮汐', condDesc: '击杀晶尘 +20% · 敌人移速 +7% · 生命 +6% · 仅 13 处哨位 · 18 波敌袭',
+    modTag: '潮汐', condDesc: '击杀晶尘 +20% · 敌人移速 +7% · 生命 +6% · 仅 13 处哨位 · 100 波敌袭',
     mod: { credits: 320, core: 20, enemyHp: 1.06, enemySpeed: 1.07, rewardMul: 1.2 },
     core: [1395, 660],
     path: [[-80, 300], [150, 260], [330, 330], [400, 500], [300, 660], [430, 790], [650, 740], [780, 560], [900, 370], [1060, 300], [1160, 420], [1080, 580], [1120, 730], [1270, 780], [1395, 680]],
@@ -1262,8 +1285,8 @@ STAGES = [
   },
   {
     id: 'longest', idx: '05', name: '永夜终章', latin: 'THE LONGEST NIGHT',
-    tagline: '永夜的核心地带。二十波敌袭、三度首领与永夜主宰，是长夜最后的试炼。',
-    modTag: '永夜', condDesc: '敌方 +12% 生命 / +4% 移速 · 20 波敌袭 · 三重首领 · 最终试炼',
+    tagline: '永夜的核心地带。百波敌袭、十度首领与永夜主宰，是长夜最后的试炼。',
+    modTag: '永夜', condDesc: '敌方 +12% 生命 / +4% 移速 · 100 波敌袭 · 十度首领 · 最终试炼',
     mod: { credits: 290, core: 20, hardCore: 15, enemyHp: 1.12, enemySpeed: 1.04 },
     core: [1395, 470],
     path: [[-80, 300], [140, 300], [360, 250], [500, 360], [470, 570], [350, 690], [520, 770], [800, 720], [930, 560], [880, 380], [980, 230], [1200, 250], [1300, 380], [1395, 470]],
@@ -1367,6 +1390,61 @@ const CAMPAIGN_EXTRAS = [
     st.waves = waves.concat(pack, [finalWave]);
   });
 })();
+
+/* ============================================================
+   NIGHTFALL 2.2 · 百波长夜
+   —— 每处战场 100 波：前段保留手写波次，其后由确定性生成器按战场
+      词库续写；整十波为主帅「再临」首领波，第 100 波为终局首领。
+   ============================================================ */
+const TOTAL_WAVES = 100;
+const LATE_HP_RATE = 0.046, LATE_HP_RATE_HARD = 0.042;
+const WAVE_BANK = [
+  { pre: ['余烬', '灰烬', '残光', '焦土', '赤焰', '灼原', '火种', '烬海', '风蚀', '长夜'], post: ['奔流', '合围', '洪流', '骤雨', '巡游', '长河', '方阵', '围猎', '回廊', '怒潮'] },
+  { pre: ['霜寂', '寒鸦', '雪幕', '碎冰', '冻潮', '极寒', '霜风', '冰壁', '寒流', '霜降'], post: ['回廊', '急流', '围城', '长河', '方阵', '回旋', '叠影', '肃杀', '暗涌', '无声'] },
+  { pre: ['熔岩', '黑曜', '火雨', '熔脉', '赤焰', '裂谷', '熔浆', '地心', '灼潮', '熔核'], post: ['奔涌', '方阵', '倾盆', '回响', '围猎', '急行', '余震', '咆哮', '沸腾', '怒潮'] },
+  { pre: ['汐潮', '沧浪', '碎浪', '潮汐', '狂澜', '涌潮', '海渊', '白夜', '深潮', '逆浪'], post: ['再起', '叠影', '尖兵', '回旋', '拍岸', '不绝', '合围', '怒潮', '暗流', '长歌'] },
+  { pre: ['长夜', '灰烬', '双影', '深渊', '无声', '熔火', '诸境', '铁壁', '万影', '黎明'], post: ['回廊', '与冰', '夹击', '低语', '之潮', '夜行', '回响', '长河', '归巢', '之前'] }
+];
+function waveRng(seed) {
+  let t = seed >>> 0;
+  return () => { t = (t + 0x6D2B79F5) >>> 0; let r = Math.imul(t ^ (t >>> 15), t | 1); r ^= r + Math.imul(r ^ (r >>> 7), 61 | r); return ((r ^ (r >>> 14)) >>> 0) / 4294967296; };
+}
+function makeLateWave(si, w, fin) {
+  const rnd = waveRng(si * 131 + w * 977);
+  const cur = clamp((w - 20) / (TOTAL_WAVES - 20), 0, 1);
+  const bank = WAVE_BANK[si % WAVE_BANK.length];
+  const groups = [];
+  if (w % 10 === 0 && w < TOTAL_WAVES) {
+    const k = w / 10, rn = romanNum(k - 2);
+    groups.push({ t: 'boss', n: 1, delay: 1.4, gap: 1, hpMul: bossHpMulFor(w, clamp(0.82 + (k - 3) * 0.02, 0.82, 0.94)) });
+    const adds = [['shade', Math.round(16 + cur * 10)], ['swift', Math.round(12 + cur * 8)], ['bulwark', Math.round(4 + cur * 3)], ['weaver', Math.round(4 + cur * 2)]];
+    let d = 3.2;
+    adds.forEach(([t, n]) => {
+      groups.push({ t, n: Math.round(n / WAVE_DENSITY), delay: d, gap: t === 'bulwark' ? 1.5 : (t === 'weaver' ? 1.35 : 0.42), hpMul: 1 + cur * 0.35 });
+      d += 2.2 + n * 0.16;
+    });
+    return { name: `${fin.bossName} · 再临 ${rn}`, boss: true, bossName: fin.bossName, bossLatin: `${fin.bossLatin} · RETURN ${rn}`, groups };
+  }
+  const total = Math.round((54 + cur * 24) / WAVE_DENSITY);
+  const nShade = Math.round(total * 0.36), nSwift = Math.round(total * 0.24), nWeaver = Math.round(total * 0.15);
+  const nBulwark = Math.max(2, total - nShade - nSwift - nWeaver);
+  const g1 = Math.round(nShade * 0.55), g2 = Math.max(1, nShade - g1);
+  const gapS = 0.44 - cur * 0.12, gapF = 0.33 - cur * 0.07;
+  groups.push({ t: 'shade', n: g1, delay: 0, gap: gapS });
+  groups.push({ t: 'swift', n: nSwift, delay: 1.5 + rnd() * 0.8, gap: gapF });
+  groups.push({ t: 'weaver', n: nWeaver, delay: 4.2 + rnd() * 1.4, gap: 1.3 });
+  groups.push({ t: 'bulwark', n: nBulwark, delay: 6.2 + rnd() * 1.8, gap: 1.45 });
+  groups.push({ t: 'shade', n: g2, delay: 8.2 + rnd() * 1.6, gap: gapS });
+  return { name: bank.pre[w % bank.pre.length] + bank.post[(w * 3 + si) % bank.post.length], groups };
+}
+function buildCampaignWaves(st, si) {
+  const hand = st.waves, fin = hand[hand.length - 1];
+  const out = hand.slice(0, hand.length - 1);
+  for (let w = out.length + 1; w < TOTAL_WAVES; w++) out.push(makeLateWave(si, w, fin));
+  out.push(retuneBoss(fin, TOTAL_WAVES));
+  return out;
+}
+STAGES.forEach((st, i) => { st.waves = buildCampaignWaves(st, i); });
 
 function setStage(idx) {
   stageChoice = ((idx % STAGES.length) + STAGES.length) % STAGES.length;
@@ -1520,8 +1598,29 @@ function waveAt(i) {
   if (!g.endlessWaves[k]) g.endlessWaves[k] = makeEndlessWave(k);
   return g.endlessWaves[k];
 }
-function waveHpMul() { return 1 + Math.max(0, g.wave - 1) * (g.diff === 'hard' ? 0.27 : 0.205); }
-function waveSpdMul() { return 1 + Math.min(0.36, Math.max(0, g.wave - 1) * (g.diff === 'hard' ? 0.03 : 0.021)); }
+function waveHpMulAt(w, hard) {
+  const r1 = hard ? 0.27 : 0.205;
+  if (w <= 20) return 1 + (w - 1) * r1;
+  return (1 + 19 * r1) * Math.pow(1 + (hard ? LATE_HP_RATE_HARD : LATE_HP_RATE), w - 20);
+}
+function waveHpMul() { return waveHpMulAt(Math.max(1, g.wave), g.diff === 'hard'); }
+/* 首领定标：后期复利 HP 会让首领超过全部哨塔的集火上限，故首领按「该波目标生命」反推倍率 */
+function bossHpMulFor(w, flavor) {
+  return (8000 + Math.max(0, w - 20) * 320) * flavor / (ENEMIES.boss.hp * waveHpMulAt(w, false));
+}
+function retuneBoss(wave, w) {
+  if (!wave || !wave.groups) return wave;
+  wave.groups.forEach(gr => {
+    if (gr.t !== 'boss') return;
+    const orig = gr.hpMul || 1;
+    gr.hpMul = bossHpMulFor(w, clamp(0.82 + (orig - 0.6) * 0.1, 0.82, 1.0));
+  });
+  return wave;
+}
+function waveSpdMul() {
+  const w = Math.max(0, g.wave - 1), hard = g.diff === 'hard';
+  return 1 + Math.min(0.36, w * (hard ? 0.03 : 0.021)) + Math.min(0.14, Math.max(0, w - 18) * 0.00175);
+}
 
 let g = makeRun('normal');
 
@@ -1593,10 +1692,10 @@ function syncHUD(force) {
   if (g.waveActive) {
     const pct = g.waveTotal ? clamp(1 - remaining / g.waveTotal, 0, 1) : 0;
     waveBarEl.style.width = (pct * 100).toFixed(1) + '%';
-    waveSubEl.textContent = `敌袭中 · 剩余 ${remaining} / ${g.waveTotal}` + (g.speed > 1 ? ' · ×2 加速' : '');
+    waveSubEl.textContent = `敌袭中 · 剩余 ${remaining} / ${g.waveTotal}` + (g.speed > 1 ? ' · ×' + g.speed + ' 加速' : '');
   } else {
     waveBarEl.style.width = '0%';
-    waveSubEl.textContent = `部署阶段 · ${Math.max(0, Math.ceil(g.waveTimer))} 秒后来袭` + (g.speed > 1 ? ' · ×2 加速' : '');
+    waveSubEl.textContent = `部署阶段 · ${Math.max(0, Math.ceil(g.waveTimer))} 秒后来袭` + (g.speed > 1 ? ' · ×' + g.speed + ' 加速' : '');
   }
   creditsNumEl.textContent = Math.floor(g.credits);
   coreNumEl.textContent = Math.max(0, g.core); coreMaxEl.textContent = g.maxCore;
@@ -1611,7 +1710,7 @@ function syncHUD(force) {
   const ready = g.odCd <= 0;
   odBtn.classList.toggle('cooling', !ready); odBtn.classList.toggle('ready', ready);
   odSubEl.textContent = ready ? (document.body.classList.contains('touch') ? '就绪 · 点击释放' : '就绪 · 按空格释放') : `冷却中 · ${g.odCd.toFixed(1)}s`;
-  const sp = g.speed > 1 ? '×2' : '×1'; if (speedBtnEl.textContent !== sp) speedBtnEl.textContent = sp;
+  const sp = '×' + g.speed; if (speedBtnEl.textContent !== sp) speedBtnEl.textContent = sp;
   speedBtnEl.classList.toggle('active', g.speed > 1);
   const boss = g.enemies.find(e => e.isBoss && !e.dead);
   if (boss) {
@@ -1654,6 +1753,60 @@ function placeMouseDefault() {
 function updateMouseWorld() {
   mouse.wx = (mouse.cx - view.ox) / view.scale; mouse.wy = (mouse.cy - view.oy) / view.scale;
 }
+/* ============================================================
+   AUTOSAVE · 百波长线自动存档 / 继续作战
+   每波开波与肃清时落盘：波次、晶尘、核心、哨塔布防与词缀。
+   失败后保留当前波存档（可从该死波次重来），通关后清除。
+   ============================================================ */
+const RUN_SAVE_KEY = 'nocturne_run_v1';
+function saveRun() {
+  if (!g || (mode !== 'playing' && mode !== 'paused')) return;
+  try {
+    localStorage.setItem(RUN_SAVE_KEY, JSON.stringify({
+      v: 1, stage: stageChoice, diff: g.diff, endless: !!g.endless, affixes: g.affixes || [],
+      wave: g.wave, credits: Math.round(g.credits), core: g.core, maxCore: g.maxCore,
+      kills: g.kills, time: g.time, towersPlaced: g.towersPlaced, earned: g.earned || 0,
+      towers: g.towers.map(t => ({ pad: t.pad, type: t.type, level: t.level, invested: t.invested || 0 })),
+      at: Date.now()
+    }));
+  } catch (e) {}
+}
+function loadRun() {
+  try {
+    const raw = localStorage.getItem(RUN_SAVE_KEY); if (!raw) return null;
+    const s = JSON.parse(raw);
+    if (!s || s.v !== 1 || !STAGES[s.stage] || !(s.wave >= 2) || !(s.core > 0)) return null;
+    return s;
+  } catch (e) { return null; }
+}
+function clearRunSave() { try { localStorage.removeItem(RUN_SAVE_KEY); } catch (e) {} }
+function syncContinueBtn() {
+  const b = $('continueBtn'); if (!b) return;
+  const s = loadRun();
+  document.body.classList.toggle('has-save', !!s);
+  if (!s) {
+    b.style.display = 'none';
+    const sb0 = $('startBtn');
+    if (sb0 && sb0.dataset.orig) { sb0.className = 'btn-primary'; sb0.innerHTML = sb0.dataset.orig; }
+    return;
+  }
+  const st = STAGES[s.stage];
+  $('contLabel').innerHTML = `继续作战 · 第 ${pad2(s.wave)} 波<em>${st.name}${s.endless ? '·无尽' : ''}${s.diff === 'hard' ? '·极限' : ''}</em>`;
+  b.style.display = '';
+  const sb = $('startBtn');
+  if (sb) {
+    if (!sb.dataset.orig) sb.dataset.orig = sb.innerHTML;
+    if (s.endless) sb.dataset.orig = sb.dataset.orig; // keep
+    if (s) { sb.className = 'btn-text'; sb.innerHTML = '<span class="q">＋</span><span>新开一局</span>'; }
+    else { sb.className = 'btn-primary'; sb.innerHTML = sb.dataset.orig; }
+  }
+}
+function continueRun() {
+  const s = loadRun();
+  if (!s) { syncContinueBtn(); showToast('没有可继续的作战记录', '#8a94a6'); return; }
+  Sound.init(); if (!fsElement()) fsRequest();
+  startRun(s.diff, s.stage, { affixes: s.affixes, endless: !!s.endless, resume: s });
+}
 function startRun(diff, stageIdx, opts) {
   resultToken++; clearTimeout(resultTimer); clearTimeout(bannerTimer); clearTimeout(toastTimer);
   if (typeof stageIdx === 'number') setStage(stageIdx);
@@ -1662,6 +1815,19 @@ function startRun(diff, stageIdx, opts) {
   Sound.init(); Sound.startMusic();
   const o = opts || {};
   g = makeRun(diff, { endless: !!o.endless, affixes: o.affixes });
+  if (o.resume && o.resume.v === 1) {
+    const r = o.resume;
+    g.wave = Math.max(1, r.wave | 0); g.credits = Math.max(0, Math.round(+r.credits || 0));
+    g.maxCore = Math.max(1, r.maxCore | 0); g.core = Math.max(1, Math.min(g.maxCore, r.core | 0));
+    g.kills = +r.kills || 0; g.time = +r.time || 0; g.towersPlaced = +r.towersPlaced || 0; g.earned = +r.earned || 0;
+    g.waveActive = false; g.waveTimer = 6; g.spawnQueue = []; g.waveKilled = 0; g.waveClock = 0;
+    g.waveTotal = countWave(waveAt(g.wave));
+    (r.towers || []).forEach(t => {
+      const p = PADS[t.pad], d = TURRETS[t.type]; if (!p || !d) return;
+      const lv = Math.max(1, Math.min(d.levels.length, t.level | 0));
+      g.towers.push({ pad: t.pad, type: t.type, level: lv, x: p.x, y: p.y, angle: nearestPathAngle(p.x, p.y), cd: 0.15, flash: 0, kick: 0, barrel: 1, invested: +t.invested || 0 });
+    });
+  } else clearRunSave();
   mode = 'playing'; document.body.classList.add('playing');
   menuEl.classList.add('leaving');
   setTimeout(() => { if (mode !== 'menu') menuEl.classList.add('hidden'); }, 520);
@@ -1676,7 +1842,8 @@ function startRun(diff, stageIdx, opts) {
   const acc = STAGE.theme.accent;
   addRing(CORE.x, CORE.y, 60, 260, 0.9, STAGE.theme.core.main, 3);
   const afNames = g.affixes.map(id => (AFFIXES.find(a => a.id === id) || {}).name).filter(Boolean).join(' · ');
-  showToast(`${g.endless ? '无尽试炼' : 'STAGE ' + STAGE.idx} · ${STAGE.name} · 变数 ${afNames || '无'}`, acc);
+  if (o.resume) showToast(`继续作战 · 第 <b>${pad2(g.wave)}</b> 波 · ${STAGE.name}`, '#e8c485');
+  else showToast(`${g.endless ? '无尽试炼' : 'STAGE ' + STAGE.idx} · ${STAGE.name} · 变数 ${afNames || '无'}`, acc);
   lastT = performance.now();
 }
 function renderAffixHUD() {
@@ -1699,6 +1866,7 @@ function goMenu() {
   applyStageIdentity();
   if (typeof syncStageCards === 'function') syncStageCards();
   updateBestLine();
+  syncContinueBtn();
   lastT = performance.now();
 }
 function togglePause(force) {
@@ -1710,6 +1878,7 @@ function togglePause(force) {
 }
 function endRun(win) {
   if (mode !== 'playing') return;
+  if (win) clearRunSave();
   mode = 'result'; g.firing = false; closePanel(true);
   document.body.classList.remove('playing'); hudEl.classList.remove('show'); setTimeout(() => { if (mode !== 'playing') hudEl.classList.add('hidden'); }, 620);
   bossBarEl.classList.add('hidden'); clearTimeout(bannerTimer); waveBannerEl.classList.remove('show');
@@ -1948,7 +2117,7 @@ function handleBuild(type) {
   addRing(p.x, p.y, 8, 74, 0.5, d.color, 3); addSparks(p.x, p.y, 16, d.color, { min: 50, max: 210 });
   Sound.build(); g.shake = Math.max(g.shake, 1.6);
   renderPadPanel(); syncHUD(true);
-  showToast(`${d.name} 已上线 · 哨位 ${pad2(g.selectedPad + 1)}`, d.color);
+  showToast(`${d.name} 已上线 · 哨位 ${pad2(g.selectedPad + 1)}`, d.color); saveRun();
 }
 function handleUpgrade(t) {
   if (mode !== 'playing') return;
@@ -1960,7 +2129,7 @@ function handleUpgrade(t) {
   Sound.upgrade(); g.shake = Math.max(g.shake, 1.8);
   addFloater(t.x, t.y - 40, 'LV.' + t.level, d.color, 15, 1.0);
   renderPadPanel(); syncHUD(true);
-  showToast(`${d.name} 强化至 <b>Lv.${t.level}</b>`, d.color);
+  showToast(`${d.name} 强化至 <b>Lv.${t.level}</b>`, d.color); saveRun();
 }
 function handleSell(t) {
   if (mode !== 'playing') return;
@@ -1969,7 +2138,7 @@ function handleSell(t) {
   addRing(t.x, t.y, 30, 6, 0.35, '#f2eee3', 2); addSparks(t.x, t.y, 14, '#f2eee3', { min: 40, max: 160 });
   Sound.tone(420, 0.18, { type: 'triangle', vol: 0.05, slide: -150 });
   renderPadPanel(); syncHUD(true);
-  showToast(`已回收 ${d.name} · 晶尘 +${refund}`, '#e8c485');
+  showToast(`已回收 ${d.name} · 晶尘 +${refund}`, '#e8c485'); saveRun();
 }
 function refreshPanelIfOpen() { if (g.selectedPad >= 0) { renderPadPanel(); syncHUD(true); } }
 
@@ -2067,15 +2236,17 @@ function launchWave(skipBonus) {
   showBanner(g.endless ? `WAVE ${pad2(g.wave)} · ENDLESS` : `WAVE ${pad2(g.wave)} / ${pad2(WAVES.length)}`, w.name,
     w.boss ? `警告 · ${w.bossName || '首领'} 逼近核心` : `${g.waveTotal} 个敌意信号接近中`, w.boss);
   Sound.waveStart(!!w.boss); g.shake = Math.max(g.shake, w.boss ? 5 : 1.6);
+  saveRun();
   syncHUD(true);
 }
 
 function onWaveCleared() {
-  g.waveActive = false; const bonus = 30 + g.wave * 8; g.credits += bonus;
+  g.waveActive = false; const bonus = 30 + Math.min(390, g.wave * 8); g.credits += bonus;
   addFloater(CORE.x, CORE.y - 120, `波次肃清  +${bonus}`, '#e8c485', 17, 1.5);
   if (!g.endless && g.wave >= WAVES.length) { endRun(true); return; }
   showToast(`第 ${pad2(g.wave)} 波肃清 · 晶尘 <b>+${bonus}</b>`, '#e8c485'); Sound.waveClear();
   g.wave++; g.waveTimer = 6; g.waveTotal = countWave(waveAt(g.wave)); g.waveKilled = 0; g.spawnQueue = [];
+  saveRun();
   syncHUD(true);
 }
 
@@ -3081,8 +3252,22 @@ function render() {
    INPUT / LOOP / BOOT
    ============================================================ */
 function toggleSpeed() {
-  if (mode !== 'playing') return; g.speed = g.speed > 1 ? 1 : 2; syncHUD(true);
+  if (mode !== 'playing') return; g.speed = g.speed >= 3 ? 1 : g.speed + 1; syncHUD(true);
 }
+/* ============================================================
+   FULLSCREEN · 全屏（隐藏浏览器地址栏 / 顶栏）
+   ============================================================ */
+function fsElement() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+function fsRequest() {
+  const el = document.documentElement, fn = el.requestFullscreen || el.webkitRequestFullscreen;
+  if (!fn) return false;
+  try { const p = fn.call(el, { navigationUI: 'hide' }); if (p && p.catch) p.catch(() => {}); return true; } catch (e) { return false; }
+}
+function toggleFullscreen() {
+  if (fsElement()) { (document.exitFullscreen || document.webkitExitFullscreen || function () {}).call(document); return; }
+  if (!fsRequest()) showToast('此浏览器不支持网页全屏 · 可「添加到主屏幕」后全屏游玩', '#8a94a6');
+}
+function syncFsBtn() { const b = $('fsBtn'); if (b) b.classList.toggle('active', !!fsElement()); }
 function resize() {
   cssW = window.innerWidth; cssH = window.innerHeight; dpr = Math.min(2, window.devicePixelRatio || 1);
   canvas.width = Math.max(1, Math.round(cssW * dpr)); canvas.height = Math.max(1, Math.round(cssH * dpr));
@@ -3092,8 +3277,11 @@ function resize() {
 }
 function bindUI() {
   const blurClick = (id, fn) => { const el = $(id); if (el) el.addEventListener('click', e => { e.currentTarget.blur(); fn(e); }); };
-  blurClick('startBtn', () => { Sound.init(); startRun(diffChoice, stageChoice); });
-  blurClick('endlessBtn', () => startRun(diffChoice, stageChoice, { endless: true }));
+  blurClick('continueBtn', continueRun);
+  blurClick('startBtn', () => { Sound.init(); if (!fsElement()) fsRequest(); startRun(diffChoice, stageChoice); });
+  blurClick('endlessBtn', () => { if (!fsElement()) fsRequest(); startRun(diffChoice, stageChoice, { endless: true }); });
+  blurClick('fsBtn', toggleFullscreen);
+  ['fullscreenchange', 'webkitfullscreenchange'].forEach(ev => document.addEventListener(ev, () => { resize(); syncFsBtn(); }));
   const openArmory = () => { renderArmory(); if (armoryModal) armoryModal.classList.remove('hidden'); Sound.tone(700, 0.07, { type: 'sine', vol: 0.03, slide: 120 }); };
   const closeArmory = () => { if (armoryModal) armoryModal.classList.add('hidden'); };
   blurClick('armoryBtn', openArmory); blurClick('armoryClose', closeArmory); blurClick('armoryClose2', closeArmory);
@@ -3123,6 +3311,7 @@ function bindUI() {
   blurClick('resultMenuBtn', () => goMenu());
 
   window.addEventListener('resize', resize);
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', resize);
   window.addEventListener('pointermove', e => { mouse.cx = e.clientX; mouse.cy = e.clientY; mouse.inside = true; updateMouseWorld(); }, { passive: true });
   window.addEventListener('pointerup', () => { if (g) g.firing = false; });
   window.addEventListener('pointercancel', () => { if (g) g.firing = false; });
@@ -3145,6 +3334,7 @@ function bindUI() {
   window.addEventListener('keydown', e => {
     const code = e.code;
     if (code === 'KeyM') { if (!e.repeat) { Sound.init(); Sound.toggle(); } return; }
+    if (code === 'KeyG') { if (!e.repeat) toggleFullscreen(); return; }
     if (mode === 'playing' || mode === 'paused') {
       if (code === 'Space') { e.preventDefault(); if (!e.repeat && mode === 'playing') triggerOverdrive(); return; }
       if (code === 'Escape') {
@@ -3176,7 +3366,7 @@ function bindUI() {
 function frame(now) {
   const rdt = Math.min(0.04, Math.max(0, (now - lastT) / 1000)); lastT = now; ambientT += rdt;
   if (mode === 'playing') {
-    const steps = g.speed > 1 ? 2 : 1, sdt = rdt * g.speed / steps;
+    const steps = Math.max(1, Math.min(3, g.speed)), sdt = rdt * g.speed / steps;
     for (let i = 0; i < steps && mode === 'playing'; i++) updateGame(sdt);
   } else if (mode === 'result') {
     if (g.shake > 0) g.shake = Math.max(0, g.shake - rdt * 34);
@@ -3213,7 +3403,7 @@ function syncRotateGate() {
 function boot() {
   try { if (localStorage.getItem('nocturne_mute') === '1') { Sound.muted = true; document.body.classList.add('muted'); } } catch (e) {}
   buildStageCards(); stageUiReady = true; rebuildStageVisuals(); resize(); bindUI();
-  applyTouchCopy(); syncRotateGate();
+  applyTouchCopy(); syncRotateGate(); syncContinueBtn();
   window.addEventListener('resize', syncRotateGate);
   window.addEventListener('orientationchange', () => setTimeout(syncRotateGate, 140));
   lastT = performance.now();
@@ -3223,7 +3413,7 @@ function boot() {
 window.__nocturne = {
   get mode() { return mode; }, get g() { return g; }, get STAGE() { return STAGE; }, get stageIdx() { return stageChoice; }, get STAGES() { return STAGES; },
   get PADS() { return PADS; }, get WAVES() { return WAVES; }, get CORE() { return CORE; }, get pathLen() { return PATH_LEN; },
-  startRun, goMenu, togglePause, toggleSpeed, launchWave, triggerOverdrive, endRun, padAt, openPanel, closePanel, handleBuild, handleUpgrade, handleSell, syncHUD,
+  startRun, goMenu, togglePause, toggleSpeed, launchWave, triggerOverdrive, endRun, continueRun, saveRun, loadRun, clearRunSave, toggleFullscreen, fsElement, padAt, openPanel, closePanel, handleBuild, handleUpgrade, handleSell, syncHUD,
   selectStage, setStage, turretBuildCost, turretUpCost, turretDmg, bestKey, loadBestAll, TURRETS, TURRET_KEYS, view,
   get affixes() { return g.affixes; }, get endless() { return g.endless; }, get rank() { return g.rank; }, get earned() { return g.earned; },
   get meta() { return loadMeta(); }, AFFIXES, META_UPGRADES, RANK_ORDER, rollAffixes, calcRank, waveAt, makeRun, makeEndlessWave, renderArmory, buyMeta, loadMeta, saveMeta, WAVE_DENSITY, CAMPAIGN_EXTRAS, clearArmory: () => { try { localStorage.removeItem(META_KEY); } catch (e) {} }
