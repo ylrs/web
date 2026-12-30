@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f1a">
+<title>M3U8 · iOS 安装下载</title>
+<style>
+  :root {
+    --bg: #070a12;
+    --card: rgba(255,255,255,.055);
+    --card-border: rgba(255,255,255,.09);
+    --text: #f4f6fb;
+    --muted: #9aa4b8;
+    --accent: #4f8cff;
+    --accent-2: #7c5cff;
+    --ok: #34d399;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    color: var(--text);
+    background:
+      radial-gradient(900px 520px at 12% -8%, rgba(79,140,255,.28), transparent 60%),
+      radial-gradient(760px 520px at 92% 4%, rgba(124,92,255,.22), transparent 60%),
+      radial-gradient(700px 600px at 50% 110%, rgba(52,211,153,.10), transparent 60%),
+      var(--bg);
+    padding: 28px 18px 56px;
+    display: flex;
+    justify-content: center;
+  }
+  .wrap { width: 100%; max-width: 860px; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 26px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .3px; color: #dfe5f2; }
+  .brand .dot { width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 0 18px rgba(79,140,255,.8); }
+  .badge { font-size: 12px; color: var(--muted); border: 1px solid var(--card-border); padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,.03); }
+
+  .hero {
+    display: grid;
+    grid-template-columns: 1.25fr .75fr;
+    gap: 26px;
+    align-items: center;
+    margin-bottom: 26px;
+  }
+  .app-head { display: flex; align-items: center; gap: 18px; margin-bottom: 18px; }
+  .icon {
+    width: 92px; height: 92px; border-radius: 22px;
+    box-shadow: 0 16px 36px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.08) inset;
+    overflow: hidden; flex: none; background: #111;
+  }
+  .icon img { width: 100%; height: 100%; display: block; }
+  h1 { font-size: 32px; line-height: 1.15; margin: 0 0 8px; letter-spacing: -.5px; }
+  .sub { color: var(--muted); font-size: 15px; line-height: 1.6; margin: 0; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .chip { font-size: 12px; color: #cbd4e6; background: var(--card); border: 1px solid var(--card-border); padding: 5px 10px; border-radius: 999px; }
+
+  .cta { margin-top: 22px; display: flex; flex-direction: column; gap: 12px; max-width: 420px; }
+  .btn {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    height: 56px; border-radius: 16px; text-decoration: none; font-size: 17px; font-weight: 700;
+    transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+    user-select: none;
+  }
+  .btn:active { transform: scale(.98); }
+  .btn-primary {
+    color: #fff;
+    background: linear-gradient(135deg, #4f8cff 0%, #6a6bff 55%, #8a5cff 100%);
+    box-shadow: 0 14px 34px rgba(79,140,255,.38), inset 0 1px 0 rgba(255,255,255,.25);
+  }
+  .btn-ghost {
+    color: #dfe7f7; font-size: 15px; font-weight: 600; height: 48px;
+    background: var(--card); border: 1px solid var(--card-border);
+  }
+  .btn svg { width: 20px; height: 20px; }
+
+  .qr-card {
+    background: var(--card); border: 1px solid var(--card-border); border-radius: 22px;
+    padding: 18px; text-align: center; backdrop-filter: blur(10px);
+  }
+  .qr-card img { width: 168px; height: 168px; border-radius: 12px; background: #fff; padding: 8px; display: block; margin: 0 auto 10px; }
+  .qr-card .t { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; }
+  .card {
+    background: var(--card); border: 1px solid var(--card-border); border-radius: 20px; padding: 20px;
+    backdrop-filter: blur(10px);
+  }
+  .card h2 { font-size: 16px; margin: 0 0 14px; display: flex; align-items: center; gap: 8px; }
+  .card h2 .n { width: 24px; height: 24px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+  ol.steps { margin: 0; padding-left: 20px; color: #d7deee; font-size: 14px; line-height: 1.85; }
+  ol.steps li { margin-bottom: 6px; }
+  ol.steps b { color: #fff; }
+  .note { margin-top: 14px; font-size: 13px; line-height: 1.7; color: var(--muted); }
+  .note.warn { color: #f5c76b; }
+  .note b { color: #ffe3a3; }
+  ul.faq { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.8; color: #d7deee; }
+  ul.faq li { margin-bottom: 8px; }
+  ul.faq span { color: var(--muted); }
+
+  footer { margin-top: 30px; text-align: center; color: #6f7a90; font-size: 12px; line-height: 1.8; }
+  footer code { color: #9fb0cc; background: rgba(255,255,255,.05); padding: 2px 6px; border-radius: 6px; }
+
+  .only-desktop { display: block; }
+  .only-mobile { display: none; }
+  @media (max-width: 720px) {
+    body { padding: 20px 14px 44px; }
+    .hero { grid-template-columns: 1fr; gap: 20px; }
+    .grid { grid-template-columns: 1fr; }
+    .only-desktop { display: none; }
+    .only-mobile { display: block; }
+    h1 { font-size: 28px; }
+    .icon { width: 80px; height: 80px; border-radius: 19px; }
+    .cta { max-width: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="brand"><span class="dot"></span>M3U8 · 自用安装包</div>
+    <div class="badge">2026-12-30 更新</div>
+  </div>
+
+  <div class="hero">
+    <div>
+      <div class="app-head">
+        <div class="icon"><img src="icon.png" alt="M3U8 图标"></div>
+        <div>
+          <h1>M3U8</h1>
+          <p class="sub">iOS 视频流抓取 / 转换 / 下载工具<br>支持内置浏览器抓取整部短剧、自动翻页选集、广告拦截。</p>
+        </div>
+      </div>
+      <div class="meta">
+        <span class="chip">版本 1.0 (1)</span>
+        <span class="chip">大小 35.2 MB</span>
+        <span class="chip">需要 iOS 18.2+</span>
+        <span class="chip">支持 iPhone</span>
+      </div>
+      <div class="cta">
+        <a class="btn btn-primary" href="itms-services://?action=download-manifest&amp;url=https%3A%2F%2Fylrs.github.io%2Fweb%2Fm3u8%2Fmanifest.plist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          安装到 iPhone
+        </a>
+        <a class="btn btn-ghost" href="M3U8.ipa" download>直接下载 M3U8.ipa</a>
+      </div>
+      <div class="note only-mobile">请用 iPhone 自带的 <b>Safari</b> 打开本页；微信、豆包等 App 的内置浏览器无法调起安装。</div>
+    </div>
+
+    <div class="qr-card only-desktop">
+      <img src="qr.png" alt="扫码打开本页">
+      <div class="t">用 iPhone 相机扫码<br>在 Safari 中打开本页</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2><span class="n">1</span>安装步骤</h2>
+      <ol class="steps">
+        <li>用 iPhone 自带 <b>Safari</b> 打开本页（可直接扫右侧二维码）。</li>
+        <li>点上面 <b>「安装到 iPhone」</b>，系统弹出提示后点 <b>「安装」</b>。</li>
+        <li>回到桌面等待图标进度走完即可。已装过旧版会直接<b>覆盖升级</b>，本地记录保留。</li>
+      </ol>
+      <div class="note warn">如果提示「未受信任的开发者」：打开 <b>设置 → 通用 → VPN 与设备管理 → 开发者 App</b>，选择 <b>Apple Development: longfei zhu</b> 并点「信任」。</div>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">2</span>说明 / 常见问题</h2>
+      <ul class="faq">
+        <li>这是<b>开发签名（Development）</b>安装包，仅授权过的设备能装；你这台 iPhone 已在设备列表内，描述文件有效期到 <b>2027-10-20</b>。</li>
+        <li>装完打不开 / 闪退：确认系统已升级到 iOS 18.2 及以上，再重新安装一次。</li>
+        <li>「直接下载 M3U8.ipa」适合用爱思助手、AltStore、Sideloadly 等工具自签安装。</li>
+        <li>本页地址：<code>ylrs.github.io/web/m3u8/</code></li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>
+    M3U8 iOS · 仅供个人设备安装使用<br>
+    包体校验：M3U8.ipa · 35.2 MB · 签名 Apple Development (Team 2867UNTJFF)
+  </footer>
+
+</div>
+</body>
+</html>
