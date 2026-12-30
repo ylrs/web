@@ -97,6 +97,7 @@ body:not(.muted) .ico-off{display:none}
 .btn-primary:hover{background:var(--cyan);transform:translateY(-2px);box-shadow:0 20px 56px rgba(124,245,221,.2)}
 .btn-primary:hover .arrow{transform:rotate(-45deg);background:#070a10}
 .btn-primary:active{transform:translateY(0) scale(.985)}
+body.cheat-money .credits b,body.cheat-money .credits .gem{color:var(--gold,#e8c485)}
 #continueBtn{background:var(--gold,#e8c485);padding:8px 9px 8px 24px;gap:12px}
 #continueBtn:hover{background:#f7e9bb}
 #continueBtn em{font-style:normal;font:500 10px/1 var(--mono);letter-spacing:.1em;opacity:.58;margin-left:7px}
@@ -1518,7 +1519,7 @@ function makeRun(diff, opts) {
     kills: 0, shots: 0, hits: 0, time: 0, towersPlaced: 0,
     selectedPad: -1, panelMode: null, hoverPad: -1,
     firing: false, fireCd: 0, aimAngle: Math.PI, lock: null, recoil: 0, muzzle: 0,
-    odCd: 0, odMax, speed: 1, shake: 0, flash: 0, damageFlash: 0
+    odCd: 0, odMax, speed: 1, shake: 0, flash: 0, damageFlash: 0, cheatMoney: false
   };
 }
 /* ============================================================
@@ -1697,7 +1698,7 @@ function syncHUD(force) {
     waveBarEl.style.width = '0%';
     waveSubEl.textContent = `部署阶段 · ${Math.max(0, Math.ceil(g.waveTimer))} 秒后来袭` + (g.speed > 1 ? ' · ×' + g.speed + ' 加速' : '');
   }
-  creditsNumEl.textContent = Math.floor(g.credits);
+  creditsNumEl.textContent = g.cheatMoney ? '∞' : Math.floor(g.credits);
   coreNumEl.textContent = Math.max(0, g.core); coreMaxEl.textContent = g.maxCore;
   coreNumEl.classList.toggle('low', g.core / g.maxCore <= 0.35);
   if (lastCore !== g.core || lastMax !== g.maxCore) {
@@ -1728,9 +1729,9 @@ function syncHUD(force) {
     }
   }
   if (g.selectedPad >= 0) {
-    padPanel.querySelectorAll('.tcard').forEach(c => { const tp = c.dataset.type; if (TURRETS[tp]) c.classList.toggle('cant', g.credits < turretBuildCost(tp)); });
+    padPanel.querySelectorAll('.tcard').forEach(c => { const tp = c.dataset.type; if (TURRETS[tp]) c.classList.toggle('cant', !cheatAfford(turretBuildCost(tp))); });
     const ub = padPanel.querySelector('#upBtn');
-    if (ub && !ub.disabled) ub.classList.toggle('cant', g.credits < (Number(ub.dataset.cost) || 0));
+    if (ub && !ub.disabled) ub.classList.toggle('cant', !cheatAfford(Number(ub.dataset.cost) || 0));
   }
 }
 function showBanner(kicker, title, sub, isBoss) {
@@ -1815,6 +1816,7 @@ function startRun(diff, stageIdx, opts) {
   Sound.init(); Sound.startMusic();
   const o = opts || {};
   g = makeRun(diff, { endless: !!o.endless, affixes: o.affixes });
+  g.cheatMoney = moneyCheat;
   if (o.resume && o.resume.v === 1) {
     const r = o.resume;
     g.wave = Math.max(1, r.wave | 0); g.credits = Math.max(0, Math.round(+r.credits || 0));
@@ -2042,7 +2044,7 @@ function renderPadPanel() {
       <div class="pp-head"><div><div class="pp-kicker">SLOT ${pad2(i + 1)} · EMPTY PAD</div><div class="pp-title">部署哨塔</div></div>${closeBtn}</div>
       <div class="pp-grid">${TURRET_KEYS.map((k, idx) => {
         const d = TURRETS[k], cost = turretBuildCost(k);
-        return `<button class="tcard${g.credits < cost ? ' cant' : ''}" type="button" data-type="${k}" style="--tc:${d.color}">
+        return `<button class="tcard${cheatAfford(cost) ? '' : ' cant'}" type="button" data-type="${k}" style="--tc:${d.color}">
           <span class="ti">${ICONS[k]}</span>
           <span class="tn">${d.name}<em>${d.latin.split(' ')[0]}</em></span>
           <span class="td">${d.desc}</span>
@@ -2081,7 +2083,7 @@ function renderPadPanel() {
       <p class="ptrait" style="--tc:${d.color}">${d.trait}</p>
       <div class="pp-actions">
         ${nx
-          ? `<button class="btn-upgrade${g.credits < cost ? ' cant' : ''}" id="upBtn" data-cost="${cost}" type="button">强化至 Lv.${lvl + 1}<span>◈ ${cost}</span></button>`
+          ? `<button class="btn-upgrade${cheatAfford(cost) ? '' : ' cant'}" id="upBtn" data-cost="${cost}" type="button">强化至 Lv.${lvl + 1}<span>◈ ${cost}</span></button>`
           : `<button class="btn-upgrade" id="upBtn" type="button" disabled>已达最高等级</button>`}
         <button class="btn-sell" id="sellBtn" type="button">回收 +◈ ${sell}</button>
       </div>
@@ -2109,8 +2111,8 @@ function handleBuild(type) {
   if (mode !== 'playing' || g.selectedPad < 0) return;
   if (towerAtPad(g.selectedPad)) return;
   const d = TURRETS[type], cost = turretBuildCost(type);
-  if (g.credits < cost) { Sound.deny(); g.shake = Math.max(g.shake, 2); showToast('晶尘不足 · 击破敌人获取晶尘', '#ff8a66'); return; }
-  g.credits -= cost;
+  if (!g.cheatMoney && g.credits < cost) { Sound.deny(); g.shake = Math.max(g.shake, 2); showToast('晶尘不足 · 击破敌人获取晶尘', '#ff8a66'); return; }
+  if (!g.cheatMoney) g.credits -= cost;
   const p = PADS[g.selectedPad];
   const t = { pad: g.selectedPad, type, level: 1, x: p.x, y: p.y, angle: nearestPathAngle(p.x, p.y), cd: 0.15, flash: 0, kick: 0, barrel: 1, invested: cost };
   g.towers.push(t); g.towersPlaced++;
@@ -2123,8 +2125,8 @@ function handleUpgrade(t) {
   if (mode !== 'playing') return;
   const d = TURRETS[t.type], nx = d.levels[t.level]; if (!nx) return;
   const cost = turretUpCost(t, t.level);
-  if (g.credits < cost) { Sound.deny(); showToast('晶尘不足 · 无法强化', '#ff8a66'); return; }
-  g.credits -= cost; t.level++; t.invested += cost;
+  if (!g.cheatMoney && g.credits < cost) { Sound.deny(); showToast('晶尘不足 · 无法强化', '#ff8a66'); return; }
+  if (!g.cheatMoney) g.credits -= cost; t.level++; t.invested += cost;
   addRing(t.x, t.y, 10, 88, 0.55, d.color, 3); addRing(t.x, t.y, 4, 50, 0.4, '#f2eee3', 2); addSparks(t.x, t.y, 20, d.color, { min: 50, max: 230 });
   Sound.upgrade(); g.shake = Math.max(g.shake, 1.8);
   addFloater(t.x, t.y - 40, 'LV.' + t.level, d.color, 15, 1.0);
@@ -3255,6 +3257,27 @@ function toggleSpeed() {
   if (mode !== 'playing') return; g.speed = g.speed >= 3 ? 1 : g.speed + 1; syncHUD(true);
 }
 /* ============================================================
+   CHEAT · 后门（无限晶尘）
+   触发：对局内依次键入 C A S H 切换开 / 关；
+        或地址后加 ?money=1 开启、?money=0 关闭（会记住开关）。
+   ============================================================ */
+const CHEAT_KEY = 'nocturne_cheat_money';
+let moneyCheat = false, cheatBuf = '';
+function cheatAfford(c) { return !!g && (g.cheatMoney || g.credits >= c); }
+function setMoneyCheat(on, quiet) {
+  moneyCheat = !!on; cheatBuf = '';
+  try { localStorage.setItem(CHEAT_KEY, moneyCheat ? '1' : '0'); } catch (e) {}
+  document.body.classList.toggle('cheat-money', moneyCheat);
+  if (g) g.cheatMoney = moneyCheat;
+  if (!quiet) showToast(moneyCheat ? '后门已开启 · 晶尘 <b>∞</b>' : '后门已关闭 · 恢复常规晶尘', moneyCheat ? '#e8c485' : '#8a94a6');
+  try {
+    if (g && typeof syncHUD === 'function') syncHUD(true);
+    if (mode === 'playing' && g && g.selectedPad >= 0) renderPadPanel();
+  } catch (e) {}
+}
+function toggleMoneyCheat() { setMoneyCheat(!moneyCheat); }
+
+/* ============================================================
    FULLSCREEN · 全屏（隐藏浏览器地址栏 / 顶栏）
    ============================================================ */
 function fsElement() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
@@ -3335,6 +3358,10 @@ function bindUI() {
     const code = e.code;
     if (code === 'KeyM') { if (!e.repeat) { Sound.init(); Sound.toggle(); } return; }
     if (code === 'KeyG') { if (!e.repeat) toggleFullscreen(); return; }
+    if (!e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && code.length === 4 && code.slice(0, 3) === 'Key') {
+      cheatBuf = (cheatBuf + code.slice(3)).slice(-4);
+      if (cheatBuf === 'CASH') { cheatBuf = ''; toggleMoneyCheat(); return; }
+    }
     if (mode === 'playing' || mode === 'paused') {
       if (code === 'Space') { e.preventDefault(); if (!e.repeat && mode === 'playing') triggerOverdrive(); return; }
       if (code === 'Escape') {
@@ -3402,6 +3429,8 @@ function syncRotateGate() {
 }
 function boot() {
   try { if (localStorage.getItem('nocturne_mute') === '1') { Sound.muted = true; document.body.classList.add('muted'); } } catch (e) {}
+  try { if (localStorage.getItem(CHEAT_KEY) === '1') setMoneyCheat(true, true); } catch (e) {}
+  try { const q = new URLSearchParams(location.search).get('money'); if (q === '1') setMoneyCheat(true, true); else if (q === '0') setMoneyCheat(false, true); } catch (e) {}
   buildStageCards(); stageUiReady = true; rebuildStageVisuals(); resize(); bindUI();
   applyTouchCopy(); syncRotateGate(); syncContinueBtn();
   window.addEventListener('resize', syncRotateGate);
@@ -3413,7 +3442,7 @@ function boot() {
 window.__nocturne = {
   get mode() { return mode; }, get g() { return g; }, get STAGE() { return STAGE; }, get stageIdx() { return stageChoice; }, get STAGES() { return STAGES; },
   get PADS() { return PADS; }, get WAVES() { return WAVES; }, get CORE() { return CORE; }, get pathLen() { return PATH_LEN; },
-  startRun, goMenu, togglePause, toggleSpeed, launchWave, triggerOverdrive, endRun, continueRun, saveRun, loadRun, clearRunSave, toggleFullscreen, fsElement, padAt, openPanel, closePanel, handleBuild, handleUpgrade, handleSell, syncHUD,
+  startRun, goMenu, togglePause, toggleSpeed, launchWave, triggerOverdrive, endRun, continueRun, saveRun, loadRun, clearRunSave, toggleFullscreen, fsElement, setMoneyCheat, toggleMoneyCheat, get moneyCheat() { return moneyCheat; }, padAt, openPanel, closePanel, handleBuild, handleUpgrade, handleSell, syncHUD,
   selectStage, setStage, turretBuildCost, turretUpCost, turretDmg, bestKey, loadBestAll, TURRETS, TURRET_KEYS, view,
   get affixes() { return g.affixes; }, get endless() { return g.endless; }, get rank() { return g.rank; }, get earned() { return g.earned; },
   get meta() { return loadMeta(); }, AFFIXES, META_UPGRADES, RANK_ORDER, rollAffixes, calcRank, waveAt, makeRun, makeEndlessWave, renderArmory, buyMeta, loadMeta, saveMeta, WAVE_DENSITY, CAMPAIGN_EXTRAS, clearArmory: () => { try { localStorage.removeItem(META_KEY); } catch (e) {} }
