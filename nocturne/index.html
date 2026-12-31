@@ -173,7 +173,7 @@ body.cheat-money .credits b,body.cheat-money .credits .gem{color:var(--gold,#e8c
 .wave-sub{margin-top:9px;font:400 10.5px/1 var(--mono);letter-spacing:.14em;color:var(--muted)}
 .hud-tr{position:absolute;top:24px;right:32px;display:flex;flex-direction:column;align-items:flex-end;gap:15px}
 .hud-tr-row{display:flex;align-items:center;gap:9px}
-.credits{display:flex;align-items:baseline;gap:6px;height:40px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:rgba(8,12,20,.55);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);pointer-events:none}
+.credits{display:flex;align-items:baseline;gap:6px;height:40px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:rgba(8,12,20,.55);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
 .credits .gem{color:var(--gold);font-size:11px;margin-right:2px;align-self:center}
 .credits b{font:600 18px/40px var(--latin);color:var(--gold);min-width:34px;text-align:right;letter-spacing:.02em}
 .credits span{font:400 10.5px/40px var(--sans);color:var(--muted);letter-spacing:.1em}
@@ -3872,6 +3872,7 @@ function toggleSpeed() {
 /* ============================================================
    CHEAT · 后门（无限晶尘）
    触发：对局内依次键入 C A S H 切换开 / 关；
+        或 1.4 秒内在左上角「晶尘」数字上连点 5 下（手机上也可用）；
         或地址后加 ?money=1 开启、?money=0 关闭（会记住开关）。
    ============================================================ */
 const CHEAT_KEY = 'nocturne_cheat_money';
@@ -3889,6 +3890,19 @@ function setMoneyCheat(on, quiet) {
   } catch (e) {}
 }
 function toggleMoneyCheat() { setMoneyCheat(!moneyCheat); }
+/* 触屏 / 鼠标也可触发：1.4 秒内连点左上角「晶尘」数字 5 下，开 / 关后门 */
+(function bindCheatTap() {
+  const el = document.querySelector('#creditsNum') && document.querySelector('#creditsNum').closest('.credits');
+  if (!el) return;
+  let taps = 0, lastTap = 0;
+  el.addEventListener('pointerdown', ev => {
+    const now = performance.now();
+    if (now - lastTap > 1400) taps = 0;
+    lastTap = now; taps++;
+    if (taps >= 5) { taps = 0; ev.preventDefault(); ev.stopPropagation(); toggleMoneyCheat(); }
+  });
+  el.style.touchAction = 'manipulation';
+})();
 
 /* ============================================================
    FULLSCREEN · 全屏（隐藏浏览器地址栏 / 顶栏）
