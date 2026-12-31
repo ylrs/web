@@ -1219,6 +1219,9 @@ const ENEMIES = {
   boss:    { name: '深渊使徒', hp: 1600, speed: 58, reward: 120, dmg: 10, r: 42, color: '#ff4a35', res: { pulse: 0.9, arc: 0.9, beam: 0.95, sonic: 0.85, cryo: 0.7, rail: 1.05, flame: 0.95, acid: 1.1, blast: 0.95 }, ab: '首领 · 穿甲与腐蚀最有效，减速/击退/眩晕效果大幅削弱' }
 };
 
+/* 敌人整体强化（v8.1）：基础生命 ×1.38 · 移速 ×1.08 · 赏金 ×1.12 —— 只动体感，不动克制关系 */
+const ENEMY_HP_MUL = 1.38, ENEMY_SPD_MUL = 1.08, ENEMY_REW_MUL = 1.12;
+
 const TURRETS = {
   pulse: {
     name: '流光炮', latin: 'PULSE ARRAY', color: '#7cf5dd', cost: 80, desc: '高频单点 · 稳定输出',
@@ -1768,7 +1771,7 @@ function waveHpMulAt(w, hard) {
 function waveHpMul() { return waveHpMulAt(Math.max(1, g.wave), g.diff === 'hard'); }
 /* 首领定标：后期复利 HP 会让首领超过全部哨塔的集火上限，故首领按「该波目标生命」反推倍率 */
 function bossHpMulFor(w, flavor) {
-  return (8000 + Math.max(0, w - 20) * 320) * flavor / (ENEMIES.boss.hp * waveHpMulAt(w, false));
+  return (11000 + Math.max(0, w - 20) * 420) * flavor / (ENEMIES.boss.hp * waveHpMulAt(w, false));
 }
 function retuneBoss(wave, w) {
   if (!wave || !wave.groups) return wave;
@@ -2515,8 +2518,8 @@ function onWaveCleared() {
 function spawnEnemy(item) {
   const def = ENEMIES[item.type], hard = g.diff === 'hard', mod = stageMod();
   const isBoss = item.type === 'boss';
-  let mul = (item.hpMul || 1) * (hard ? (isBoss ? 1.35 : 1.28) : 1) * (mod.enemyHp || 1) * waveHpMul();
-  let spdK = (hard ? 1.05 : 1) * (mod.enemySpeed || 1) * waveSpdMul();
+  let mul = (item.hpMul || 1) * (hard ? (isBoss ? 1.35 : 1.28) : 1) * (mod.enemyHp || 1) * waveHpMul() * ENEMY_HP_MUL;
+  let spdK = (hard ? 1.05 : 1) * (mod.enemySpeed || 1) * waveSpdMul() * ENEMY_SPD_MUL;
   let rewK = (mod.rewardMul || 1);
   if (hasAffix('tough')) mul *= 1.2;
   if (hasAffix('brittle')) { mul *= 0.88; spdK *= 1.12; }
@@ -2525,7 +2528,7 @@ function spawnEnemy(item) {
   if (hasAffix('lean')) rewK *= 0.8;
   const e = {
     id: nextId++, type: item.type, hp: def.hp * mul, maxHp: def.hp * mul, dist: -16 - rand(16), speed: def.speed * spdK,
-    r: def.r, reward: Math.max(1, Math.round(def.reward * rewK)), dmg: def.dmg, color: def.color, off: rand(-9, 9), seed: rand(20), wob: rand(TAU),
+    r: def.r, reward: Math.max(1, Math.round(def.reward * rewK * ENEMY_REW_MUL)), dmg: def.dmg, color: def.color, off: rand(-9, 9), seed: rand(20), wob: rand(TAU),
     slow: 0, slowT: 0, flash: 0, dead: false, x: 0, y: 0, ang: 0, isBoss, born: g.time,
     res: def.res || null, corrodeT: 0, burnT: 0, burnDps: 0, stunT: 0, lastHurt: -99, healT: 1.2 + rand(1.5),
     phaseT: 2.2 + rand(2), ice: 0, iceT: 1.6 + rand(1.6), overT: 0
@@ -2608,10 +2611,10 @@ function updatePools(dt) {
   g.pools = stay;
 }
 function spawnChild(parent, type, offDelta, distDelta) {
-  const def = ENEMIES[type], hard = g.diff === 'hard', mod = stageMod(), mul = (hard ? 1.28 : 1) * (mod.enemyHp || 1) * waveHpMul() * (hasAffix('tough') ? 1.2 : 1) * (hasAffix('brittle') ? 0.88 : 1);
+  const def = ENEMIES[type], hard = g.diff === 'hard', mod = stageMod(), mul = (hard ? 1.28 : 1) * (mod.enemyHp || 1) * waveHpMul() * (hasAffix('tough') ? 1.2 : 1) * (hasAffix('brittle') ? 0.88 : 1) * ENEMY_HP_MUL;
   const e = {
-    id: nextId++, type, hp: def.hp * mul, maxHp: def.hp * mul, dist: Math.max(4, parent.dist + distDelta), speed: def.speed * (hard ? 1.05 : 1) * (mod.enemySpeed || 1) * waveSpdMul() * (hasAffix('haste') || hasAffix('brittle') ? 1.12 : 1),
-    r: def.r, reward: Math.round(def.reward * (mod.rewardMul || 1)), dmg: def.dmg, color: def.color, off: clamp(parent.off + offDelta, -18, 18), seed: rand(20), wob: rand(TAU),
+    id: nextId++, type, hp: def.hp * mul, maxHp: def.hp * mul, dist: Math.max(4, parent.dist + distDelta), speed: def.speed * (hard ? 1.05 : 1) * (mod.enemySpeed || 1) * waveSpdMul() * ENEMY_SPD_MUL * (hasAffix('haste') || hasAffix('brittle') ? 1.12 : 1),
+    r: def.r, reward: Math.round(def.reward * (mod.rewardMul || 1) * ENEMY_REW_MUL), dmg: def.dmg, color: def.color, off: clamp(parent.off + offDelta, -18, 18), seed: rand(20), wob: rand(TAU),
     slow: 0, slowT: 0, flash: 0.14, dead: false, x: parent.x, y: parent.y, ang: parent.ang, isBoss: false, born: g.time,
     res: def.res || null, corrodeT: 0, burnT: 0, burnDps: 0, stunT: 0, lastHurt: -99, healT: 1.2 + rand(1.5),
     phaseT: 2.2 + rand(2), ice: 0, iceT: 1.6 + rand(1.6), overT: 0
