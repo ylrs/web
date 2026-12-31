@@ -1044,8 +1044,16 @@ const OD_CIRC = 2 * Math.PI * 19;
 const Sound = {
   ctx: null, master: null, sfxGain: null, musicGain: null, delay: null, noiseBuf: null,
   muted: false, timer: null, _step: 0, _lastPulse: 0, _lastDeath: 0, _lastZap: 0, _lastHit: 0,
+  ensure() {
+    if (!this.ctx) { this.init(); return; }
+    const st = this.ctx.state;
+    if (st === 'suspended' || st === 'interrupted') {
+      const now = performance.now();
+      if (now - (this._lastResume || 0) > 200) { this._lastResume = now; try { this.ctx.resume().catch(() => {}); } catch (e) {} }
+    }
+  },
   init() {
-    if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {}); return; }
+    if (this.ctx) { const st = this.ctx.state; if (st === 'suspended' || st === 'interrupted') this.ctx.resume().catch(() => {}); return; }
     try {
       const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
       const c = new AC(); this.ctx = c;
@@ -3890,18 +3898,26 @@ function setMoneyCheat(on, quiet) {
   } catch (e) {}
 }
 function toggleMoneyCheat() { setMoneyCheat(!moneyCheat); }
-/* 触屏 / 鼠标也可触发：1.4 秒内连点左上角「晶尘」数字 5 下，开 / 关后门 */
+/* 触屏 / 鼠标也可触发：1.4 秒内连点左上角「晶尘」数字（大厅里则是左上角 NOCTURNE 标志）5 下，开 / 关后门 */
 (function bindCheatTap() {
-  const el = document.querySelector('#creditsNum') && document.querySelector('#creditsNum').closest('.credits');
-  if (!el) return;
   let taps = 0, lastTap = 0;
-  el.addEventListener('pointerdown', ev => {
+  const inRect = (r, x, y) => r && r.width > 0 && x >= r.x - 10 && x <= r.x + r.width + 10 && y >= r.y - 10 && y <= r.y + r.height + 10;
+  function hot(x, y) {
+    const pill = document.querySelector('#creditsNum') && document.querySelector('#creditsNum').closest('.credits');
+    if (pill && inRect(pill.getBoundingClientRect(), x, y)) return true;
+    const brand = document.querySelector('#menu .brand');
+    if (brand && inRect(brand.getBoundingClientRect(), x, y)) return true;
+    return x <= 190 && y <= 70;           // 左上角兜底热区（大厅 / 对局都可用）
+  }
+  const onTap = ev => {
+    if (!hot(ev.clientX, ev.clientY)) { taps = 0; return; }
     const now = performance.now();
     if (now - lastTap > 1400) taps = 0;
     lastTap = now; taps++;
-    if (taps >= 5) { taps = 0; ev.preventDefault(); ev.stopPropagation(); toggleMoneyCheat(); }
-  });
-  el.style.touchAction = 'manipulation';
+    if (taps >= 5) { taps = 0; toggleMoneyCheat(); }
+  };
+  window.addEventListener('pointerdown', onTap, true);
+  window.addEventListener('touchstart', ev => { const t = ev.touches && ev.touches[0]; if (t && typeof PointerEvent === 'undefined') onTap({ clientX: t.clientX, clientY: t.clientY }); }, true);
 })();
 
 /* ============================================================
@@ -3990,8 +4006,11 @@ function bindUI() {
     e.preventDefault();
   });
   window.addEventListener('blur', () => { if (g) g.firing = false; if (mode === 'playing') togglePause(); });
-  document.addEventListener('visibilitychange', () => { if (document.hidden && mode === 'playing') togglePause(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { if (mode === 'playing') togglePause(); } else { Sound.ensure(); } });
 
+  window.addEventListener('pointerdown', () => Sound.ensure(), true);
+  window.addEventListener('keydown', () => Sound.ensure(), true);
+  window.addEventListener('touchstart', () => Sound.ensure(), true);
   window.addEventListener('keydown', e => {
     const code = e.code;
     if (code === 'KeyM') { if (!e.repeat) { Sound.init(); Sound.toggle(); } return; }
